@@ -1,0 +1,122 @@
+<svg width="121" height="42" viewBox="0 0 121 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+.tindog2-letter, .tindog2-bone {
+  transform-box: fill-box;
+  transform-origin: center;
+  stroke-dasharray: 300;
+}
+.tindog2-particles circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.tindog2-spark-1 { animation: spark-p1-2 3s infinite cubic-bezier(0.25, 1, 0.5, 1); }
+.tindog2-spark-2 { animation: spark-p2-2 3s infinite cubic-bezier(0.25, 1, 0.5, 1); }
+.tindog2-spark-3 { animation: spark-p3-2 3s infinite cubic-bezier(0.25, 1, 0.5, 1); }
+.tindog2-cel-1 { animation: cel-p1-2 3s infinite cubic-bezier(0.25, 1, 0.5, 1); }
+.tindog2-cel-2 { animation: cel-p2-2 3s infinite cubic-bezier(0.25, 1, 0.5, 1); }
+.tindog2-cel-3 { animation: cel-p3-2 3s infinite cubic-bezier(0.25, 1, 0.5, 1); }
+.tindog2-cel-4 { animation: cel-p4-2 3s infinite cubic-bezier(0.25, 1, 0.5, 1); }
+
+@keyframes spark-p1-2 { 0% { transform: translate(0,0) scale(0); opacity: 1; } 10%, 100% { transform: translate(-10px, -15px) scale(1.5); opacity: 0; } }
+@keyframes spark-p2-2 { 0% { transform: translate(0,0) scale(0); opacity: 1; } 10%, 100% { transform: translate(15px, -10px) scale(1.2); opacity: 0; } }
+@keyframes spark-p3-2 { 0% { transform: translate(0,0) scale(0); opacity: 1; } 10%, 100% { transform: translate(-5px, 15px) scale(1.8); opacity: 0; } }
+
+@keyframes cel-p1-2 { 0%, 75% { transform: translate(0,0) scale(0); opacity: 0; } 76% { opacity: 1; } 85%, 100% { transform: translate(-10px, -10px) scale(1.5); opacity: 0; } }
+@keyframes cel-p2-2 { 0%, 75% { transform: translate(0,0) scale(0); opacity: 0; } 76% { opacity: 1; } 85%, 100% { transform: translate(15px, -5px) scale(1.2); opacity: 0; } }
+@keyframes cel-p3-2 { 0%, 75% { transform: translate(0,0) scale(0); opacity: 0; } 76% { opacity: 1; } 85%, 100% { transform: translate(0px, -15px) scale(1.8); opacity: 0; } }
+@keyframes cel-p4-2 { 0%, 75% { transform: translate(0,0) scale(0); opacity: 0; } 76% { opacity: 1; } 85%, 100% { transform: translate(15px, 5px) scale(1.5); opacity: 0; } }
+
+@keyframes anim-2-T {
+  0%, 14% { opacity: 0; stroke-dashoffset: 300; stroke: #EE2D60; fill: transparent; transform: scale(0.9); stroke-width: 1; }
+  15% { opacity: 1; }
+  22% { stroke-dashoffset: 0; stroke: #EE2D60; fill: transparent; stroke-width: 1; transform: scale(1); }
+  27% { fill: #6C4BA7; stroke: transparent; }
+  75% { transform: translateY(0); fill: #6C4BA7; stroke: transparent; }
+  78% { transform: translateY(-2px); }
+  81% { transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); stroke: transparent; }
+  95%, 100% { opacity: 0; transform: scale(0.9); fill: transparent; stroke: transparent; }
+}
+
+@keyframes anim-2-in {
+  0%, 25% { opacity: 0; stroke-dashoffset: 300; stroke: #6C4BA7; fill: transparent; transform: scale(0.9); stroke-width: 1; }
+  26% { opacity: 1; }
+  35% { stroke-dashoffset: 0; fill: transparent; stroke: #6C4BA7; transform: scale(1); }
+  40% { fill: #6C4BA7; stroke: transparent; }
+  75% { transform: translateY(0); fill: #6C4BA7; stroke: transparent;}
+  78% { transform: translateY(-2px); }
+  81% { transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); stroke: transparent; }
+  95%, 100% { opacity: 0; transform: scale(0.9); fill: transparent; stroke: transparent; }
+}
+
+@keyframes anim-2-D {
+  0%, 35% { opacity: 0; transform: translateX(60px) translateY(-10px) rotate(15deg) scale(0.8); stroke-dashoffset: 300; stroke: #6C4BA7; fill: transparent; stroke-width: 1; }
+  36% { opacity: 1; }
+  45% { stroke-dashoffset: 0; transform: translateX(-5px) translateY(5px) rotate(-5deg) scale(1.05); stroke: #6C4BA7; fill: transparent; }
+  50% { transform: translateX(0) translateY(0) rotate(0) scale(1); fill: #6C4BA7; stroke: transparent; }
+  75% { transform: translateY(0); fill: #6C4BA7; stroke: transparent; }
+  78% { transform: translateY(-2px); }
+  81% { transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); stroke: transparent;}
+  95%, 100% { opacity: 0; transform: scale(0.9); fill: transparent; stroke: transparent; }
+}
+
+@keyframes anim-2-o {
+  0%, 52% { opacity: 0; stroke-dashoffset: 300; stroke: #6C4BA7; fill: transparent; transform: scale(0.9); stroke-width: 1; }
+  53% { opacity: 1; }
+  62% { stroke-dashoffset: 0; stroke: #6C4BA7; fill: transparent; transform: scale(1); }
+  67% { fill: #6C4BA7; stroke: transparent; }
+  75% { transform: translateY(0); fill: #6C4BA7; stroke: transparent; }
+  78% { transform: translateY(-2px); }
+  81% { transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); stroke: transparent; }
+  95%, 100% { opacity: 0; transform: scale(0.9); fill: transparent; stroke: transparent; }
+}
+
+@keyframes anim-2-g {
+  0%, 56% { opacity: 0; stroke-dashoffset: 300; stroke: #6C4BA7; fill: transparent; transform: scale(0.9); stroke-width: 1; }
+  57% { opacity: 1; }
+  66% { stroke-dashoffset: 0; stroke: #6C4BA7; fill: transparent; transform: scale(1); }
+  71% { fill: #6C4BA7; stroke: transparent; }
+  75% { transform: translateY(0); fill: #6C4BA7; stroke: transparent; }
+  78% { transform: translateY(-2px); }
+  81% { transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); stroke: transparent; }
+  95%, 100% { opacity: 0; transform: scale(0.9); fill: transparent; stroke: transparent; }
+}
+
+@keyframes anim-2-bone {
+  0% { transform: translate(-18px, 18px) rotate(-360deg) scale(0); opacity: 0; fill: #EE2D60; stroke: transparent;}
+  2% { opacity: 1; }
+  5% { transform: translate(-18px, 18px) rotate(0deg) scale(1); opacity: 1; filter: drop-shadow(0 0 5px #EE2D60); fill: #EE2D60; stroke:transparent;}
+  25% { transform: translate(-18px, 18px) rotate(0deg) scale(1); filter: drop-shadow(0 0 2px #EE2D60); fill: #EE2D60; stroke:transparent;}
+  33% { transform: translate(-9px, -5px) rotate(90deg) scale(1); filter: none; fill: #EE2D60; stroke:transparent;}
+  40% { transform: translate(0, 0) rotate(0deg) scale(1); filter: none; fill: #EE2D60; stroke:transparent; }
+  75% { transform: translate(0, 0) rotate(0deg) scale(1); fill: #EE2D60; stroke:transparent;}
+  78% { transform: translate(0, 0) rotate(20deg) scale(1.3); filter: drop-shadow(0 0 8px #EE2D60); fill: #EE2D60; stroke:transparent;}
+  81% { transform: translate(0, 0) rotate(0deg) scale(1); filter: none; fill: #EE2D60; stroke:transparent;}
+  90% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); fill: #EE2D60; stroke:transparent;}
+  95%, 100% { opacity: 0; transform: translate(0, 0) scale(0.9); fill: transparent; stroke:transparent;}
+}
+</style>
+
+<g class="tindog2-particles">
+  <circle cx="10" cy="22" r="1.5" fill="#EE2D60" class="tindog2-spark-1" />
+  <circle cx="10" cy="22" r="1" fill="#EE2D60" class="tindog2-spark-2" />
+  <circle cx="10" cy="22" r="2" fill="#EE2D60" class="tindog2-spark-3" />
+  
+  <circle cx="15" cy="10" r="1.5" fill="#6C4BA7" class="tindog2-cel-1" />
+  <circle cx="45" cy="5" r="1" fill="#EE2D60" class="tindog2-cel-2" />
+  <circle cx="85" cy="8" r="2" fill="#6C4BA7" class="tindog2-cel-3" />
+  <circle cx="115" cy="15" r="1.5" fill="#EE2D60" class="tindog2-cel-4" />
+</g>
+
+<path class="tindog2-letter" style="animation: anim-2-T 3s infinite cubic-bezier(0.25, 1, 0.5, 1)" d="M0.5 15.7096H7.74148V35.2451H13.9485V15.7096H20.2704V10.8832H0.5V15.7096Z" fill="#6C4BA7"></path>
+<path class="tindog2-letter" style="animation: anim-2-in 3s infinite cubic-bezier(0.25, 1, 0.5, 1)" d="M24.8106 15.6519V35.2449H30.8452V10.9978H24.7532L24.8106 15.6519Z" fill="#6C4BA7"></path>
+<path class="tindog2-letter" style="animation: anim-2-in 3s infinite cubic-bezier(0.25, 1, 0.5, 1)" d="M36.136 32.8851C36.4284 30.6891 38.5077 30.5717 38.5077 30.5717C38.6273 30.5652 39.1148 30.4903 39.0024 30.7592C38.9558 30.8709 38.7884 30.9458 38.6902 31.0049C38.3569 31.2087 38.0178 31.3848 37.7721 31.6983C37.5265 32.0115 37.3417 32.3967 37.3231 32.7992C37.2891 33.513 37.6201 34.2963 38.1125 34.8079C38.2643 34.966 38.4399 35.1099 38.6233 35.245H40.3273V22.3171C41.8671 21.8577 43.2464 21.6276 44.4653 21.6276H45.6722C46.017 21.6276 46.3041 21.743 46.5343 21.9723C46.7637 22.2024 46.8791 22.4894 46.8791 22.8342V35.245H47.3676C47.4524 35.2379 47.5373 35.2319 47.6221 35.2223C48.214 35.1563 48.7986 35.0522 49.3833 34.9577C50.1134 34.8389 50.8362 34.7015 51.5589 34.5549C51.6897 34.528 51.8327 34.5114 51.9589 34.471C52.3405 34.3487 52.65 34.186 52.9136 33.9943V21.8C52.9136 20.2373 52.4421 18.985 51.4998 18.0422C50.5568 17.0999 49.3042 16.6288 47.7412 16.6288H46.1894C45.4076 16.6288 44.448 16.7956 43.3101 17.1284C42.1721 17.4621 41.0627 17.985 39.9824 18.6972L39.6376 16.9735H34.2927V35.245H36.5029C35.9711 34.0207 36.136 32.8851 36.136 32.8851Z" fill="#6C4BA7"></path>
+<path class="tindog2-letter" style="animation: anim-2-D 3s infinite cubic-bezier(0.25, 1, 0.5, 1)" d="M69.8105 11.1128H56.3621V29.6081C56.6333 29.3965 56.9117 29.2016 57.1874 29.0317C57.7041 28.7667 58.3579 28.8704 58.8938 29.0276C59.4212 29.1836 59.9322 29.407 60.3989 29.6764C60.7065 29.8547 61.075 29.9915 61.3251 30.2418C61.5168 30.4341 61.5299 30.7178 61.787 30.8708C61.8654 30.9177 61.9543 30.9515 62.0419 30.9807C62.5672 31.159 62.9615 31.3013 63.4771 31.4946C63.4925 31.5001 64.2456 31.7315 64.3847 31.9759C64.5134 32.2045 64.1776 32.3739 64.0539 32.5288C63.6948 32.982 63.7332 33.6221 63.2362 34.0004C62.6516 34.4454 61.9766 34.4219 61.2656 34.3927C60.6761 34.3681 60.02 34.2716 59.455 34.4776C59.0163 34.6375 58.7419 34.9133 58.5706 35.2449H69.8105C72.4082 35.2449 74.3795 34.5727 75.7246 33.228C77.0694 31.8837 77.7417 29.9131 77.7417 27.3158V19.0419C77.7417 16.4451 77.0694 14.4741 75.7246 13.1296C74.3795 11.7848 72.4082 11.1128 69.8105 11.1128ZM71.5347 27.3158C71.5347 29.3843 70.5002 30.4185 68.4312 30.4185H62.569V15.9392H68.4312C70.5002 15.9392 71.5347 16.9735 71.5347 19.0419V27.3158Z" fill="#6C4BA7"></path>
+<path class="tindog2-letter" style="animation: anim-2-o 3s infinite cubic-bezier(0.25, 1, 0.5, 1)" d="M93.9482 16.6288H86.0171C84.2929 16.6288 82.9421 17.1174 81.9653 18.094C80.9878 19.0712 80.4998 20.421 80.4998 22.1447V30.0738C80.4998 31.7976 80.9878 33.1481 81.9653 34.1246C82.9421 35.1019 84.2929 35.5898 86.0171 35.5898H93.9482C95.6724 35.5898 97.0225 35.1019 98 34.1246C98.9768 33.1481 99.4655 31.7976 99.4655 30.0738V22.1447C99.4655 20.421 98.9768 19.0712 98 18.094C97.0225 17.1174 95.6724 16.6288 93.9482 16.6288ZM93.4309 29.5567C93.4309 30.4763 92.9707 30.9357 92.0516 30.9357H87.9136C86.9938 30.9357 86.5343 30.4763 86.5343 29.5567V22.6618C86.5343 21.743 86.9938 21.2828 87.9136 21.2828H92.0516C92.9707 21.2828 93.4309 21.743 93.4309 22.6618V29.5567Z" fill="#6C4BA7"></path>
+<path class="tindog2-letter" style="animation: anim-2-g 3s infinite cubic-bezier(0.25, 1, 0.5, 1)" d="M107.741 16.9735C106.017 16.9735 104.666 17.4621 103.69 18.4387C102.712 19.4159 102.224 20.7657 102.224 22.4894V29.3843C102.224 30.9474 102.695 32.2 103.638 33.1418C104.58 34.0846 105.833 34.5555 107.396 34.5555H108.603C110.281 34.5555 112.235 34.3261 114.466 33.866V35.5897C114.466 35.9345 114.35 36.2215 114.121 36.4516C113.891 36.681 113.603 36.7963 113.259 36.7963C110.983 36.7963 107.649 36.624 103.259 36.2792V40.7609C107.695 41.2203 111.718 41.4504 115.328 41.4504C116.891 41.4504 118.143 40.979 119.086 40.0367C120.029 39.0942 120.5 37.8418 120.5 36.2792V16.9735H107.741ZM114.466 29.5567C113.155 29.7868 111.776 29.9014 110.328 29.9014H109.465C109.121 29.9014 108.833 29.7868 108.603 29.5567C108.373 29.3273 108.259 29.0396 108.259 28.6948V23.0065C108.259 22.0877 108.718 21.6276 109.638 21.6276H114.466V29.5567Z" fill="#6C4BA7"></path>
+<path class="tindog2-bone" style="animation: anim-2-bone 3s infinite cubic-bezier(0.25, 1, 0.5, 1)" d="M25.4192 8.15225C24.8626 8.51813 24.1146 8.36392 23.7486 7.8075C23.5081 7.44207 23.492 6.99412 23.6672 6.62595C23.2596 6.64089 22.8545 6.44897 22.6139 6.08354C22.2479 5.52713 22.4021 4.77926 22.9587 4.41313C23.5152 4.04726 24.2631 4.20147 24.6293 4.75789L28.7967 2.0167C28.7553 1.9712 28.7171 1.92178 28.6822 1.86893C28.316 1.3125 28.4705 0.564643 29.027 0.198518C29.5834 -0.167376 30.3314 -0.0131608 30.6976 0.543269C30.9381 0.90869 30.954 1.35664 30.779 1.72481C31.1866 1.70988 31.5917 1.90178 31.8321 2.26721C32.1983 2.82364 32.0441 3.57151 31.4875 3.93762C30.931 4.3035 30.1829 4.14929 29.8167 3.59287C29.7795 3.53634 29.7477 3.47773 29.7211 3.41775L25.4994 6.19455C25.6001 6.27315 25.6897 6.36923 25.764 6.48184C26.13 7.03825 25.9757 7.78613 25.4192 8.15225Z" fill="#EE2D60"></path>
+</svg>

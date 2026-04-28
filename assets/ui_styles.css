@@ -1,0 +1,257 @@
+/* UI kit specific styles — TinDog mobile */
+:root {
+  --phone-w: 375px;
+  --phone-h: 812px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: #f3f0f6;
+  color: var(--color-text-dark);
+  min-height: 100vh;
+}
+
+.stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at top left, #e9dcf7 0%, transparent 40%),
+    radial-gradient(ellipse at bottom right, #f6dde1 0%, transparent 40%),
+    #f3f0f6;
+}
+
+/* Phone bezel */
+.phone {
+  width: var(--phone-w);
+  height: var(--phone-h);
+  background: #fff;
+  border-radius: 48px;
+  box-shadow:
+    0 0 0 12px #1a0e33,
+    0 40px 80px rgba(40, 17, 88, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+.phone::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 32px;
+  background: #1a0e33;
+  border-radius: 0 0 18px 18px;
+  z-index: 50;
+}
+
+.statusbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #281158;
+  z-index: 40;
+  font-family: -apple-system, system-ui, sans-serif;
+}
+.statusbar .right { display:flex; gap: 5px; align-items: center; }
+.statusbar .right svg { width: 16px; height: 12px; }
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-top: 48px;
+}
+
+.app-bg {
+  background:
+    linear-gradient(to right, rgba(219, 189, 197, 0.35), rgba(217, 211, 225, 0.35)),
+    #fbfafd;
+}
+
+/* Header with logo */
+.app-header {
+  padding: 12px 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: linear-gradient(180deg, #e9dcf7 0%, #f6e4e9 100%);
+}
+.app-header .logo-img { height: 30px; }
+.app-header .trailing {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.6);
+  width: 38px; height: 38px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.app-header .trailing img { width: 20px; height: 20px; }
+
+/* Tab bar */
+.tabbar {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 8px 24px;
+  background: #fff;
+  border-top: 1px solid rgba(40, 17, 88, 0.08);
+}
+.tabbar .tab {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  color: #9ca3b3; font-size: 10px; font-weight: 500; cursor: pointer;
+  padding: 6px 10px; border-radius: 14px;
+  background: none; border: none; font-family: inherit;
+}
+.tabbar .tab .material-symbols-rounded {
+  font-size: 26px;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+.tabbar .tab.active {
+  color: var(--color-primary);
+  background: #f3e9ff;
+}
+.tabbar .tab.active .material-symbols-rounded { font-variation-settings: "FILL" 1, "wght" 500; }
+
+/* Buttons */
+.btn-primary {
+  width: 100%;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-primary:active { background: #5D3E98; }
+.btn-primary:disabled { opacity: 0.6; }
+
+.btn-outline {
+  width: 100%;
+  background: #fff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  border-radius: 16px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.btn-outline img { width: 20px; height: 20px; }
+
+/* Text field */
+.field {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.field label {
+  font-size: 16px; font-weight: 500; color: #111827;
+}
+.field .input {
+  padding: 15px 16px; border: 1px solid #d1d5db; border-radius: 12px;
+  font-size: 16px; font-family: inherit; outline: none; background: #fff;
+  width: 100%;
+}
+.field .input:focus, .field .input.focused {
+  border: 1.5px solid var(--color-primary);
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px rgba(100, 0, 205, 0.12);
+}
+
+/* Auth card — semi-transparent so the pink→lilac app-bg shows through */
+.auth-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  padding: 24px 20px;
+  box-shadow: 0 10px 30px rgba(40, 17, 88, 0.06);
+  margin: 20px;
+}
+
+/* SMS verification cells — 5 digit boxes */
+input.sms-box {
+  width: 48px;
+  min-width: 48px;
+  max-width: 48px;
+  height: 56px;
+  flex: 0 0 48px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-primary);
+  caret-color: var(--color-primary);
+  font-family: inherit;
+  background: #fff;
+  border: 1.5px solid #E4DFEC;
+  border-radius: 10px;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+input.sms-box:focus {
+  border: 1.5px solid var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(108, 75, 167, 0.22);
+  background: #fff;
+}
+input.sms-box:not(:placeholder-shown),
+input.sms-box[value]:not([value=""]) {
+  border-color: var(--color-primary);
+}
+
+/* Chip */
+.chip {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #111827;
+  cursor: pointer;
+  transition: none;
+}
+.chip.selected {
+  background: #281158; border-color: #281158; color: #fff; font-weight: 600;
+}
+.chip-light {
+  background: #e9dcf7; border-color: #e9dcf7; color: var(--color-primary); font-weight: 600;
+  font-size: 13px;
+}
+
+/* Helpers */
+.hstack { display: flex; gap: 8px; align-items: center; }
+.vstack { display: flex; flex-direction: column; gap: 8px; }
+
+/* Scrollbar hide */
+.screen-body::-webkit-scrollbar { display: none; }
+.screen-body { scrollbar-width: none; }

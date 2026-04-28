@@ -1,0 +1,220 @@
+/* =====================================================================
+   TinDog Design System — Colors & Type
+   Source of truth: matanDev6556/tindog_frontend (Flutter)
+   - lib/shared/theme/app_colors.dart
+   - lib/shared/theme/app_style.dart
+   ===================================================================== */
+
+/* --- Fonts -----------------------------------------------------------
+   The TinDog Flutter app uses the default Material font stack on each
+   platform (SF Pro on iOS, Roboto on Android). Screens show a rounded
+   geometric sans — Nunito is the closest Google Fonts match and is
+   used here as a substitute. REPLACE WITH REAL FONT WHEN AVAILABLE.
+   --------------------------------------------------------------------- */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap");
+
+:root {
+  /* ===============  COLORS  =============== */
+
+  /* Brand purples */
+  --color-primary: #6c4ba7;          /* Primary purple — buttons, logo, selected states */
+  --color-primary-hover: #5d3e98;    /* 10% darker for hover */
+  --color-primary-pressed: #4e3387;  /* Pressed */
+  --color-primary-border: #6400cd;   /* Focused input border (stronger purple) */
+  --color-secondary: #281158;        /* Deep purple — titles, hero text */
+
+  --color-light-primary: #e9dcf7;    /* Light purple wash — selected chips bg */
+  --color-light-primary-2: #f9f4ff;  /* Very light purple — card bg */
+  --color-splash-bg: #e8e4ee;        /* Splash grey-lilac */
+
+  /* Neutrals */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-input-bg: #ffffff;
+
+  --color-text-dark: #111827;        /* Body text */
+  --color-text-dark-purple: #281158; /* Titles */
+  --color-text-grey: #63646e;        /* Secondary text, copyright */
+  --color-text-light-grey: #9ca3b3;  /* Placeholders, captions */
+
+  --color-input-border: #d1d5db;     /* Grey.shade300 equivalent */
+  --color-divider: #e5e7eb;
+  --color-light-grey: #cacaca;
+
+  /* Semantic / accent */
+  --color-dislike: #e91e63;          /* Pink-red circle (X button on cards) */
+  --color-dislike-deep: #d81b60;
+  --color-like: #6c4ba7;             /* Like uses primary purple */
+  --color-bone-accent: #ef3a5d;      /* Red bone in the logo */
+  --color-red: #e53935;
+  --color-green: #2e7d32;
+
+  /* Background gradient (app-wide lilac→pink wash) */
+  --color-gradient-start: #d9d3e1;   /* rgba(217,211,225,1) */
+  --color-gradient-end: #dbbdc5;     /* rgba(219,189,197,0.8) */
+  --gradient-bg: linear-gradient(
+    to right,
+    rgba(219, 189, 197, 0.6),
+    rgba(217, 211, 225, 0.6)
+  );
+  --gradient-header: linear-gradient(
+    180deg,
+    #e9dcf7 0%,
+    #f6e4e9 100%
+  );
+
+  /* Match popup gradient (pink → purple) */
+  --gradient-match: linear-gradient(
+    to right,
+    #e91e63 0%,
+    #6c4ba7 100%
+  );
+
+  /* Say Hi! button (lilac → blush) */
+  --gradient-say-hi: linear-gradient(
+    to right,
+    #e9dcf7 0%,
+    #f6dde1 100%
+  );
+
+
+  /* ===============  TYPOGRAPHY  =============== */
+
+  --font-sans: "Nunito", -apple-system, BlinkMacSystemFont, "SF Pro Text",
+               "Segoe UI", Roboto, sans-serif;
+  --font-display: "Nunito", -apple-system, BlinkMacSystemFont, "SF Pro Display",
+                  "Segoe UI", Roboto, sans-serif;
+
+  /* Semantic sizes (px, mobile-first — match Flutter styles) */
+  --font-size-title: 24px;     /* AppStyles.title */
+  --font-size-subtitle: 18px;  /* AppStyles.subtitle */
+  --font-size-body: 16px;      /* AppStyles.labelText */
+  --font-size-button: 19px;    /* AppStyles.buttonText */
+  --font-size-caption: 14px;
+  --font-size-copyright: 17px;
+
+  /* Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --weight-black: 900;
+
+  /* Line heights */
+  --line-tight: 1.2;
+  --line-snug: 1.35;
+  --line-normal: 1.5;
+
+
+  /* ===============  SPACING  =============== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;   /* default card/page padding */
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* ===============  RADII  ===============
+     From Flutter: text fields 15, buttons 12/16, cards 20 top.
+     Match popup 20, profile icons ~12. */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;     /* buttons */
+  --radius-field: 15px;  /* text fields */
+  --radius-lg: 16px;     /* outlined buttons */
+  --radius-xl: 20px;     /* cards, popups */
+  --radius-2xl: 24px;
+  --radius-pill: 999px;  /* chips */
+
+  /* ===============  SHADOWS & ELEVATION  =============== */
+  --shadow-sm: 0 1px 2px rgba(40, 17, 88, 0.06);
+  --shadow-md: 0 4px 14px rgba(40, 17, 88, 0.08);
+  --shadow-lg: 0 10px 30px rgba(40, 17, 88, 0.12);
+  --shadow-card: 0 8px 24px rgba(40, 17, 88, 0.10);
+  --shadow-popup: 0 20px 48px rgba(40, 17, 88, 0.25);
+
+  /* Inner shadow used on pressed chips / inputs */
+  --shadow-inner: inset 0 1px 2px rgba(40, 17, 88, 0.06);
+}
+
+/* =====================================================================
+   SEMANTIC TYPE STYLES
+   Use these utility classes as your primary type vocabulary.
+   ===================================================================== */
+
+.td-h1 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: var(--weight-extrabold);
+  color: var(--color-text-dark-purple);
+  line-height: var(--line-tight);
+  letter-spacing: -0.01em;
+}
+
+.td-h2,
+.td-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-title);        /* 24 */
+  font-weight: var(--weight-bold);
+  color: var(--color-text-dark-purple);
+  line-height: var(--line-tight);
+}
+
+.td-h3,
+.td-subtitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-subtitle);     /* 18 */
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-dark-purple);
+  line-height: var(--line-snug);
+}
+
+.td-label {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);         /* 16 */
+  font-weight: var(--weight-medium);
+  color: var(--color-text-dark);
+  line-height: var(--line-snug);
+}
+
+.td-body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);         /* 16 */
+  font-weight: var(--weight-regular);
+  color: var(--color-text-dark);
+  line-height: var(--line-normal);
+}
+
+.td-button-text {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-button);       /* 19 */
+  font-weight: var(--weight-bold);
+  color: var(--color-white);
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.td-caption {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-caption);      /* 14 */
+  font-weight: var(--weight-regular);
+  color: var(--color-text-grey);
+  line-height: var(--line-normal);
+}
+
+.td-copyright {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-copyright);    /* 17 */
+  font-weight: var(--weight-regular);
+  color: var(--color-text-grey);
+}
+
+/* Utility: brand purple foreground */
+.td-fg-primary { color: var(--color-primary); }
+.td-fg-secondary { color: var(--color-secondary); }
+.td-fg-grey { color: var(--color-text-grey); }
