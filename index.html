@@ -499,7 +499,19 @@
     pointer-events: none;
   }
   @media (max-width: 960px) {
-    .hearts { left: 0; right: 0; overflow: hidden; }
+    /* iOS Safari includes transformed children in the layout viewport even with
+       overflow: hidden/clip on the parent (see comment lower down). The back-row
+       hearts are positioned at the screen edges (left: 2%..99% with extra drift),
+       which leaks past the viewport and creates whitespace + horizontal pannable
+       area when the user pinch-zooms. The front-row hearts (38%/48%/56%) sit over
+       the phone face — keep those and drop the side hearts on mobile. */
+    .hearts.back { display: none; }
+    .hearts.front {
+      left: 0; right: 0;
+      overflow: hidden;
+      contain: layout paint;
+      clip-path: inset(0);
+    }
   }
   .hearts.back  { z-index: 1; }
   .hearts.front { z-index: 3; }
@@ -716,7 +728,15 @@
     pointer-events: none;
   }
   @media (max-width: 960px) {
-    .confetti { left: 0; right: 0; overflow: hidden; }
+    /* Same iOS Safari overflow-clip-bypass issue as .hearts above —
+       drop the side confetti, keep only the centered front pieces. */
+    .confetti.back { display: none; }
+    .confetti.front {
+      left: 0; right: 0;
+      overflow: hidden;
+      contain: layout paint;
+      clip-path: inset(0);
+    }
   }
   .confetti.back  { z-index: 1; }
   .confetti.front { z-index: 3; }
