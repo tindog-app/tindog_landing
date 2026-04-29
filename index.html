@@ -504,13 +504,23 @@
        hearts are positioned at the screen edges (left: 2%..99% with extra drift),
        which leaks past the viewport and creates whitespace + horizontal pannable
        area when the user pinch-zooms. The front-row hearts (38%/48%/56%) sit over
-       the phone face — keep those and drop the side hearts on mobile. */
-    .hearts.back { display: none; }
+       the phone face — keep those and drop the side hearts on mobile.
+       !important guards against any later override / cached stylesheet. */
+    .hearts.back { display: none !important; }
     .hearts.front {
       left: 0; right: 0;
       overflow: hidden;
       contain: layout paint;
       clip-path: inset(0);
+    }
+    /* Section-level clip — match the match-section pattern that already works
+       for .confetti. overflow: hidden (both axes) is what iOS Safari respects
+       for transformed children; overflow-x: clip alone leaks. The mascot dog
+       sits a few px above the section top, so we bump padding-top to keep it
+       inside the section box before clipping. */
+    .likes-feature {
+      overflow: hidden;
+      padding-top: 88px !important;
     }
   }
   .hearts.back  { z-index: 1; }
