@@ -590,7 +590,15 @@
     .likes-tags { justify-content: center; }
     .likes-feature { margin-bottom: 80px; }
     .likes-phone { width: 320px; height: 670px; margin-bottom: -70px; }
-    .likes-phone-screen iframe { transform: scale(0.69); }
+    /* Drop the transform-scale trick on mobile: iOS Safari includes the
+       iframe's pre-transform 436px width in shrink-to-fit, which forces
+       the whole page to load zoomed-out. Render the iframe at the
+       container's native size instead — the embed is responsive. */
+    .likes-phone-screen iframe {
+      position: static;
+      width: 100%; height: 100%;
+      transform: none;
+    }
     .likes-float-note { display: none; }
   }
 
