@@ -901,8 +901,8 @@
   }
   .footer-inner {
     max-width: 1240px; margin: 0 auto;
-    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 40px;
+    display: flex; justify-content: flex-start; flex-wrap: wrap;
+    gap: 160px;
   }
   .footer-brand img { height: 36px; filter: brightness(0) invert(1); margin-bottom: 16px; }
   .footer-brand p { font-size: 14px; line-height: 1.55; max-width: 280px; margin: 0 0 20px; }
@@ -938,7 +938,7 @@
   @media (max-width: 960px) {
     .nav { padding: 14px 20px; }
     .nav-links { display: none; }
-    section.block { padding: 72px 20px; }
+    section.block, .final-cta-block { padding: 72px 20px; }
     .strip { padding: 28px 20px; }
     .strip-inner { justify-content: center; text-align: center; }
     .strip-stats { justify-content: center; gap: 32px; }
@@ -958,7 +958,12 @@
     .final-cta p { margin-left: auto; margin-right: auto; }
     .final-cta .hero-ctas { justify-content: center; }
     .paw-trail { height: 60px; }
-    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .footer-inner { flex-direction: column; gap: 32px; align-items: center; text-align: center; }
+    .footer-brand img { margin-left: auto; margin-right: auto; display: block; }
+    .footer-brand p { margin-left: auto; margin-right: auto; }
+    .footer-socials { justify-content: center; }
+    .footer-col ul { align-items: center; }
+    .footer-bottom { justify-content: center; text-align: center; }
     .phone { width: 320px; height: 660px; }
     .float-card { display: none; }
     .float-sticker { display: none; }
@@ -1195,10 +1200,6 @@
   <div class="hero-blob b2"></div>
   <div class="hero-inner">
     <div class="hero-copy">
-      <span class="hero-eyebrow hero-load d1">
-        <span class="dot">🐾</span>
-        New — now in Tel Aviv, London &amp; Berlin
-      </span>
       <h1 class="hero-title hero-load d2">
         Find your <span class="accent">perfect match</span><span class="heart">♥</span><br/>
         with a little help from your pup.
@@ -1212,7 +1213,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
           <div><div class="sb-small">Download on the</div><div class="sb-big">App Store</div></div>
         </a>
-        <a class="store-badge" href="#download">
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.tindog.tindog&hl=en_IN" target="_blank">
           <svg viewBox="0 0 24 24"><path fill="#00C853" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1L12 13.4v-.2L3.6 2.3z"/><path fill="#FFAB00" d="M14.9 16.2l-2.9-2.8v-.3l2.9-2.8.1.1 3.4 1.9c1 .6 1 1.5 0 2.1l-3.5 1.8z"/><path fill="#EF3A5D" d="M15 16.1L12 13 3.6 21.4c.4.3 1 .4 1.6.1L15 16.1"/><path fill="#2962FF" d="M15 9.9L5.2 4.4c-.6-.3-1.2-.3-1.6.1L12 13l3-3.1z"/></svg>
           <div><div class="sb-small">GET IT ON</div><div class="sb-big">Google Play</div></div>
         </a>
@@ -1226,7 +1227,7 @@
         </div>
         <div>
           <div class="proof-stars">★★★★★</div>
-          <div><b style="color:var(--color-text-dark-purple)">120K+</b> happy owners &amp; pups matched</div>
+          <div><b style="color:var(--color-text-dark-purple)">10K+</b> happy owners &amp; pups matched</div>
         </div>
       </div>
     </div>
@@ -1255,18 +1256,7 @@
   </div>
 </section>
 
-<!-- ===== TRUSTED STRIP ===== -->
-<div class="strip">
-  <div class="strip-inner reveal">
-    <div class="strip-label">Trusted by dog people everywhere</div>
-    <div class="strip-stats">
-      <div class="strip-stat"><div class="num" data-count="120000" data-suffix="K+">120K+</div><div class="lbl">Pairs matched</div></div>
-      <div class="strip-stat"><div class="num" data-count="4.8" data-suffix=" ★">4.8 ★</div><div class="lbl">App Store rating</div></div>
-      <div class="strip-stat"><div class="num" data-count="32">32</div><div class="lbl">Cities &amp; growing</div></div>
-      <div class="strip-stat"><div class="num" data-count="9" data-suffix=" out of 10">9 out of 10</div><div class="lbl">Dogs approve</div></div>
-    </div>
-  </div>
-</div>
+
 
 <!-- ===== FEATURES ===== -->
 <section class="block" id="features">
@@ -1526,7 +1516,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
           <div><div class="sb-small">Download on the</div><div class="sb-big">App Store</div></div>
         </a>
-        <a class="store-badge" href="#">
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.tindog.tindog&hl=en_IN" target="_blank">
           <svg viewBox="0 0 24 24"><path fill="#00C853" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1L12 13.4v-.2L3.6 2.3z"/><path fill="#FFAB00" d="M14.9 16.2l-2.9-2.8v-.3l2.9-2.8.1.1 3.4 1.9c1 .6 1 1.5 0 2.1l-3.5 1.8z"/><path fill="#EF3A5D" d="M15 16.1L12 13 3.6 21.4c.4.3 1 .4 1.6.1L15 16.1"/><path fill="#2962FF" d="M15 9.9L5.2 4.4c-.6-.3-1.2-.3-1.6.1L12 13l3-3.1z"/></svg>
           <div><div class="sb-small">GET IT ON</div><div class="sb-big">Google Play</div></div>
         </a>
@@ -1542,36 +1532,18 @@
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">
-      <img src="assets/animated_logo.svg" alt="TinDog" />
+      <img src="assets/logo.svg" class="footer-animated-logo" alt="TinDog" />
       <p>Where dog lovers find each other — and where every match starts with a wagging tail.</p>
       <div class="footer-socials">
         <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 2.2c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 10.3 2.6 10.7 2.6 14s0 3.7.1 4.9c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.7a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2.1a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8zm6.2-2.4a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0z"/></svg></a>
-        <a href="#" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.8a5.4 5.4 0 0 1-3.4-1.2V15a5.5 5.5 0 1 1-5.5-5.5c.3 0 .6 0 .9.1v3a2.6 2.6 0 1 0 1.8 2.5V2h2.9a5.4 5.4 0 0 0 3.3 4.8v3z"/></svg></a>
-        <a href="#" aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.3 2H21l-6.6 7.5L22 22h-6l-4.7-6.2L6 22H3.4l7-8L2 2h6.2l4.3 5.7L18.3 2zm-1 18h1.6L7.8 3.9H6L17.3 20z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.324V1.325C24 .597 23.403 0 22.675 0z"/></svg></a>
       </div>
     </div>
-    <div class="footer-col">
-      <h4>Product</h4>
-      <ul>
-        <li><a href="#">Features</a></li>
-        <li><a href="#">How it works</a></li>
-        <li><a href="#">Safety</a></li>
-        <li><a href="#">Cities</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Company</h4>
-      <ul>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Careers</a></li>
-        <li><a href="#">Press</a></li>
-        <li><a href="#">Blog</a></li>
-      </ul>
-    </div>
+
+
     <div class="footer-col">
       <h4>Support</h4>
       <ul>
-        <li><a href="#">Help center</a></li>
         <li><a href="#">Contact us</a></li>
         <li><a href="#">Privacy</a></li>
         <li><a href="#">Terms</a></li>
@@ -1671,7 +1643,7 @@
       if (isFloat) {
         display = v.toFixed(1);
       } else if (target >= 1000) {
-        // Pretty-print as "120K+" style: count up in thousands
+        // Pretty-print as "10K+" style: count up in thousands
         const k1 = v / 1000;
         display = (k1 >= 100 ? Math.round(k1) : k1.toFixed(0));
       } else {
@@ -1749,12 +1721,34 @@
     }, { passive: true });
   }
 
-  // ---- Animated logo runs once ----
+  // ---- Main Animated logo runs once on load ----
   setTimeout(() => {
     document.querySelectorAll('img[src="assets/animated_logo.svg"]').forEach(img => {
       img.src = "assets/logo.svg";
     });
   }, 1950);
+
+  // ---- Footer Animated Logo triggers on scroll ----
+  if ('IntersectionObserver' in window) {
+    const footerLogo = document.querySelector('.footer-animated-logo');
+    if (footerLogo) {
+      const footerLogoObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            // Play animation by swapping to animated SVG
+            footerLogo.src = "assets/animated_logo.svg?v=" + Date.now();
+            // Switch back to static logo after animation completes
+            setTimeout(() => {
+              footerLogo.src = "assets/logo.svg";
+            }, 1950);
+            // Only play once
+            footerLogoObserver.unobserve(footerLogo);
+          }
+        });
+      }, { threshold: 0.1 });
+      footerLogoObserver.observe(footerLogo);
+    }
+  }
 
 })();
 </script>
