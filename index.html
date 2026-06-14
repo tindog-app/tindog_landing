@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, shrink-to-fit=no, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>TinDog — Find Love, One Paw at a Time</title>
 <link rel="stylesheet" href="assets/colors_and_type.css" />
 <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" rel="stylesheet" />
@@ -12,6 +12,19 @@
   html, body { margin: 0; padding: 0; font-family: var(--font-sans); color: var(--color-text-dark); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: clip; width: 100%; max-width: 100vw; position: relative; touch-action: pan-y; }
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
+  :focus-visible {
+    outline: 3px solid rgba(108,75,167,.45);
+    outline-offset: 4px;
+  }
+  .skip-link {
+    position: fixed; left: 16px; top: 12px; z-index: 200;
+    transform: translateY(-140%);
+    background: var(--color-secondary); color: #fff;
+    padding: 10px 14px; border-radius: 10px;
+    font-weight: 800; box-shadow: var(--shadow-lg);
+    transition: transform .2s ease;
+  }
+  .skip-link:focus { transform: translateY(0); }
 
   /* ===== Nav ===== */
   .nav {
@@ -23,6 +36,7 @@
     -webkit-backdrop-filter: blur(16px) saturate(160%);
     border-bottom: 1px solid rgba(108,75,167,.08);
   }
+  .nav-logo-link { display: inline-flex; align-items: center; border-radius: 10px; }
   .nav-logo { height: 32px; }
   .nav-links { display: flex; gap: 36px; }
   .nav-links a {
@@ -30,6 +44,7 @@
     transition: color .2s;
   }
   .nav-links a:hover { color: var(--color-primary); }
+  .nav-links a[aria-current="true"] { color: var(--color-primary); }
   .nav-cta {
     background: var(--color-primary); color: #fff;
     padding: 10px 22px; border-radius: 12px;
@@ -48,7 +63,7 @@
   .hero-inner {
     max-width: 1240px; margin: 0 auto;
     /* Top padding leaves room for Joni sitting on the phone (image height = width × 1082/1024) */
-    padding: 170px 48px 80px;
+    padding: 170px 48px 64px;
     display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px;
     align-items: center;
   }
@@ -107,6 +122,12 @@
     box-shadow: 0 6px 18px rgba(17,17,17,.18);
     cursor: pointer;
   }
+  .store-badge:focus-visible,
+  .nav-cta:focus-visible,
+  .nav-toggle:focus-visible {
+    outline: 3px solid rgba(108,75,167,.45);
+    outline-offset: 4px;
+  }
   .store-badge:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(17,17,17,.25); }
   .store-badge:active { transform: translateY(0); }
   .store-badge svg { width: 30px; height: 30px; }
@@ -126,6 +147,22 @@
   }
   .proof-avatars img:first-child { margin-left: 0; }
   .proof-stars { color: #F5A623; letter-spacing: 1px; font-size: 13px; }
+
+  .hero-trust {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 22px; max-width: 560px;
+  }
+  .hero-trust span {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 11px;
+    background: rgba(255,255,255,.68);
+    border: 1px solid rgba(108,75,167,.14);
+    border-radius: 999px;
+    color: #4b405f;
+    font-size: 13px; font-weight: 800;
+    box-shadow: 0 6px 16px rgba(40,17,88,.06);
+  }
+  .hero-trust .material-symbols-rounded { font-size: 16px; color: var(--color-primary); }
 
   /* ===== Phone mockup ===== */
   .hero-media { position: relative; display: flex; justify-content: center; align-items: center; }
@@ -946,6 +983,7 @@
     .hero-sub { margin-left: auto; margin-right: auto; }
     .hero-ctas { justify-content: center; }
     .hero-proof { justify-content: center; }
+    .hero-trust { justify-content: center; margin-left: auto; margin-right: auto; }
     .features-grid, .tm-grid { grid-template-columns: 1fr; }
     #features > .block-inner > .section-head { text-align: center; }
     #features > .block-inner > .section-head .section-sub { margin-left: auto; margin-right: auto; }
@@ -1175,12 +1213,15 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <!-- ===== NAV ===== -->
-<nav class="nav">
-  <img src="assets/animated_logo.svg" alt="TinDog" class="nav-logo" />
-  <div class="nav-links">
+<nav class="nav" aria-label="Primary navigation">
+  <a class="nav-logo-link" href="#main" aria-label="TinDog home">
+    <img src="assets/animated_logo.svg" alt="TinDog" class="nav-logo" />
+  </a>
+  <div class="nav-links" id="primaryNavLinks">
     <a href="#features">Features</a>
     <a href="#how">How it works</a>
     <a href="#stories">Stories</a>
@@ -1188,19 +1229,20 @@
   </div>
   <div style="display:flex; align-items:center; gap:8px;">
     <button class="nav-cta" onclick="document.getElementById('download').scrollIntoView({behavior:'smooth', block:'start'})">Get the app</button>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primaryNavLinks">
       <span class="material-symbols-rounded">menu</span>
     </button>
   </div>
 </nav>
 
 <!-- ===== HERO ===== -->
-<section class="hero">
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
   <div class="hero-blob b1"></div>
   <div class="hero-blob b2"></div>
   <div class="hero-inner">
     <div class="hero-copy">
-      <h1 class="hero-title hero-load d2">
+      <h1 class="hero-title hero-load d2" id="hero-title">
         Find your <span class="accent">perfect match</span><span class="heart">♥</span><br/>
         with a little help from your pup.
       </h1>
@@ -1209,11 +1251,11 @@
         for date night, a beach-day walk, or just the best dog park buddy in town.
       </p>
       <div class="hero-ctas hero-load d4">
-        <a class="store-badge" href="#download">
+        <a class="store-badge" href="#download" aria-label="Download TinDog on the App Store">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
           <div><div class="sb-small">Download on the</div><div class="sb-big">App Store</div></div>
         </a>
-        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.tindog.tindog&hl=en_IN" target="_blank">
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.tindog.tindog&hl=en_IN" target="_blank" rel="noopener noreferrer" aria-label="Get TinDog on Google Play">
           <svg viewBox="0 0 24 24"><path fill="#00C853" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1L12 13.4v-.2L3.6 2.3z"/><path fill="#FFAB00" d="M14.9 16.2l-2.9-2.8v-.3l2.9-2.8.1.1 3.4 1.9c1 .6 1 1.5 0 2.1l-3.5 1.8z"/><path fill="#EF3A5D" d="M15 16.1L12 13 3.6 21.4c.4.3 1 .4 1.6.1L15 16.1"/><path fill="#2962FF" d="M15 9.9L5.2 4.4c-.6-.3-1.2-.3-1.6.1L12 13l3-3.1z"/></svg>
           <div><div class="sb-small">GET IT ON</div><div class="sb-big">Google Play</div></div>
         </a>
@@ -1229,6 +1271,11 @@
           <div class="proof-stars">★★★★★</div>
           <div><b style="color:var(--color-text-dark-purple)">10K+</b> happy owners &amp; pups matched</div>
         </div>
+      </div>
+      <div class="hero-trust hero-load d5" aria-label="TinDog trust and safety highlights">
+        <span><span class="material-symbols-rounded" aria-hidden="true">verified_user</span> Verified humans</span>
+        <span><span class="material-symbols-rounded" aria-hidden="true">pets</span> Pup-first profiles</span>
+        <span><span class="material-symbols-rounded" aria-hidden="true">location_on</span> Nearby walks</span>
       </div>
     </div>
 
@@ -1252,6 +1299,27 @@
 
       <div class="float-sticker heart">♥</div>
       <div class="float-sticker paw">🐾</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUSTED STRIP ===== -->
+<section class="strip" aria-label="TinDog community stats">
+  <div class="strip-inner">
+    <div class="strip-label">Built for real-world dog people</div>
+    <div class="strip-stats">
+      <div class="strip-stat">
+        <div class="num" data-count="10000" data-suffix="+">10K+</div>
+        <div class="lbl">owners and pups matched</div>
+      </div>
+      <div class="strip-stat">
+        <div class="num" data-count="4.8">4.8</div>
+        <div class="lbl">average early rating</div>
+      </div>
+      <div class="strip-stat">
+        <div class="num" data-count="3" data-suffix=" min">3 min</div>
+        <div class="lbl">to find nearby profiles</div>
+      </div>
     </div>
   </div>
 </section>
@@ -1512,11 +1580,11 @@
       <h2>Your next walk<br/>could change everything.</h2>
       <p>Free to download. Free to swipe. The only thing you need is a dog — and the willingness to meet someone who'll love them as much as you do.</p>
       <div class="hero-ctas">
-        <a class="store-badge" href="#">
+        <a class="store-badge" href="#download" aria-label="Download TinDog on the App Store">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
           <div><div class="sb-small">Download on the</div><div class="sb-big">App Store</div></div>
         </a>
-        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.tindog.tindog&hl=en_IN" target="_blank">
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.tindog.tindog&hl=en_IN" target="_blank" rel="noopener noreferrer" aria-label="Get TinDog on Google Play">
           <svg viewBox="0 0 24 24"><path fill="#00C853" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1L12 13.4v-.2L3.6 2.3z"/><path fill="#FFAB00" d="M14.9 16.2l-2.9-2.8v-.3l2.9-2.8.1.1 3.4 1.9c1 .6 1 1.5 0 2.1l-3.5 1.8z"/><path fill="#EF3A5D" d="M15 16.1L12 13 3.6 21.4c.4.3 1 .4 1.6.1L15 16.1"/><path fill="#2962FF" d="M15 9.9L5.2 4.4c-.6-.3-1.2-.3-1.6.1L12 13l3-3.1z"/></svg>
           <div><div class="sb-small">GET IT ON</div><div class="sb-big">Google Play</div></div>
         </a>
@@ -1527,6 +1595,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <!-- ===== FOOTER ===== -->
 <footer>
@@ -1544,9 +1613,9 @@
     <div class="footer-col">
       <h4>Support</h4>
       <ul>
-        <li><a href="#">Contact us</a></li>
-        <li><a href="#">Privacy</a></li>
-        <li><a href="#">Terms</a></li>
+        <li><a href="mailto:tindog1111@gmail.com">Contact us</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
       </ul>
     </div>
   </div>
@@ -1559,21 +1628,6 @@
 <script>
 (function () {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // ---- Block pinch-zoom on iOS Safari (some versions ignore user-scalable=no) ----
-  ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
-    document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
-  });
-  // Block double-tap zoom and any 2-finger touch zoom that slips past the gesture handlers
-  document.addEventListener('touchmove', (e) => {
-    if (e.touches.length > 1) e.preventDefault();
-  }, { passive: false });
-  let lastTouchEnd = 0;
-  document.addEventListener('touchend', (e) => {
-    const now = Date.now();
-    if (now - lastTouchEnd < 300) e.preventDefault();
-    lastTouchEnd = now;
-  }, { passive: false });
 
   // ---- Top scroll progress bar ----
   const progress = document.getElementById('scrollProgress');
@@ -1599,16 +1653,40 @@
   // ---- Mobile hamburger ----
   const toggle = document.querySelector('.nav-toggle');
   if (toggle) {
+    function closeMenu() {
+      nav.classList.remove('menu-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
     toggle.addEventListener('click', () => {
       const open = nav.classList.toggle('menu-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     nav.querySelectorAll('.nav-links a').forEach(a => {
-      a.addEventListener('click', () => {
-        nav.classList.remove('menu-open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
+      a.addEventListener('click', closeMenu);
     });
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('menu-open') && !nav.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+  }
+
+  // ---- Mark the visible section in the nav ----
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const navSections = navAnchors
+    .map(a => ({ link: a, section: document.querySelector(a.getAttribute('href')) }))
+    .filter(item => item.section);
+  if ('IntersectionObserver' in window && navSections.length) {
+    const sectionIO = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navAnchors.forEach(a => a.removeAttribute('aria-current'));
+        const active = navSections.find(item => item.section === entry.target);
+        if (active) active.link.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    navSections.forEach(item => sectionIO.observe(item.section));
   }
 
   // ---- Reveal-on-scroll ----
@@ -1645,7 +1723,7 @@
       } else if (target >= 1000) {
         // Pretty-print as "10K+" style: count up in thousands
         const k1 = v / 1000;
-        display = (k1 >= 100 ? Math.round(k1) : k1.toFixed(0));
+        display = (k1 >= 100 ? Math.round(k1) : k1.toFixed(0)) + 'K';
       } else {
         display = Math.round(v).toLocaleString();
       }
