@@ -1,0 +1,3 @@
+# Netlify clean URLs for the legal pages (store metadata can use /privacy and /terms)
+/privacy   /privacy.html   200
+/terms     /terms.html     200
