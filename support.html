@@ -1,0 +1,125 @@
+<!doctype html>
+<!--
+  TinDog — Support (bilingual he/en)
+  Language: ?lang=he | ?lang=en  (default: he, RTL). Toggle button in header.
+-->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TinDog — תמיכה / Support</title>
+  <meta name="robots" content="index,follow" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/colors_and_type.css" />
+  <style>
+    html, body { margin: 0; padding: 0; background: var(--gradient-header); color: var(--color-text-dark); -webkit-font-smoothing: antialiased; }
+    body { font-family: var(--font-sans); line-height: var(--line-normal); }
+    .legal-shell { max-width: 760px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-10); }
+    .legal-card { background: var(--color-white); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); padding: clamp(20px, 5vw, 48px); }
+    .legal-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); flex-wrap: wrap; }
+    .legal-brand { display: flex; align-items: center; gap: var(--space-3); }
+    .legal-brand img { height: 40px; width: auto; }
+    .legal-brand span { font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: 22px; color: var(--color-secondary); }
+    .lang-toggle { display: inline-flex; background: var(--color-light-primary-2); border: 1px solid var(--color-divider); border-radius: var(--radius-pill); padding: 3px; }
+    .lang-toggle button { font-family: var(--font-sans); font-weight: var(--weight-bold); font-size: 14px; border: 0; background: transparent; color: var(--color-text-grey); padding: 6px 14px; border-radius: var(--radius-pill); cursor: pointer; }
+    .lang-toggle button[aria-pressed="true"] { background: var(--color-primary); color: var(--color-white); }
+    h1 { font-family: var(--font-display); font-size: clamp(26px, 6vw, 32px); font-weight: var(--weight-extrabold); color: var(--color-text-dark-purple); line-height: var(--line-tight); margin: 0 0 var(--space-2); }
+    .updated { font-size: 14px; color: var(--color-text-grey); margin: 0 0 var(--space-6); }
+    h2 { font-family: var(--font-display); font-size: 20px; font-weight: var(--weight-bold); color: var(--color-text-dark-purple); line-height: var(--line-snug); margin: var(--space-8) 0 var(--space-3); }
+    p, li { font-size: 16px; color: var(--color-text-dark); }
+    a { color: var(--color-primary); font-weight: var(--weight-bold); }
+    ul { padding-inline-start: 1.3em; }
+    li { margin-bottom: var(--space-2); }
+    table { width: 100%; border-collapse: collapse; margin: var(--space-4) 0; font-size: 15px; }
+    th, td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--color-divider); vertical-align: top; }
+    th { color: var(--color-text-dark-purple); font-weight: var(--weight-bold); background: var(--color-light-primary-2); }
+    .draft-banner { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: var(--radius-md); padding: 10px 14px; font-size: 13px; font-weight: var(--weight-semibold); margin-bottom: var(--space-5); }
+    .legal-footer { margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--color-divider); font-size: 14px; color: var(--color-text-grey); }
+    h3 { font-family: var(--font-display); font-size: 17px; font-weight: var(--weight-bold); color: var(--color-text-dark-purple); margin: var(--space-5) 0 var(--space-2); }
+    .steps li { margin-bottom: var(--space-3); }
+    .note { background: var(--color-light-primary-2); border-radius: var(--radius-md); padding: 12px 16px; font-size: 15px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="legal-shell">
+    <div class="legal-card">
+      <div class="legal-top">
+        <a class="legal-brand" href="/"><img src="assets/logo.svg" alt="TinDog" /></a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="he" aria-pressed="true">עברית</button>
+          <button type="button" data-lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+
+      <!-- ===================== HEBREW ===================== -->
+      <article lang="he" dir="rtl" data-content="he">
+        <h1>תמיכה</h1>
+        <p class="updated">עודכן לאחרונה: 20 באוקטובר 2026</p>
+
+        <p>צריכים עזרה עם TinDog? אנחנו כאן. כתבו לנו ונחזור אליכם בהקדם, בדרך כלל בתוך 3 ימי עסקים.</p>
+
+        <h2>יצירת קשר</h2>
+        <p>דוא"ל: <a href="mailto:tindog1111@gmail.com?subject=TinDog%20Support">tindog1111@gmail.com</a></p>
+        <p>כדי שנוכל לעזור מהר, ציינו את כתובת הדוא"ל של החשבון, סוג המכשיר (iPhone / Android) ותיאור קצר של הבעיה. אפשר גם לפנות דרך האפליקציה: <strong>פרופיל ← תפריט ← הגדרות ← צור קשר</strong>.</p>
+
+        <h2>שאלות נפוצות</h2>
+        <h3>איך מדווחים על משתמש או חוסמים אותו?</h3>
+        <p>בצ'אט עם המשתמש פתחו את התפריט בראש המסך ובחרו "דיווח" או "חסימה". אנחנו בודקים כל דיווח. משתמשים שחסמתם מופיעים במסך ההגדרות, ושם אפשר גם לבטל חסימה.</p>
+        <h3>איך משחזרים רכישה או מנוי?</h3>
+        <p>במסך ההגדרות בחרו "שחזור רכישות". השחזור עובד עם אותו חשבון Apple ID / Google שבו בוצעה הרכישה.</p>
+        <h3>איך מבטלים מנוי?</h3>
+        <p>המנויים מנוהלים על ידי החנות. ב-iPhone: הגדרות ← [השם שלכם] ← מינויים. ב-Android: Google Play ← פרופיל ← תשלומים ומינויים ← מינויים. מחיקת החשבון <strong>לא</strong> מבטלת את המנוי בחנות.</p>
+        <h3>איך מוחקים את החשבון?</h3>
+        <p>אפשר למחוק את החשבון ישירות מהאפליקציה, או לבקש מחיקה בדוא"ל. ההוראות המלאות נמצאות ב<a href="/delete-account?lang=he">דף מחיקת החשבון</a>.</p>
+
+        <div class="legal-footer">© 2026 TinDog · <a href="/">חזרה לאתר</a> · <a href="/privacy?lang=he">מדיניות פרטיות</a> · <a href="/terms?lang=he">תנאי שימוש</a> · <a href="/delete-account?lang=he">מחיקת חשבון</a></div>
+      </article>
+
+      <!-- ===================== ENGLISH ===================== -->
+      <article lang="en" dir="ltr" data-content="en" hidden>
+        <h1>Support</h1>
+        <p class="updated">Last updated: October 20, 2026</p>
+
+        <p>Need help with TinDog? We're here. Email us and we'll get back to you as soon as we can, usually within 3 business days.</p>
+
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:tindog1111@gmail.com?subject=TinDog%20Support">tindog1111@gmail.com</a></p>
+        <p>To help us help you faster, include your account email, your device type (iPhone / Android) and a short description of the issue. You can also reach us from the app: <strong>Profile → menu → Settings → Contact us</strong>.</p>
+
+        <h2>FAQ</h2>
+        <h3>How do I report or block a user?</h3>
+        <p>In your chat with the user, open the menu at the top of the screen and choose "Report" or "Block". We review every report. Users you've blocked are listed in Settings, where you can also unblock them.</p>
+        <h3>How do I restore a purchase or subscription?</h3>
+        <p>Go to Settings and tap "Restore purchases". Restoring works with the same Apple ID / Google account you purchased with.</p>
+        <h3>How do I cancel a subscription?</h3>
+        <p>Subscriptions are managed by the store. On iPhone: Settings → [your name] → Subscriptions. On Android: Google Play → Profile → Payments &amp; subscriptions → Subscriptions. Deleting your account does <strong>not</strong> cancel a store subscription.</p>
+        <h3>How do I delete my account?</h3>
+        <p>You can delete your account directly in the app, or request deletion by email. Full instructions are on the <a href="/delete-account?lang=en">account deletion page</a>.</p>
+
+        <div class="legal-footer">© 2026 TinDog · <a href="/">Back to site</a> · <a href="/privacy?lang=en">Privacy Policy</a> · <a href="/terms?lang=en">Terms of Use</a> · <a href="/delete-account?lang=en">Delete account</a></div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.lang-toggle button');
+      var articles = { he: document.querySelector('[data-content="he"]'), en: document.querySelector('[data-content="en"]') };
+      function setLang(lang) {
+        if (lang !== 'he' && lang !== 'en') lang = 'he';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+        articles.he.hidden = lang !== 'he';
+        articles.en.hidden = lang !== 'en';
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
+        try { history.replaceState(null, '', '?lang=' + lang); } catch (e) {}
+      }
+      buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+      var param = new URLSearchParams(location.search).get('lang');
+      var initial = param || (navigator.language && navigator.language.toLowerCase().indexOf('he') === 0 ? 'he' : (param ? param : 'he'));
+      setLang(initial);
+    })();
+  </script>
+</body>
+</html>

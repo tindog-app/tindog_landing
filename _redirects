@@ -1,3 +1,5 @@
-# Netlify clean URLs for the legal pages (store metadata can use /privacy and /terms)
+# Netlify clean URLs for the legal/support pages (store metadata can use /privacy, /terms, /support and /delete-account)
 /privacy   /privacy.html   200
 /terms     /terms.html     200
+/support          /support.html          200
+/delete-account   /delete-account.html   200

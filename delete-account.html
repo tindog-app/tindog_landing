@@ -1,0 +1,142 @@
+<!doctype html>
+<!--
+  TinDog — Account deletion (bilingual he/en)
+  Language: ?lang=he | ?lang=en  (default: he, RTL). Toggle button in header.
+-->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TinDog — מחיקת חשבון / Delete your account</title>
+  <meta name="robots" content="index,follow" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/colors_and_type.css" />
+  <style>
+    html, body { margin: 0; padding: 0; background: var(--gradient-header); color: var(--color-text-dark); -webkit-font-smoothing: antialiased; }
+    body { font-family: var(--font-sans); line-height: var(--line-normal); }
+    .legal-shell { max-width: 760px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-10); }
+    .legal-card { background: var(--color-white); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); padding: clamp(20px, 5vw, 48px); }
+    .legal-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); flex-wrap: wrap; }
+    .legal-brand { display: flex; align-items: center; gap: var(--space-3); }
+    .legal-brand img { height: 40px; width: auto; }
+    .legal-brand span { font-family: var(--font-display); font-weight: var(--weight-extrabold); font-size: 22px; color: var(--color-secondary); }
+    .lang-toggle { display: inline-flex; background: var(--color-light-primary-2); border: 1px solid var(--color-divider); border-radius: var(--radius-pill); padding: 3px; }
+    .lang-toggle button { font-family: var(--font-sans); font-weight: var(--weight-bold); font-size: 14px; border: 0; background: transparent; color: var(--color-text-grey); padding: 6px 14px; border-radius: var(--radius-pill); cursor: pointer; }
+    .lang-toggle button[aria-pressed="true"] { background: var(--color-primary); color: var(--color-white); }
+    h1 { font-family: var(--font-display); font-size: clamp(26px, 6vw, 32px); font-weight: var(--weight-extrabold); color: var(--color-text-dark-purple); line-height: var(--line-tight); margin: 0 0 var(--space-2); }
+    .updated { font-size: 14px; color: var(--color-text-grey); margin: 0 0 var(--space-6); }
+    h2 { font-family: var(--font-display); font-size: 20px; font-weight: var(--weight-bold); color: var(--color-text-dark-purple); line-height: var(--line-snug); margin: var(--space-8) 0 var(--space-3); }
+    p, li { font-size: 16px; color: var(--color-text-dark); }
+    a { color: var(--color-primary); font-weight: var(--weight-bold); }
+    ul { padding-inline-start: 1.3em; }
+    li { margin-bottom: var(--space-2); }
+    table { width: 100%; border-collapse: collapse; margin: var(--space-4) 0; font-size: 15px; }
+    th, td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--color-divider); vertical-align: top; }
+    th { color: var(--color-text-dark-purple); font-weight: var(--weight-bold); background: var(--color-light-primary-2); }
+    .draft-banner { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: var(--radius-md); padding: 10px 14px; font-size: 13px; font-weight: var(--weight-semibold); margin-bottom: var(--space-5); }
+    .legal-footer { margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--color-divider); font-size: 14px; color: var(--color-text-grey); }
+    .steps li { margin-bottom: var(--space-3); }
+    .note { background: var(--color-light-primary-2); border-radius: var(--radius-md); padding: 12px 16px; font-size: 15px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="legal-shell">
+    <div class="legal-card">
+      <div class="legal-top">
+        <a class="legal-brand" href="/"><img src="assets/logo.svg" alt="TinDog" /></a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="he" aria-pressed="true">עברית</button>
+          <button type="button" data-lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+
+      <!-- ===================== HEBREW ===================== -->
+      <article lang="he" dir="rtl" data-content="he">
+        <h1>מחיקת חשבון TinDog</h1>
+        <p class="updated">עודכן לאחרונה: 20 באוקטובר 2026</p>
+
+        <p>אפשר למחוק את חשבון TinDog ואת הנתונים שלו בכל עת, ישירות מהאפליקציה או בבקשה בדוא"ל.</p>
+
+        <h2>מחיקה מתוך האפליקציה</h2>
+        <ol class="steps">
+          <li>פתחו את האפליקציה והתחברו לחשבון שברצונכם למחוק.</li>
+          <li>עברו למסך <strong>הפרופיל</strong> ופתחו את התפריט בראש המסך.</li>
+          <li>בחרו <strong>הגדרות</strong>, וגללו אל <strong>אזור מסוכן</strong>.</li>
+          <li>הקישו על <strong>מחק חשבון</strong>, הקלידו את המילה <strong>מחיקה</strong> לאישור, ואז הקישו על <strong>מחיקת החשבון לצמיתות</strong>.</li>
+        </ol>
+        <p>המחיקה מתבצעת מיד והיא סופית.</p>
+
+        <h2>מחיקה בבקשה בדוא"ל (בלי האפליקציה)</h2>
+        <p>אם אין לכם גישה לאפליקציה, שלחו בקשה אל <a href="mailto:tindog1111@gmail.com?subject=TinDog%20account%20deletion%20request">tindog1111@gmail.com</a> מכתובת הדוא"ל הרשומה בחשבון, עם הנושא "בקשה למחיקת חשבון". נאמת את הבעלות על החשבון ונטפל בבקשה בתוך 3 ימי עסקים.</p>
+
+        <h2>מה נמחק</h2>
+        <ul>
+          <li>הפרופיל ופרטי החשבון שלכם</li>
+          <li>פרופילי הכלבים שלכם</li>
+          <li>ההתאמות, הלייקים והצ'אטים שלכם</li>
+          <li>התמונות שהעליתם</li>
+        </ul>
+        <p>כמפורט ב<a href="/privacy?lang=he">מדיניות הפרטיות</a>, ייתכן שמידע מסוים יישמר לתקופה מוגבלת כשהדבר נדרש לפי דין, לצורכי אבטחה ומניעת הונאה, או ליישוב מחלוקות. רישומי רכישות נשמרים אצל Apple / Google לפי המדיניות שלהן.</p>
+
+        <p class="note"><strong>שימו לב:</strong> מחיקת החשבון <strong>לא</strong> מבטלת מנוי פעיל. בטלו אותו בהגדרות המנויים של App Store או של Google Play.</p>
+
+        <div class="legal-footer">© 2026 TinDog · <a href="/">חזרה לאתר</a> · <a href="/support?lang=he">תמיכה</a> · <a href="/privacy?lang=he">מדיניות פרטיות</a> · <a href="/terms?lang=he">תנאי שימוש</a></div>
+      </article>
+
+      <!-- ===================== ENGLISH ===================== -->
+      <article lang="en" dir="ltr" data-content="en" hidden>
+        <h1>Delete your TinDog account</h1>
+        <p class="updated">Last updated: October 20, 2026</p>
+
+        <p>You can delete your TinDog account and its data at any time, either directly in the app or by email request.</p>
+
+        <h2>Delete in the app</h2>
+        <ol class="steps">
+          <li>Open the app and sign in to the account you want to delete.</li>
+          <li>Go to the <strong>Profile</strong> screen and open the menu at the top.</li>
+          <li>Tap <strong>Settings</strong>, then scroll to <strong>Danger zone</strong>.</li>
+          <li>Tap <strong>Delete Account</strong>, type <strong>DELETE</strong> to confirm, then tap <strong>Permanently delete my account</strong>.</li>
+        </ol>
+        <p>Deletion happens immediately and is final.</p>
+
+        <h2>Request deletion by email (without the app)</h2>
+        <p>If you can't access the app, email <a href="mailto:tindog1111@gmail.com?subject=TinDog%20account%20deletion%20request">tindog1111@gmail.com</a> from the email address registered on your account, with the subject "Account deletion request". We'll verify that you own the account and handle the request within 3 business days.</p>
+
+        <h2>What gets deleted</h2>
+        <ul>
+          <li>Your profile and account details</li>
+          <li>Your dog profiles</li>
+          <li>Your matches, likes and chats</li>
+          <li>The photos you uploaded</li>
+        </ul>
+        <p>As described in our <a href="/privacy?lang=en">Privacy Policy</a>, some information may be kept for a limited period where required by law, for security and fraud prevention, or to resolve disputes. Purchase records are kept by Apple / Google under their own policies.</p>
+
+        <p class="note"><strong>Note:</strong> deleting your account does <strong>not</strong> cancel an active subscription. Cancel it in your App Store or Google Play subscription settings.</p>
+
+        <div class="legal-footer">© 2026 TinDog · <a href="/">Back to site</a> · <a href="/support?lang=en">Support</a> · <a href="/privacy?lang=en">Privacy Policy</a> · <a href="/terms?lang=en">Terms of Use</a></div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.lang-toggle button');
+      var articles = { he: document.querySelector('[data-content="he"]'), en: document.querySelector('[data-content="en"]') };
+      function setLang(lang) {
+        if (lang !== 'he' && lang !== 'en') lang = 'he';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+        articles.he.hidden = lang !== 'he';
+        articles.en.hidden = lang !== 'en';
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
+        try { history.replaceState(null, '', '?lang=' + lang); } catch (e) {}
+      }
+      buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+      var param = new URLSearchParams(location.search).get('lang');
+      var initial = param || (navigator.language && navigator.language.toLowerCase().indexOf('he') === 0 ? 'he' : (param ? param : 'he'));
+      setLang(initial);
+    })();
+  </script>
+</body>
+</html>
