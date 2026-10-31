@@ -1,0 +1,14 @@
+# Netlify response headers for every path.
+#
+# The per-page Content-Security-Policy lives in a <meta> tag in each HTML file
+# (the likes embed needs a looser policy for in-browser Babel, and Netlify
+# would merge overlapping path rules into one combined policy). The header CSP
+# below carries only the directives a <meta> tag cannot enforce, so browsers
+# apply both: the header's framing rules plus the page's own policy.
+/*
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000
