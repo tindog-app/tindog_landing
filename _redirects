@@ -3,3 +3,9 @@
 /terms     /terms.html     200
 /support          /support.html          200
 /delete-account   /delete-account.html   200
+
+# Repo-only files must never be served. `!` forces the rule even though the
+# file exists in the publish directory; the 404 page is served with status 404.
+/README.md   /404.html   404!
+/legal/*     /404.html   404!
+/.gitignore  /404.html   404!

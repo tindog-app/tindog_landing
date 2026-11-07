@@ -21,22 +21,24 @@ const App = () => {
     localStorage.setItem("tindog:likes:tweaks", JSON.stringify(tweaks));
   }, [tweaks]);
 
-  // Edit-mode protocol
+  // Edit-mode protocol. Same-origin only: the embed is framed by our own
+  // landing page, and no other site should drive or observe it.
   React.useEffect(() => {
     const onMsg = (e) => {
+      if (e.origin !== window.location.origin) return;
       const d = e.data || {};
       if (d.type === "__activate_edit_mode") setTweaksOpen(true);
       if (d.type === "__deactivate_edit_mode") setTweaksOpen(false);
     };
     window.addEventListener("message", onMsg);
-    window.parent.postMessage({ type: "__edit_mode_available" }, "*");
+    window.parent.postMessage({ type: "__edit_mode_available" }, window.location.origin);
     return () => window.removeEventListener("message", onMsg);
   }, []);
 
   const update = (k, v) => {
     setTweaks(prev => {
       const next = { ...prev, [k]: v };
-      window.parent.postMessage({ type: "__edit_mode_set_keys", edits: { [k]: v } }, "*");
+      window.parent.postMessage({ type: "__edit_mode_set_keys", edits: { [k]: v } }, window.location.origin);
       return next;
     });
   };
