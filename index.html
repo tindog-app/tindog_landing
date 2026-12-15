@@ -1,1749 +1,561 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TinDog · הכלב שלכם כבר סידר לכם דייט</title>
-<link rel="stylesheet" href="assets/colors_and_type.css" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;700;800&display=swap">
 <style>
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; overflow-x: clip; }
-  html, body { margin: 0; padding: 0; font-family: var(--font-sans); color: var(--color-text-dark); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: clip; width: 100%; max-width: 100vw; position: relative; touch-action: pan-y; }
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
-  :focus-visible {
-    outline: 3px solid rgba(108,75,167,.45);
-    outline-offset: 4px;
-  }
-  .skip-link {
-    position: fixed; inset-inline-start: 16px; top: 12px; z-index: 200;
-    transform: translateY(-140%);
-    background: var(--color-secondary); color: #fff;
-    padding: 10px 14px; border-radius: 10px;
-    font-weight: 800; box-shadow: var(--shadow-lg);
-    transition: transform .2s ease;
-  }
-  .skip-link:focus { transform: translateY(0); }
-
-  /* ===== Nav ===== */
-  .nav {
-    position: sticky; top: 0; z-index: 50;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 48px;
-    background: rgba(255,255,255,.82);
-    backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    border-bottom: 1px solid rgba(108,75,167,.08);
-  }
-  .nav-logo-link { display: inline-flex; align-items: center; border-radius: 10px; }
-  .nav-logo { height: 32px; }
-  .nav-links { display: flex; gap: 36px; }
-  .nav-links a {
-    font-weight: 600; font-size: 15px; color: var(--color-text-dark-purple);
-    transition: color .2s;
-  }
-  .nav-links a:hover { color: var(--color-primary); }
-  .nav-links a[aria-current="true"] { color: var(--color-primary); }
-  .nav-cta {
-    background: var(--color-primary); color: #fff;
-    padding: 10px 22px; border-radius: 12px;
-    font-weight: 700; font-size: 15px;
-    transition: background .2s, transform .15s;
-    border: none; cursor: pointer;
-  }
-  .nav-cta:hover { background: var(--color-primary-hover); }
-  .nav-cta:active { transform: scale(.98); }
-
-  /* ===== Hero ===== */
-  .hero {
-    position: relative; overflow: hidden;
-    background: linear-gradient(135deg, #F9F4FF 0%, #F6E4E9 60%, #FCE8EE 100%);
-  }
-  .hero-inner {
-    max-width: 1240px; margin: 0 auto;
-    /* Top padding leaves room for Joni sitting on the phone (image height = width × 1082/1024) */
-    padding: 170px 48px 64px;
-    display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px;
-    align-items: center;
-  }
-
-  .hero-eyebrow {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 7px 14px 7px 7px;
-    background: #fff; border: 1px solid rgba(108,75,167,.18);
-    border-radius: 999px;
-    font-size: 13px; font-weight: 700; color: var(--color-primary);
-    letter-spacing: .02em;
-    box-shadow: 0 4px 14px rgba(40,17,88,.06);
-  }
-  .hero-eyebrow .dot {
-    width: 22px; height: 22px; border-radius: 50%;
-    background: var(--color-primary); color: #fff;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 13px;
-  }
-
-  .hero-title {
-    font-family: var(--font-display);
-    font-size: clamp(44px, 5.6vw, 76px);
-    font-weight: 900;
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-    color: var(--color-text-dark-purple);
-    margin: 20px 0 18px;
-    text-wrap: balance;
-  }
-  .hero-title .accent {
-    color: var(--color-primary);
-    position: relative; white-space: nowrap;
-  }
-  .hero-title .heart {
-    display: inline-block;
-    color: var(--color-bone-accent);
-    transform: translateY(-4px) rotate(-8deg);
-    font-size: .85em;
-    margin: 0 4px;
-  }
-  .hero-sub {
-    font-size: 19px; line-height: 1.55;
-    color: #3f3754;
-    max-width: 520px;
-    margin: 0 0 32px;
-  }
-
-  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
-  .store-badge {
-    display: inline-flex; align-items: center; gap: 12px;
-    background: #111; color: #fff;
-    padding: 10px 22px 10px 18px;
-    border-radius: 14px;
-    transition: transform .15s, box-shadow .2s;
-    box-shadow: 0 6px 18px rgba(17,17,17,.18);
-    cursor: pointer;
-  }
-  .store-badge:focus-visible,
-  .nav-cta:focus-visible,
-  .nav-toggle:focus-visible {
-    outline: 3px solid rgba(108,75,167,.45);
-    outline-offset: 4px;
-  }
-  .store-badge:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(17,17,17,.25); }
-  .store-badge:active { transform: translateY(0); }
-  .store-badge svg { width: 30px; height: 30px; }
-  .store-badge .sb-small { font-size: 11px; opacity: .8; line-height: 1; margin-bottom: 3px; }
-  .store-badge .sb-big { font-size: 18px; font-weight: 700; line-height: 1; letter-spacing: .01em; }
-
-
-  .hero-trust {
-    display: flex; flex-wrap: wrap; gap: 10px;
-    margin-top: 22px; max-width: 560px;
-  }
-  .hero-trust span {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 8px 11px;
-    background: rgba(255,255,255,.68);
-    border: 1px solid rgba(108,75,167,.14);
-    border-radius: 999px;
-    color: #4b405f;
-    font-size: 13px; font-weight: 800;
-    box-shadow: 0 6px 16px rgba(40,17,88,.06);
-  }
-  .hero-trust .material-symbols-rounded { font-size: 16px; color: var(--color-primary); }
-
-  /* ===== Phone mockup ===== */
-  .hero-media { position: relative; display: flex; justify-content: center; align-items: center; }
-
-  .phone {
-    position: relative;
-    width: 300px; height: 620px;
-    background: #0c0b10;
-    border-radius: 48px;
-    padding: 12px;
-    box-shadow:
-      0 40px 80px -20px rgba(40,17,88,.35),
-      0 20px 40px -10px rgba(40,17,88,.25),
-      inset 0 0 0 2px rgba(255,255,255,.06);
-  }
-  .phone::before {
-    content: ""; position: absolute; top: 22px; left: 50%; transform: translateX(-50%);
-    width: 110px; height: 28px; background: #0c0b10; border-radius: 999px; z-index: 3;
-  }
-  .phone-screen {
-    width: 100%; height: 100%; border-radius: 38px; overflow: hidden;
-    position: relative; background: #fff;
-  }
-  .phone-screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  /* Mascot Joni sitting on top of the hero phone.
-     The PNG is 1024×1536 but the dog body only fills the top 1082px — there's
-     ~30% transparent space below him. We crop with aspect-ratio + object-fit
-     so the rendered box matches the dog body, then anchor its bottom edge to
-     the phone's top edge. Fully proportional at any width. */
-  .hero-presenter {
-    position: absolute;
-    left: 50%;
-    bottom: 100%;
-    width: 160px;
-    aspect-ratio: 1024 / 1082;
-    height: auto;
-    object-fit: cover;
-    object-position: top;
-    transform: translateX(-50%);
-    z-index: 4;
-    pointer-events: none;
-    filter: drop-shadow(0 14px 22px rgba(40, 17, 88, 0.28));
-  }
-  @media (max-width: 960px) {
-    .hero-presenter { width: 180px; }
-  }
-  @media (max-width: 560px) {
-    .hero-presenter { width: 160px; }
-    /* Keeping gap 32px to ensure mobile spacing */
-    .hero-inner { gap: 32px; }
-  }
-
-  /* Floating match card next to phone */
-  .float-card {
-    position: absolute;
-    background: #fff; border-radius: 20px;
-    box-shadow: 0 16px 40px rgba(40,17,88,.18);
-    padding: 14px 16px;
-    display: flex; align-items: center; gap: 12px;
-    animation: float 4s ease-in-out infinite;
-  }
-  .float-card.tl { top: 48px; left: -32px; animation-delay: -1s; }
-  .float-card.br { bottom: 80px; right: -32px; }
-  .float-card .fc-icon {
-    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-    display: grid; place-items: center;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-bone-accent));
-    color: #fff;
-  }
-  .float-card .fc-icon .material-symbols-rounded { font-size: 22px; }
-  .float-card .fc-text { font-size: 13px; line-height: 1.3; }
-  .float-card .fc-text b { display: block; color: var(--color-text-dark-purple); font-weight: 800; font-size: 14px; }
-  .float-card .fc-text span { color: #7a7289; }
-
-  .float-sticker {
-    position: absolute;
-    width: 68px; height: 68px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 30px; color: #fff;
-    box-shadow: 0 12px 30px rgba(233,30,99,.35);
-    animation: pulse 2.4s ease-in-out infinite;
-  }
-  .float-sticker.heart { top: 180px; right: -10px; background: var(--color-primary); }
-  .float-sticker.paw { bottom: 40px; left: -20px; background: var(--color-bone-accent); animation-delay: -1.2s; }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-  }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-  }
-
-  /* Hero background blobs */
-  .hero-blob {
-    position: absolute; border-radius: 50%;
-    filter: blur(60px); opacity: .55; pointer-events: none;
-  }
-  .hero-blob.b1 { width: 380px; height: 380px; background: #E9DCF7; top: -80px; right: -60px; }
-  .hero-blob.b2 { width: 300px; height: 300px; background: #F6D5DD; bottom: -100px; left: 30%; opacity: .7; }
-  @media (max-width: 960px) {
-    .hero-blob { display: none; }
-  }
-
-  /* ===== Trusted strip ===== */
-  .strip {
-    padding: 36px 48px;
-    background: #fff;
-    border-top: 1px solid rgba(108,75,167,.06);
-    border-bottom: 1px solid rgba(108,75,167,.06);
-  }
-  .strip-inner {
-    max-width: 1240px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 32px; flex-wrap: wrap;
-  }
-  .strip-label {
-    font-size: 13px; font-weight: 700; letter-spacing: .12em;
-    text-transform: uppercase; color: #8a829d;
-  }
-  .strip-stats { display: flex; gap: 56px; flex-wrap: wrap; }
-  .strip-stat .num {
-    font-family: var(--font-display);
-    font-size: 26px; font-weight: 900; color: var(--color-text-dark-purple);
-    line-height: 1; letter-spacing: -0.02em;
-  }
-  .strip-stat .lbl {
-    font-size: 13px; color: #7a7289; margin-top: 6px; font-weight: 600;
-  }
-
-  /* ===== Section scaffolding ===== */
-  section.block { padding: 112px 48px; overflow-x: clip; }
-  .final-cta-block { overflow-x: clip; }
-  .strip { overflow-x: clip; }
-  .block-inner { max-width: 1240px; margin: 0 auto; }
-
-  .section-eyebrow {
-    display: inline-block;
-    font-size: 13px; font-weight: 800; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--color-primary);
-    margin-bottom: 14px;
-  }
-  .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(36px, 4vw, 56px);
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: var(--color-text-dark-purple);
-    margin: 0 0 16px;
-    text-wrap: balance;
-  }
-  .section-sub {
-    font-size: 19px; line-height: 1.55; color: #5a5169;
-    max-width: 640px;
-  }
-  .section-head.center { text-align: center; }
-  .section-head.center .section-sub { margin: 0 auto; }
-
-  /* ===== Features ===== */
-  .features-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    gap: 24px; margin-top: 64px;
-  }
-  @media (max-width: 1200px) {
-    .features-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  .feature {
-    --accent: #6C4BA7;
-    --accent-2: #8B6ABF;
-    background:
-      linear-gradient(180deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,.95) 100%),
-      radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%);
-    background-color: #fff;
-    border: 1px solid rgba(108,75,167,.1);
-    border-radius: 28px;
-    padding: 36px 30px 32px;
-    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .25s;
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .feature::before {
-    content: "";
-    position: absolute;
-    top: -40px; right: -40px;
-    width: 160px; height: 160px;
-    border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%);
-    z-index: -1;
-    opacity: .55;
-    transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .3s;
-  }
-  .feature::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 28px;
-    pointer-events: none;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 35%, transparent), transparent 60%);
-    opacity: 0;
-    transition: opacity .35s;
-    mix-blend-mode: overlay;
-  }
-  .feature:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 28px 50px -12px color-mix(in srgb, var(--accent) 30%, rgba(40,17,88,.18));
-    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
-  }
-  .feature:hover::before { transform: scale(1.25) translate(10px, -10px); opacity: .8; }
-  .feature:hover::after { opacity: .25; }
-  .feature:hover .feature-icon { transform: translateY(-4px) rotate(-4deg); }
-
-  .feature-icon {
-    width: 64px; height: 64px;
-    border-radius: 20px;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 22px;
-    color: #fff;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    box-shadow:
-      0 12px 24px -6px color-mix(in srgb, var(--accent) 55%, transparent),
-      inset 0 1px 0 rgba(255,255,255,.25);
-    position: relative;
-    transition: transform .35s cubic-bezier(.2,.8,.2,1);
-  }
-  .feature-icon::after {
-    content: "";
-    position: absolute;
-    inset: -8px;
-    border-radius: 26px;
-    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 35%, transparent), transparent 65%);
-    z-index: -1;
-    filter: blur(8px);
-  }
-  .feature-icon .material-symbols-rounded { font-size: 32px; }
-  .feature.f1 { --accent: #6C4BA7; --accent-2: #8B6ABF; }
-  .feature.f2 { --accent: #E91E63; --accent-2: #F25B8C; }
-  .feature.f3 { --accent: #281158; --accent-2: #4A2E7D; }
-  .feature.f5 { --accent: #F5A623; --accent-2: #EF3A5D; }
-
-  .feature h3 {
-    font-family: var(--font-display);
-    font-size: 22px; font-weight: 800;
-    color: var(--color-text-dark-purple);
-    margin: 0 0 12px;
-    letter-spacing: -0.01em;
-  }
-  .feature p {
-    font-size: 15px; line-height: 1.6; color: #5a5169; margin: 0;
-  }
-
-  /* Big dual-tone showcase card */
-  .showcase {
-    margin-top: 40px;
-    display: grid; grid-template-columns: 1.1fr 1fr;
-    background: var(--color-secondary);
-    border-radius: 32px;
-    overflow: hidden;
-    color: #fff;
-    position: relative;
-  }
-  .showcase-text { padding: 56px 56px 56px 56px; }
-  .showcase h3 {
-    font-family: var(--font-display);
-    font-size: 40px; font-weight: 900;
-    line-height: 1.05; letter-spacing: -0.02em;
-    margin: 0 0 16px;
-    text-wrap: balance;
-  }
-  .showcase p { font-size: 17px; line-height: 1.55; color: rgba(255,255,255,.75); margin: 0 0 24px; max-width: 460px; }
-  .showcase .bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
-  .showcase .bullets li {
-    display: flex; align-items: center; gap: 12px;
-    font-size: 15px;
-  }
-  .showcase .bullets .material-symbols-rounded {
-    font-size: 18px; color: var(--color-light-primary);
-    background: rgba(233,220,247,.15);
-    width: 28px; height: 28px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .showcase-media {
-    position: relative;
-    background: linear-gradient(135deg, rgba(233,30,99,.25), rgba(108,75,167,.15));
-    display: flex; align-items: center; justify-content: center;
-    padding: 40px;
-  }
-  .showcase-media .phone { width: 240px; height: 500px; transform: rotate(4deg); }
-
-  /* ===== Likes Feature Section ===== */
-  .likes-feature {
-    background: linear-gradient(180deg, #F9F4FF 0%, #FCE8EE 100%);
-    position: relative;
-    overflow-x: clip;
-    overflow-y: visible;
-    padding-bottom: 40px !important;
-    margin-bottom: 140px;
-  }
-  .likes-feature::before {
-    content: ""; position: absolute;
-    width: 500px; height: 500px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(233,30,99,.12), transparent 70%);
-    top: -150px; left: -100px; pointer-events: none;
-  }
-  .likes-presenter {
-    position: absolute;
-    bottom: -50px;
-    left: 50%;
-    transform: translateX(calc(-50% - 230px));
-    width: 300px;
-    z-index: 4;
-    pointer-events: none;
-    filter: drop-shadow(20px 20px 30px rgba(40, 17, 88, 0.22));
-  }
-  @media (max-width: 1100px) {
-    .likes-presenter { width: 220px; transform: translateX(calc(-50% - 170px)); }
-  }
-  .likes-presenter-mobile { display: none; }
-  @media (max-width: 960px) {
-    .likes-presenter { display: none; }
-    .likes-presenter-mobile {
-      display: block;
-      position: absolute;
-      z-index: 5;
-      width: 320px;
-      height: 480px;
-      left: 50%;
-      top: -300px;
-      margin-left: -160px;
-      pointer-events: none;
-      filter: drop-shadow(0 12px 20px rgba(40, 17, 88, 0.28));
-    }
-    .likes-phone-stage { margin-top: 220px; }
-  }
-  @media (max-width: 560px) {
-    .likes-presenter-mobile { width: 260px; height: 390px; top: -240px; margin-left: -130px; }
-    .likes-phone-stage { margin-top: 180px; }
-  }
-  .likes-inner {
-    max-width: 1240px; margin: 0 auto;
-    display: grid; grid-template-columns: 1.3fr 1fr;
-    gap: 96px; align-items: center;
-    position: relative;
-  }
-  .likes-copy h2 { margin-top: 0; }
-  .likes-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-  .likes-tag {
-    background: #fff;
-    border: 1px solid rgba(108,75,167,.15);
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-size: 14px; font-weight: 700;
-    color: var(--color-text-dark-purple);
-    display: inline-flex; align-items: center; gap: 8px;
-  }
-  .likes-tag .material-symbols-rounded {
-    font-size: 16px; color: var(--color-primary);
-  }
-  .likes-phone-stage {
-    position: relative;
-    display: flex; justify-content: center;
-    min-height: 820px;
-  }
-  /* Hearts raining around the phone — front + back layers */
-  .hearts {
-    position: absolute;
-    /* Bleed outside the stage so hearts can drift in from the section edges */
-    left: -120px; right: -120px; top: 0; bottom: 0;
-    overflow: visible;
-    pointer-events: none;
-  }
-  @media (max-width: 960px) {
-    /* iOS Safari includes transformed children in the layout viewport even with
-       overflow: hidden/clip on the parent (see comment lower down). The back-row
-       hearts are positioned at the screen edges (left: 2%..99% with extra drift),
-       which leaks past the viewport and creates whitespace + horizontal pannable
-       area when the user pinch-zooms. The front-row hearts (38%/48%/56%) sit over
-       the phone face — keep those and drop the side hearts on mobile.
-       !important guards against any later override / cached stylesheet. */
-    .hearts.back { display: none !important; }
-    .hearts.front {
-      left: 0; right: 0;
-      overflow: hidden;
-      contain: layout paint;
-      clip-path: inset(0);
-    }
-    /* Section-level clip — match the match-section pattern that already works
-       for .confetti. overflow: hidden (both axes) is what iOS Safari respects
-       for transformed children; overflow-x: clip alone leaks. The mascot dog
-       sits a few px above the section top, so we bump padding-top to keep it
-       inside the section box before clipping. */
-    .likes-feature {
-      overflow: hidden;
-      padding-top: 88px !important;
-    }
-  }
-  .hearts.back  { z-index: 1; }
-  .hearts.front { z-index: 3; }
-  .hearts span {
-    position: absolute;
-    top: -40px;
-    font-size: 32px;
-    line-height: 1;
-    color: var(--color-bone-accent);
-    opacity: 0;
-    animation: hearts-fall linear infinite;
-    filter: drop-shadow(0 6px 12px rgba(233, 30, 99, 0.35));
-    will-change: transform, opacity;
-  }
-  .hearts span.purple { color: var(--color-primary); filter: drop-shadow(0 6px 12px rgba(108, 75, 167, 0.4)); }
-  .hearts span.pink   { color: #F25B8C; }
-  .hearts span.small  { font-size: 20px; }
-  .hearts span.large  { font-size: 44px; }
-  .hearts span.huge   { font-size: 56px; }
-  /* Hearts in front of the phone are slightly translucent so the screen still reads */
-  .hearts.front span { opacity: 0; }
-  @keyframes hearts-fall {
-    0%   { transform: translate(0, -40px) rotate(-12deg) scale(.7); opacity: 0; }
-    10%  { opacity: 1; }
-    50%  { transform: translate(var(--drift, 0px), 440px) rotate(10deg) scale(1.05); }
-    90%  { opacity: 1; }
-    100% { transform: translate(calc(var(--drift, 0px) * 1.4), 920px) rotate(-18deg) scale(.85); opacity: 0; }
-  }
-  .likes-phone {
-    position: relative;
-    z-index: 2;
-    width: 380px; height: 790px;
-    margin-left: 40px;
-    margin-bottom: -100px;
-    background: #0c0b10;
-    border-radius: 44px;
-    padding: 10px;
-    box-shadow:
-      0 40px 80px -20px rgba(40,17,88,.4),
-      0 20px 40px -10px rgba(40,17,88,.25),
-      inset 0 0 0 2px rgba(255,255,255,.06);
-  }
-  .likes-phone::before {
-    content: ""; position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
-    width: 96px; height: 24px; background: #0c0b10; border-radius: 999px; z-index: 3;
-  }
-  .likes-phone-screen {
-    width: 100%; height: 100%; border-radius: 36px; overflow: hidden;
-    position: relative; background: #fff;
-    contain: strict;
-  }
-  .likes-phone-screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  @media (max-width: 960px) {
-    .likes-inner { grid-template-columns: 1fr; }
-    .likes-copy {
-      display: flex; flex-direction: column;
-      align-items: center; text-align: center;
-    }
-    .likes-copy > * { text-align: center; }
-    .likes-tags { justify-content: center; }
-    .likes-feature { margin-bottom: 80px; }
-    .likes-phone { width: 320px; height: 670px; margin-bottom: -70px; }
-  }
-
-  /* ===== The Match Moment ===== */
-  .match-hero {
-    display: grid; grid-template-columns: 1fr 1.1fr;
-    gap: 80px; align-items: center;
-    position: relative;
-  }
-  .match-hero-copy {
-    position: relative;
-  }
-  .match-hero-copy .section-title {
-    margin-top: 12px;
-    text-wrap: balance;
-  }
-  .match-hero-mascots {
-    margin: 28px 0 24px;
-  }
-  .match-hero-mascots img {
-    width: 340px; max-width: 100%;
-    filter: drop-shadow(0 18px 30px rgba(40, 17, 88, 0.2));
-  }
-  .match-tags {
-    display: flex; flex-wrap: wrap; gap: 10px;
-  }
-  .match-tag {
-    background: #fff;
-    border: 1px solid rgba(108,75,167,.18);
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-size: 14px; font-weight: 700;
-    color: var(--color-text-dark-purple);
-    display: inline-flex; align-items: center; gap: 8px;
-  }
-  .match-tag .material-symbols-rounded {
-    font-size: 16px; color: var(--color-bone-accent);
-  }
-  .match-hero-stage {
-    position: relative;
-    min-height: 700px;
-    display: flex; align-items: center; justify-content: center;
-    overflow: visible;
-  }
-  .match-hero-stage::before {
-    content: "";
-    position: absolute;
-    width: 520px; height: 520px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(108,75,167,.18), transparent 70%);
-    top: 50%; left: 50%; transform: translate(-50%, -50%);
-  }
-  .match-hero-phone {
-    position: relative;
-    width: 380px; height: 780px;
-    background: #0c0b10;
-    border-radius: 44px;
-    padding: 12px;
-    box-shadow:
-      0 40px 80px -20px rgba(40,17,88,.4),
-      0 20px 40px -10px rgba(40,17,88,.28),
-      inset 0 0 0 2px rgba(255,255,255,.06);
-    z-index: 2;
-    transform: rotate(-3deg);
-  }
-  .match-hero-phone::before {
-    content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
-    width: 110px; height: 26px; background: #0c0b10; border-radius: 999px; z-index: 3;
-  }
-  .match-hero-phone-screen {
-    width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: #fff;
-  }
-  .match-hero-phone-screen img { width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 960px) {
-    .match-hero { grid-template-columns: 1fr; gap: 40px; text-align: center; }
-    .match-hero-copy {
-      display: flex; flex-direction: column;
-      align-items: center; text-align: center;
-    }
-    .match-hero-copy > * { text-align: center; }
-    .match-hero-mascots { margin: 24px auto; display: flex; justify-content: center; }
-    .match-hero-mascots img { width: 260px; }
-    .match-tags { justify-content: center; width: 100%; }
-    .match-hero-stage { min-height: 620px; }
-    .match-hero-phone { width: 320px; height: 660px; }
-  }
-
-  /* Floating "It's a match!" card over the match phone */
-  .float-card.match-float {
-    top: 80px;
-    left: 50%;
-    transform: translateX(-130%);
-    z-index: 4;
-    animation-delay: -1.5s;
-  }
-  @media (max-width: 960px) {
-    .float-card.match-float {
-      display: flex;
-      top: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-  }
-  @media (max-width: 560px) {
-    .float-card.match-float { top: 12px; padding: 10px 14px; }
-    .float-card.match-float .fc-icon { width: 32px; height: 32px; }
-  }
-
-  /* Confetti around the match phone — front + back layers */
-  .confetti {
-    position: absolute;
-    /* Bleed past the stage so confetti drifts in from the section edges */
-    left: -140px; right: -140px; top: 0; bottom: 0;
-    overflow: visible;
-    pointer-events: none;
-  }
-  @media (max-width: 960px) {
-    /* Same iOS Safari overflow-clip-bypass issue as .hearts above —
-       drop the side confetti, keep only the centered front pieces. */
-    .confetti.back { display: none; }
-    .confetti.front {
-      left: 0; right: 0;
-      overflow: hidden;
-      contain: layout paint;
-      clip-path: inset(0);
-    }
-  }
-  .confetti.back  { z-index: 1; }
-  .confetti.front { z-index: 3; }
-  .confetti span {
-    position: absolute;
-    top: -30px;
-    width: 14px; height: 20px;
-    border-radius: 3px;
-    opacity: 0;
-    animation: confetti-fall linear infinite;
-    transform-origin: center;
-    box-shadow: 0 4px 10px rgba(40,17,88,.18);
-    will-change: transform, opacity;
-  }
-  .confetti span.circle { border-radius: 50%; width: 14px; height: 14px; }
-  .confetti span.bar    { width: 6px; height: 24px; border-radius: 5px; }
-  .confetti span.large  { transform-origin: center; }
-  .confetti span.large.bar    { width: 8px;  height: 32px; }
-  .confetti span.large.circle { width: 18px; height: 18px; }
-  .confetti span.huge.bar     { width: 9px;  height: 40px; }
-  .confetti span.huge.circle  { width: 22px; height: 22px; }
-  @keyframes confetti-fall {
-    0%   { transform: translate(0, -30px) rotate(0deg); opacity: 0; }
-    10%  { opacity: 1; }
-    50%  { transform: translate(var(--drift, 0px), 380px) rotate(360deg); }
-    90%  { opacity: 1; }
-    100% { transform: translate(calc(var(--drift, 0px) * 1.4), 760px) rotate(720deg); opacity: 0; }
-  }
-
-  /* ===== From chat to walk ===== */
-  .walk-block { background: linear-gradient(180deg, #F9F4FF 0%, #fff 100%); }
-  /* Flex, not grid: an odd last row stays centered */
-  .walk-grid {
-    --cols: 5; --gap: 28px;
-    display: flex; flex-wrap: wrap; justify-content: center;
-    gap: var(--gap); margin-top: 64px;
-  }
-  .walk-step {
-    text-align: center;
-    flex: 0 1 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
-  }
-  @media (max-width: 1200px) {
-    .walk-grid { --cols: 3; }
-  }
-  .walk-phone {
-    width: 100%; max-width: 250px; margin: 0 auto 24px;
-    aspect-ratio: 750 / 1624;
-    background: #0c0b10; border-radius: 36px; padding: 8px;
-    box-shadow:
-      0 30px 60px -20px rgba(40,17,88,.35),
-      0 14px 28px -10px rgba(40,17,88,.2);
-  }
-  .walk-phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; }
-  .walk-step h3 {
-    font-family: var(--font-display);
-    font-size: 20px; font-weight: 800;
-    color: var(--color-text-dark-purple);
-    margin: 0 0 8px;
-  }
-  .walk-step p { font-size: 15px; line-height: 1.6; color: #5a5169; margin: 0 auto; max-width: 260px; }
-
-  /* ===== Store screenshot gallery ===== */
-  .gallery {
-    list-style: none; padding: 0;
-    display: grid; grid-template-columns: repeat(7, 1fr);
-    gap: 16px; margin: 56px 0 0;
-  }
-  .gallery img {
-    width: 100%; aspect-ratio: 738 / 1600; object-fit: cover;
-    border-radius: 18px;
-    box-shadow: 0 16px 32px -12px rgba(40,17,88,.3);
-  }
-
-  /* ===== Final CTA ===== */
-  .final-cta-block {
-    padding: 96px 48px;
-  }
-  .final-cta {
-    max-width: 1240px; margin: 0 auto;
-    background: linear-gradient(120deg, #281158 0%, #6C4BA7 55%, #E91E63 130%);
-    border-radius: 40px;
-    padding: 80px 56px 120px;
-    color: #fff;
-    position: relative; overflow: hidden;
-    display: grid; grid-template-columns: 1.3fr 1fr;
-    gap: 40px; align-items: center;
-  }
-  .final-cta::before {
-    content: ""; position: absolute;
-    width: 500px; height: 500px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,255,255,.15) 0%, transparent 70%);
-    top: -200px; right: -150px;
-  }
-
-  /* Dashed walking path */
-  .paw-trail {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 150px;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-  }
-  .paw-trail svg.trail-path {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-  }
-  .trail-path .path-line {
-    fill: none;
-    stroke: rgba(255,255,255,.55);
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-dasharray: 2 14;
-    stroke-dashoffset: 0;
-    animation: path-march 3s linear infinite;
-  }
-  @keyframes path-march {
-    to { stroke-dashoffset: -32; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .trail-path .path-line { animation: none; }
-  }
-  .final-cta h2 {
-    font-family: var(--font-display);
-    font-size: clamp(36px, 4vw, 56px);
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin: 0 0 16px;
-    text-wrap: balance;
-    position: relative;
-  }
-  .final-cta p {
-    font-size: 18px; line-height: 1.55;
-    color: rgba(255,255,255,.85);
-    margin: 0 0 28px;
-    max-width: 480px;
-    position: relative;
-  }
-  .final-cta .hero-ctas { margin-bottom: 0; position: relative; }
-  .final-cta .store-badge { background: #fff; color: #111; }
-  .final-cta .store-badge svg { fill: #111; }
-
-  .final-cta-media {
-    position: relative;
-    display: flex; justify-content: center;
-  }
-  .final-cta-media img {
-    width: 480px;
-    max-width: 100%;
-    filter: drop-shadow(0 20px 40px rgba(0,0,0,.3));
-    transform: rotate(-6deg);
-  }
-
-  /* ===== Footer ===== */
-  footer {
-    background: #1a0f38;
-    color: rgba(255,255,255,.7);
-    padding: 72px 48px 36px;
-  }
-  .footer-inner {
-    max-width: 1240px; margin: 0 auto;
-    display: flex; justify-content: flex-start; flex-wrap: wrap;
-    gap: 160px;
-  }
-  .footer-brand img { height: 36px; filter: brightness(0) invert(1); margin-bottom: 16px; }
-  .footer-brand p { font-size: 14px; line-height: 1.55; max-width: 280px; margin: 0 0 20px; }
-  .footer-socials { display: flex; gap: 10px; }
-  .footer-socials a {
-    width: 38px; height: 38px; border-radius: 50%;
-    background: rgba(255,255,255,.08);
-    display: flex; align-items: center; justify-content: center;
-    transition: background .2s;
-    color: #fff;
-  }
-  .footer-socials a:hover { background: var(--color-primary); }
-  .footer-col h4 {
-    font-size: 14px; font-weight: 800;
-    color: #fff;
-    letter-spacing: .1em; text-transform: uppercase;
-    margin: 0 0 18px;
-  }
-  .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
-  .footer-col a {
-    font-size: 14px; color: rgba(255,255,255,.65);
-    transition: color .2s;
-  }
-  .footer-col a:hover { color: #fff; }
-  .footer-bottom {
-    max-width: 1240px; margin: 48px auto 0;
-    padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08);
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-    font-size: 13px; color: rgba(255,255,255,.5);
-  }
-
-  /* Responsive */
-  @media (max-width: 960px) {
-    .nav { padding: 14px 20px; }
-    .nav-links { display: none; }
-    section.block, .final-cta-block { padding: 72px 20px; }
-    .strip { padding: 28px 20px; }
-    .strip-inner { justify-content: center; text-align: center; }
-    .strip-stats { justify-content: center; gap: 32px; }
-    .hero-inner { grid-template-columns: 1fr; padding: 40px 20px 56px; gap: 200px; text-align: center; }
-    .hero-sub { margin-left: auto; margin-right: auto; }
-    .hero-ctas { justify-content: center; }
-    .hero-trust { justify-content: center; margin-left: auto; margin-right: auto; }
-    .features-grid { grid-template-columns: 1fr; }
-    .walk-grid { --cols: 2; --gap: 16px; row-gap: 32px; }
-    .walk-phone { border-radius: 28px; padding: 6px; }
-    .walk-phone img { border-radius: 22px; }
-    .gallery {
-      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%;
-      overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px;
-    }
-    .gallery li { scroll-snap-align: center; }
-    #features > .block-inner > .section-head { text-align: center; }
-    #features > .block-inner > .section-head .section-sub { margin-left: auto; margin-right: auto; }
-    .feature { text-align: center; }
-    .feature .feature-icon { margin-left: auto; margin-right: auto; }
-    .showcase { grid-template-columns: 1fr; }
-    .showcase-text { padding: 40px 32px; text-align: center; }
-    .showcase-text .bullets li { justify-content: center; text-align: start; }
-    .final-cta { grid-template-columns: 1fr; padding: 56px 32px 80px; text-align: center; }
-    .final-cta p { margin-left: auto; margin-right: auto; }
-    .final-cta .hero-ctas { justify-content: center; }
-    .paw-trail { height: 60px; }
-    .footer-inner { flex-direction: column; gap: 32px; align-items: center; text-align: center; }
-    .footer-brand img { margin-left: auto; margin-right: auto; display: block; }
-    .footer-brand p { margin-left: auto; margin-right: auto; }
-    .footer-socials { justify-content: center; }
-    .footer-col ul { align-items: center; }
-    .footer-bottom { justify-content: center; text-align: center; }
-    .phone { width: 320px; height: 660px; }
-    .float-card { display: none; }
-    .float-sticker { display: none; }
-  }
-  @media (max-width: 560px) {
-    .phone { width: 280px; height: 580px; }
-  }
-
-  /* ============================================================
-     PREMIUM UX LAYER — scroll progress, reveals, parallax, glow,
-     animated stats, magnetic CTAs, mobile menu, hero entrance.
-     ============================================================ */
-
-  /* Top scroll progress */
-  .scroll-progress {
-    position: fixed; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--color-primary) 0%, #E91E63 50%, var(--color-bone-accent) 100%);
-    transform-origin: 100% 50%; /* RTL: grows from the right */
-    transform: scaleX(var(--p, 0));
-    z-index: 100;
-    pointer-events: none;
-    will-change: transform;
-  }
-
-  /* Nav shrink-on-scroll */
-  .nav { transition: padding .25s ease, background .25s ease, box-shadow .25s ease; }
-  .nav.scrolled {
-    padding: 10px 48px;
-    background: rgba(255,255,255,.94);
-    box-shadow: 0 6px 24px rgba(40,17,88,.07);
-  }
-  @media (max-width: 960px) {
-    .nav.scrolled { padding: 10px 20px; }
-  }
-  .nav-logo { transition: transform .25s ease; }
-  .nav.scrolled .nav-logo { transform: scale(.92); }
-
-  /* Mobile hamburger */
-  .nav-toggle {
-    display: none;
-    background: transparent; border: 0; padding: 8px;
-    cursor: pointer; color: var(--color-text-dark-purple);
-    border-radius: 10px;
-  }
-  .nav-toggle:hover { background: rgba(108,75,167,.06); }
-  .nav-toggle .material-symbols-rounded { font-size: 28px; transition: transform .3s ease; }
-  .nav.menu-open .nav-toggle .material-symbols-rounded { transform: rotate(90deg); }
-
-  @media (max-width: 960px) {
-    .nav { position: sticky; }
-    .nav-toggle { display: inline-flex; align-items: center; }
-    .nav .nav-links {
-      display: flex !important;
-      position: absolute; top: 100%; left: 0; right: 0;
-      flex-direction: column; gap: 0;
-      background: rgba(255,255,255,.97);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border-bottom: 1px solid rgba(108,75,167,.08);
-      padding: 0 20px;
-      max-height: 0; overflow: hidden;
-      transition: max-height .35s ease, padding .35s ease;
-    }
-    .nav.menu-open .nav-links { max-height: 360px; padding: 8px 20px 16px; }
-    .nav .nav-links a {
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(108,75,167,.06);
-      font-size: 16px;
-    }
-    .nav .nav-links a:last-child { border-bottom: 0; }
-  }
-
-  /* Reveal-on-scroll utilities */
-  .reveal {
-    opacity: 0; transform: translateY(28px);
-    transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1);
-    will-change: opacity, transform;
-  }
-  .reveal.in { opacity: 1; transform: none; }
-  .reveal.fade-start { transform: translate(32px, 0); }
-  .reveal.fade-end   { transform: translate(-32px, 0); }
-  .reveal.fade-start.in, .reveal.fade-end.in { transform: none; }
-  /* On mobile, drop the horizontal slide to avoid expanding the layout viewport
-     (iOS Safari can include transformed children even with overflow-x: clip). */
-  @media (max-width: 960px) {
-    .reveal.fade-start, .reveal.fade-end { transform: translateY(28px); }
-  }
-  .reveal.zoom { transform: scale(.94); }
-  .reveal.zoom.in { transform: none; }
-  .reveal[data-delay="1"] { transition-delay: .08s; }
-  .reveal[data-delay="2"] { transition-delay: .16s; }
-  .reveal[data-delay="3"] { transition-delay: .24s; }
-  .reveal[data-delay="4"] { transition-delay: .32s; }
-  .reveal[data-delay="5"] { transition-delay: .40s; }
-
-  /* Hero entrance */
-  .hero-load { opacity: 0; transform: translateY(22px); animation: heroIn .9s cubic-bezier(.2,.8,.2,1) forwards; }
-  .hero-load.d1 { animation-delay: .05s; }
-  .hero-load.d2 { animation-delay: .15s; }
-  .hero-load.d3 { animation-delay: .25s; }
-  .hero-load.d4 { animation-delay: .35s; }
-  .hero-load.d5 { animation-delay: .45s; }
-  @keyframes heroIn { to { opacity: 1; transform: none; } }
-
-  /* Hero phone entrance + 3D parallax */
-  .hero-media {
-    perspective: 1200px;
-    opacity: 0; transform: translateY(40px) scale(.96);
-    animation: phoneIn 1.1s cubic-bezier(.2,.8,.2,1) .3s forwards;
-  }
-  @keyframes phoneIn { to { opacity: 1; transform: none; } }
-  .hero .phone {
-    transition: transform .4s cubic-bezier(.2,.8,.2,1);
-    transform-style: preserve-3d;
-  }
-  .hero .phone .phone-screen,
-  .hero .phone .hero-presenter { transform: translateZ(0); }
-
-  /* Animated shimmer on hero accent text */
-  .hero-title .accent {
-    background: linear-gradient(90deg, var(--color-primary) 0%, #E91E63 45%, var(--color-bone-accent) 60%, var(--color-primary) 100%);
-    background-size: 200% 100%;
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent; color: transparent;
-    animation: shimmer 6s ease-in-out infinite;
-  }
-  @keyframes shimmer {
-    0%, 100% { background-position: 0% 50%; }
-    50%      { background-position: 100% 50%; }
-  }
-
-  /* Heart in title — gentle beat */
-  .hero-title .heart { animation: heartbeat 1.6s ease-in-out infinite; }
-  @keyframes heartbeat {
-    0%, 60%, 100% { transform: translateY(-4px) rotate(-8deg) scale(1); }
-    30%           { transform: translateY(-6px) rotate(-8deg) scale(1.18); }
-    45%           { transform: translateY(-4px) rotate(-8deg) scale(1.05); }
-  }
-
-  /* Joni — subtle wiggle on the phone */
-  .hero-presenter { animation: joniWiggle 5s ease-in-out infinite; transform-origin: bottom center; }
-  @keyframes joniWiggle {
-    0%, 100% { transform: translateX(-50%) rotate(0deg); }
-    50%      { transform: translateX(-50%) rotate(2.5deg); }
-  }
-
-  /* Feature card — cursor-follow glow */
-  .feature { --mx: 50%; --my: 50%; }
-  .feature .card-glow {
-    position: absolute; inset: 0;
-    border-radius: 28px;
-    background: radial-gradient(220px circle at var(--mx) var(--my),
-      color-mix(in srgb, var(--accent) 28%, transparent), transparent 60%);
-    opacity: 0;
-    transition: opacity .3s;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .feature:hover .card-glow { opacity: 1; }
-  .feature > .feature-icon,
-  .feature > h3,
-  .feature > p { position: relative; z-index: 1; }
-
-  /* Magnetic CTA buttons get a slightly snappier transition */
-  .nav-cta, .hero-ctas .store-badge, .final-cta .store-badge {
-    transition: transform .25s cubic-bezier(.2,.8,.2,1), background .2s, box-shadow .25s;
-  }
-
-
-  /* Trusted strip — subtle gradient sweep on the headline text */
-  .strip-stat .num {
-    background: linear-gradient(135deg, var(--color-text-dark-purple) 0%, var(--color-primary) 100%);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent; color: transparent;
-  }
-
-  /* Final CTA: gentle gradient drift */
-  .final-cta {
-    background-size: 200% 200%;
-    animation: ctaDrift 14s ease-in-out infinite;
-  }
-  @keyframes ctaDrift {
-    0%, 100% { background-position: 0% 50%; }
-    50%      { background-position: 100% 50%; }
-  }
-
-  /* Reduced-motion overrides */
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-    .hero-load { opacity: 1 !important; transform: none !important; animation: none !important; }
-    .hero-media { opacity: 1 !important; transform: none !important; animation: none !important; }
-    .hero-title .accent { animation: none !important; }
-    .hero-title .heart { animation: none !important; }
-    .hero-presenter { animation: none !important; }
-    .final-cta { animation: none !important; }
-    .scroll-progress { display: none; }
-  }
-
-  /* ===== Hebrew typography =====
-     Nunito has no Hebrew glyphs, so the page uses Heebo for everything. */
-  :root {
-    --font-sans: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-    --font-display: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  }
-  .hero-title, .section-title, .showcase h3, .final-cta h2,
-  .feature h3, .strip-stat .num { letter-spacing: 0; }
-  .hero-title { line-height: 1.1; }
-  .section-title, .showcase h3, .final-cta h2 { line-height: 1.15; }
-  .section-eyebrow, .strip-label, .footer-col h4 { letter-spacing: .02em; }
+/* Plan: Johnny the matchmaker narrates. Deep-violet stage for the playable hero and the finale, light lavender for everything you read in between. */
+:root{--night:#1E0D45;--violet:#4B2C84;--violet-2:#6C47A6;--ink:#2A1258;--soft:#5E4B85;--paper:#F8F5FC;--lav:#E9DFF9;--pink:#E5486E;--sun:#F5B731;--mint:#22B07D;
+--display:'Fredoka','Heebo',system-ui,sans-serif;--body:'Heebo','Fredoka',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}p{margin:0}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.eyebrow{font:700 14px/1 var(--display);letter-spacing:.04em;color:var(--pink);display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:currentColor}
+.h2{font-size:clamp(34px,5.4vw,60px);font-weight:700;letter-spacing:-.01em}
+.sec{padding:clamp(64px,9vw,120px) 0;position:relative}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:34em}
+.phone{aspect-ratio:525/1137;border-radius:44px;border:9px solid #140829;background:#140829;overflow:hidden;box-shadow:0 30px 70px -20px rgba(30,13,69,.55),0 0 0 2px rgba(255,255,255,.08) inset;position:relative}
+.phone>img{width:100%;height:100%;object-fit:cover;object-position:top}
+.bubble{position:relative;background:var(--sun);color:var(--night);font:600 16px/1.35 var(--display);padding:12px 16px;border-radius:18px}
+.bubble::after{content:"";position:absolute;width:16px;height:16px;background:inherit;transform:rotate(45deg);border-radius:3px}
+.store{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:8px 20px;border-radius:16px;background:#fff;color:var(--night);text-decoration:none;font:700 17px/1.1 var(--display);transition:transform .2s}
+.store small{display:block;font:500 11px/1.2 var(--body);opacity:.7}.store:hover{transform:translateY(-3px)}.store svg{width:26px;height:26px;flex:none}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 20px 14px;scroll-padding-inline:20px}
+.rail::-webkit-scrollbar{display:none}.rail>*{scroll-snap-align:center;flex:none;min-width:0}
+.railnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
+.railnav button{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(42,18,88,.14);font-size:20px;line-height:1}
+.dots{display:flex;gap:7px}.dots i{width:8px;height:8px;border-radius:8px;background:#CDBDEB;transition:.25s}.dots i.on{width:22px;background:var(--violet-2)}
+video.loop{display:block;width:100%;height:100%;object-fit:cover}.spot{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-1.5deg)}}
+@keyframes pulse{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1);opacity:0}}
+html,body,body *{cursor:url(data:image/png;base64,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) 9 6,auto!important}
+a,a *,button,button *,summary,summary *,label,label *,.card,.card *,video{cursor:url(data:image/png;base64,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) 9 6,pointer!important}
+input[type=text]{cursor:text!important}
+html.tdc,html.tdc *{cursor:none!important}
+#tdcur{position:fixed;left:0;top:0;width:32px;height:32px;margin:-6px 0 0 -9px;pointer-events:none;z-index:2147483647;background:url(data:image/png;base64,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) 0 0/32px 32px no-repeat;opacity:0;will-change:transform}
+#tdcur.on{opacity:1}#tdcur.hot{background-image:url(data:image/png;base64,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)}#tdcur i{position:absolute;inset:0;background:inherit;transition:transform .12s}#tdcur.down{background-size:28px 28px;background-position:2px 2px}
+.print{position:fixed;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;z-index:998;animation:pr .9s ease-out forwards}.print.big{width:30px;height:30px;margin:-15px 0 0 -15px}
+@keyframes pr{from{opacity:var(--o);transform:rotate(var(--r)) scale(.7)}to{opacity:0;transform:rotate(var(--r)) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<a class="skip-link" href="#main">דלגו לתוכן</a>
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<style>
+.nav{position:sticky;top:0;z-index:50;background:rgba(30,13,69,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:66px}
+.nav .logo img{height:34px;width:auto}
+.nav nav{display:flex;gap:26px;margin-inline-start:auto}
+.nav nav a{color:#E6DBF7;text-decoration:none;font:500 15px var(--display)}.nav nav a:hover{color:#fff}
+.nav .cta{background:var(--pink);color:#fff;text-decoration:none;font:600 15px var(--display);padding:10px 22px;border-radius:999px}
+@media(max-width:820px){.nav nav,.nav .cta{display:none}.nav .wrap{justify-content:center;height:58px}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="TinDog, לראש העמוד"><img src="assets/logo2-white.png" alt="TinDog" width="968" height="340"></a>
+  <nav aria-label="ניווט ראשי"><a href="#how">איך זה עובד</a><a href="#build">פרופיל לכלב</a><a href="#walks">טיולים</a><a href="#johnny">ג׳וני</a><a href="#faq">שאלות</a></nav>
+  <a class="cta" href="#download">להורדה</a>
+</div></header>
 
-<!-- ===== NAV ===== -->
-<nav class="nav" aria-label="ניווט ראשי">
-  <a class="nav-logo-link" href="#main" aria-label="TinDog, לראש העמוד">
-    <img src="assets/animated_logo.svg" alt="TinDog" class="nav-logo" />
-  </a>
-  <div class="nav-links" id="primaryNavLinks">
-    <a href="#features">למה TinDog</a>
-    <a href="#how">איך זה עובד</a>
-    <a href="#walk">מצ׳אט לטיול</a>
-    <a href="#download">הורדה</a>
-  </div>
-  <div style="display:flex; align-items:center; gap:8px;">
-    <button class="nav-cta" onclick="document.getElementById('download').scrollIntoView({behavior:'smooth', block:'start'})">להורדה</button>
-    <button class="nav-toggle" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="primaryNavLinks">
-      <span class="material-symbols-rounded">menu</span>
-    </button>
-  </div>
-</nav>
-
-<!-- ===== HERO ===== -->
-<main id="main">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-blob b1"></div>
-  <div class="hero-blob b2"></div>
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <h1 class="hero-title hero-load d2" id="hero-title">
-        הכלב שלכם כבר<br/><span class="accent">סידר לכם דייט</span><span class="heart">♥</span>
-      </h1>
-      <p class="hero-sub hero-load d3">
-        TinDog היא אפליקציית היכרויות לאוהבי כלבים. מחליקים על זוג, לא על פרופיל: בן אדם והכלב שלו.
-        יש מאץ׳? קובעים טיול, והכלבים כבר ישברו את הקרח.
-      </p>
-      <div class="hero-ctas hero-load d4">
-        <a class="store-badge" href="#download" aria-label="להורדת TinDog מ-App Store">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-          <div><div class="sb-small">להורדה מ-</div><div class="sb-big">App Store</div></div>
-        </a>
-        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.tindog.tindog" target="_blank" rel="noopener noreferrer" aria-label="להורדת TinDog מ-Google Play">
-          <svg viewBox="0 0 24 24"><path fill="#00C853" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1L12 13.4v-.2L3.6 2.3z"/><path fill="#FFAB00" d="M14.9 16.2l-2.9-2.8v-.3l2.9-2.8.1.1 3.4 1.9c1 .6 1 1.5 0 2.1l-3.5 1.8z"/><path fill="#EF3A5D" d="M15 16.1L12 13 3.6 21.4c.4.3 1 .4 1.6.1L15 16.1"/><path fill="#2962FF" d="M15 9.9L5.2 4.4c-.6-.3-1.2-.3-1.6.1L12 13l3-3.1z"/></svg>
-          <div><div class="sb-small">זמין ב-</div><div class="sb-big">Google Play</div></div>
-        </a>
+<main id="top">
+<style>
+.hero{background:radial-gradient(60% 55% at 22% 48%,#7A4FC0 0%,transparent 70%),radial-gradient(40% 40% at 88% 8%,rgba(229,72,110,.45),transparent 70%),linear-gradient(160deg,#2A1258,#1E0D45 70%);color:#fff;overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-block:clamp(36px,5vw,70px) clamp(48px,6vw,84px)}
+.hero h1{font-size:clamp(46px,7.6vw,104px);font-weight:700;letter-spacing:-.02em;line-height:.98}
+.hero h1 .slot{display:inline-block;background:var(--sun);color:var(--night);padding:0 .22em .06em;border-radius:.22em;transform:rotate(-2.5deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.hero h1 .slot.out{transform:rotate(6deg) scale(.6);opacity:0}
+.hero .lead{color:#DCCFF5;margin-top:22px}
+.hero .lead b{color:#fff;font-weight:700}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .free{margin-top:14px;font:500 14px var(--display);color:#C9B6F5}
+.stage{position:relative;display:grid;justify-items:center}
+.perch{display:flex;align-items:flex-end;width:min(350px,100%);margin-bottom:-78px;position:relative;z-index:1}
+.perch .peekv{width:216px;aspect-ratio:378/420;flex:none}
+.perch .bubble{margin-bottom:104px;margin-inline-start:-26px;z-index:2;flex:1;min-height:64px;display:flex;align-items:center}
+.perch .bubble::after{bottom:14px;right:-6px}
+.demo{width:min(300px,82vw);z-index:2;background:var(--paper);display:flex;flex-direction:column;color:var(--ink)}
+.demo .top{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 8px}
+.demo .top img{height:22px;width:auto}
+.demo .top span{font:600 11px var(--display);background:var(--lav);color:var(--violet);padding:4px 9px;border-radius:99px}
+.deck{position:relative;flex:1;margin:0 10px;min-height:0}
+.card{position:absolute;inset:0;border-radius:26px;overflow:hidden;background:#333;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.1),opacity .3s;will-change:transform}
+.card.drag{transition:none}.card.back{transform:scale(.94) translateY(10px);filter:brightness(.8)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.3,.9,.3,1);pointer-events:none}
+.card::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(42,18,88,.92) 62%);pointer-events:none}
+.card .info{position:absolute;inset:auto 14px 78px;z-index:2;color:#fff}
+.card .nm{display:flex;align-items:center;gap:8px;font:700 24px/1 var(--display)}.card .nm i{font-style:normal;opacity:.85;font-weight:500;border-inline-start:2px solid rgba(255,255,255,.5);padding-inline-start:8px}
+.card .walkq{margin-inline-start:auto;background:var(--sun);color:var(--night);font:700 12px var(--display);padding:6px 10px;border-radius:99px}
+.card .loc{font-size:13px;opacity:.9;margin:5px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font:500 12px var(--body);padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+.stamp{position:absolute;top:22px;z-index:3;font:700 26px var(--display);padding:2px 14px;border-radius:12px;border:3px solid;opacity:0;background:rgba(255,255,255,.9)}
+.stamp.y{left:16px;color:var(--pink);transform:rotate(-12deg)}.stamp.n{right:16px;color:var(--violet);transform:rotate(12deg)}
+.ctrl{position:absolute;inset:auto 12px 14px;z-index:4;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.ctrl>*{pointer-events:auto}
+.ctrl .x,.ctrl .h{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;transition:transform .15s}
+.ctrl .x{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(8px);color:#fff}
+.ctrl .h{background:var(--pink);color:#fff;box-shadow:0 8px 18px rgba(229,72,110,.5)}.ctrl button:active{transform:scale(.9)}
+.flip{display:flex;align-items:center;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.5);backdrop-filter:blur(8px)}
+.flip button{display:flex;align-items:center;gap:6px;border-radius:99px;padding:3px;color:#fff;font:600 13px var(--display)}
+.flip button b{width:30px;height:30px;border-radius:50%;background-size:cover;display:block}
+.flip button span{display:none;padding-inline-end:8px}.flip button.on{background:#fff;color:var(--ink)}.flip button.on span{display:block}
+.tab{display:flex;justify-content:space-around;margin:8px 10px 10px;padding:8px 4px;background:#fff;border-radius:20px;font:500 10px var(--body);color:var(--soft);box-shadow:0 4px 14px rgba(42,18,88,.08)}
+.tab span{display:grid;justify-items:center;gap:2px;padding:4px 10px;border-radius:12px}.tab span.on{background:var(--lav);color:var(--violet);font-weight:700}.tab svg{width:18px;height:18px}
+.over{position:absolute;inset:0;z-index:9;background:radial-gradient(circle at 50% 35%,#6C47A6,#3A1F72);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:8px}
+.over.show{display:flex}.over .jumpv{width:176px;aspect-ratio:320/520;margin:-30px 0 -14px}.over h3{font-size:38px}.over p{font-size:14.5px;line-height:1.5;color:#E6DBF7}
+.over a,.over button{width:100%;min-height:46px;border-radius:14px;font:600 15px var(--display);display:grid;place-items:center;text-decoration:none}
+.over a{background:#fff;color:var(--ink);margin-top:8px}.over button{color:#E6DBF7}
+.over canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.toast{position:absolute;inset:auto 16px 150px;z-index:8;background:var(--sun);color:var(--night);font:600 13px var(--display);padding:9px 12px;border-radius:12px;text-align:center;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}
+.try{position:absolute;inset:auto auto 22% -4px;z-index:3;font:600 15px var(--display);color:var(--sun);transform:rotate(-8deg)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;text-align:center;gap:34px}.hero .lead{margin-inline:auto}.stores{justify-content:center}.try{display:none}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>הכלב שלכם כבר סידר לכם <span class="slot" id="slot">דייט</span></h1>
+      <p class="lead">ב-TinDog לא מחליקים על פרופיל. <b>מחליקים על זוג: בן אדם והכלב שלו.</b> יש מאץ׳? קובעים טיול, והכלבים שוברים את הקרח במקומכם.</p>
+      <div class="stores" id="heroStores">
+        <a class="store" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2Zm-5 20.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4ZM17 17H7V4h10v13Zm-5-2 3.5-3.5-1.4-1.4L13 11.2V6h-2v5.200L9.900 10.100 8.500 11.500 12 15Z"/></svg><span><small>להורדה מ-</small>App Store</span></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.tindog.tindog"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.500v17a1 1 0 0 0 1.500.870l14.500-8.500a1 1 0 0 0 0-1.740L6.500 2.630A1 1 0 0 0 5 3.500Z"/></svg><span><small>זמין ב-</small>Google Play</span></a>
       </div>
-      <div class="hero-trust hero-load d5" aria-label="מה יש ב-TinDog">
-        <span><span class="material-symbols-rounded" aria-hidden="true">pets</span> פרופיל לכם ולכלב</span>
-        <span><span class="material-symbols-rounded" aria-hidden="true">directions_walk</span> מצ׳אט לטיול</span>
-        <span><span class="material-symbols-rounded" aria-hidden="true">location_on</span> יוצאים עכשיו באזור</span>
-      </div>
+      <p class="free">חינם להוריד. חינם להחליק. את החטיפים מביאים מהבית.</p>
     </div>
-
-    <div class="hero-media">
-      <div class="phone">
-        <img class="hero-presenter" src="assets/joni_seats.png" alt="" aria-hidden="true" />
-        <div class="phone-screen">
-          <img src="assets/app/discover-owner.webp" alt="מסך הגילוי של TinDog, צד הבעלים בכרטיס" />
-        </div>
+    <div class="stage">
+      <div class="perch">
+        <div class="peekv spot"><video class="loop" muted loop playsinline preload="metadata" poster="assets/j-peek.jpg" src="assets/j-peek.mp4" aria-label="ג׳וני, הכלב של TinDog, סורק את השטח עם משקפת"></video></div>
+        <div class="bubble" id="say" aria-live="polite">דן ושוקו. אחד גולש, השני גונב כריכים.</div>
       </div>
-
-      <div class="float-card br">
-        <div class="fc-icon" aria-hidden="true"><span class="material-symbols-rounded">directions_walk</span></div>
-        <div class="fc-text">
-          <b>יוצאים עכשיו · 150 מ׳</b>
-          <span>נועה וג׳ינג׳ר בדרך לגינה</span>
-        </div>
-      </div>
-
-      <div class="float-sticker heart" aria-hidden="true">♥</div>
-      <div class="float-sticker paw" aria-hidden="true">🐾</div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== TRUSTED STRIP ===== -->
-<section class="strip" aria-label="מה מיוחד ב-TinDog">
-  <div class="strip-inner">
-    <div class="strip-label">לאנשים שהכלב הוא חלק מהחיים שלהם</div>
-    <div class="strip-stats">
-      <div class="strip-stat">
-        <div class="num">כרטיס אחד</div>
-        <div class="lbl">אתם והכלב, באותו פרופיל</div>
-      </div>
-      <div class="strip-stat">
-        <div class="num">מצ׳אט לטיול</div>
-        <div class="lbl">קובעים יום ושעה מתוך השיחה</div>
-      </div>
-      <div class="strip-stat">
-        <div class="num">יוצאים עכשיו</div>
-        <div class="lbl">רואים מי מטייל לידכם</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-<!-- ===== FEATURES ===== -->
-<section class="block" id="features">
-  <div class="block-inner">
-    <div class="section-head reveal">
-      <span class="section-eyebrow">למה TinDog</span>
-      <h2 class="section-title">היכרות שמתחילה<br/>בטיול עם הכלב.</h2>
-      <p class="section-sub">
-        TinDog היא קודם כל אפליקציית היכרויות. הכלב פותח את השיחה, ואתם ממשיכים אותה: בטיול, בקפה או בדייט.
-      </p>
-    </div>
-
-    <div class="features-grid">
-      <div class="feature f1 reveal" data-delay="1">
-        <span class="card-glow" aria-hidden="true"></span>
-        <div class="feature-icon"><span class="material-symbols-rounded">favorite</span></div>
-        <h3>מחליקים על הזוג</h3>
-        <p>רואים את הבן אדם ואת הכלב כבר מההחלקה הראשונה. ככה יודעים מראש שגם הכלבים יסתדרו.</p>
-      </div>
-      <div class="feature f2 reveal" data-delay="2">
-        <span class="card-glow" aria-hidden="true"></span>
-        <div class="feature-icon"><span class="material-symbols-rounded">near_me</span></div>
-        <h3>יוצאים עכשיו</h3>
-        <p>רואים מי מטייל עם הכלב לידכם ממש עכשיו, מבקשים להצטרף ונפגשים בגינה.</p>
-      </div>
-      <div class="feature f3 reveal" data-delay="3">
-        <span class="card-glow" aria-hidden="true"></span>
-        <div class="feature-icon"><span class="material-symbols-rounded">chat_bubble</span></div>
-        <h3>צ׳אט שמוביל לטיול</h3>
-        <p>בוחרים יום ושעה ושולחים הזמנה לטיול ישר מתוך השיחה. פחות סמול טוק, יותר יציאות.</p>
-      </div>
-      <div class="feature f5 reveal" data-delay="4">
-        <span class="card-glow" aria-hidden="true"></span>
-        <div class="feature-icon"><span class="material-symbols-rounded">interests</span></div>
-        <h3>האופי של הכלב</h3>
-        <p>מספרים בפרופיל מה הכלב אוהב ואיך הוא עם כלבים אחרים, ומוצאים מישהו שהכלב שלו יסתדר עם שלכם.</p>
-      </div>
-    </div>
-
-    <!-- Showcase -->
-    <div class="showcase reveal zoom">
-      <div class="showcase-text">
-        <span class="section-eyebrow" style="color: var(--color-light-primary);">שני פרופילים. כרטיס אחד.</span>
-        <h3>מחליפים בין הבעלים לכלב, באותו כרטיס.</h3>
-        <p>ב-TinDog לכלב יש צד משלו בכרטיס. מי שרואה אתכם מכיר את שניכם, ולייק אחד הולך לשניכם.</p>
-        <ul class="bullets">
-          <li><span class="material-symbols-rounded">check</span> תגיות אופי לכם ולכלב</li>
-          <li><span class="material-symbols-rounded">check</span> תמונות ופרטים נפרדים לכל צד</li>
-          <li><span class="material-symbols-rounded">check</span> החלקה ימינה היא כן לשניכם</li>
-        </ul>
-      </div>
-      <div class="showcase-media">
-        <div class="phone">
-          <div class="phone-screen">
-            <img src="assets/app/discover-dog.webp" alt="צד הכלב בכרטיס הגילוי" />
+      <div class="phone demo" id="demo">
+        <div class="top"><img src="assets/logo2.png" alt="" width="968" height="340"><span>דמו · פרופילים להמחשה</span></div>
+        <div class="deck" id="deck" aria-label="דמו החלקה: גררו את הכרטיס ימינה או שמאלה, או השתמשו בכפתורים">
+          <div class="ctrl">
+            <button class="h" id="bLike" aria-label="לייק"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.500-4.600-9.600-9.200C.900 8.300 3 4.500 6.600 4.500c2 0 3.500 1 4.400 2.400h2C13.900 5.500 15.400 4.500 17.400 4.500c3.600 0 5.700 3.800 4.200 7.300C19.500 16.400 12 21 12 21Z"/></svg></button>
+            <div class="flip" role="group" aria-label="צד בכרטיס"><button id="fOwner" class="on"><b></b><span></span></button><button id="fDog"><b></b><span></span></button></div>
+            <button class="x" id="bNope" aria-label="לא מתאים"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
           </div>
+          <div class="toast" id="toast">ההזמנה לטיול נשלחה 🐾</div>
+          <div class="over" id="over"><canvas id="conf"></canvas><div class="jumpv spot"><video class="loop" muted loop playsinline preload="metadata" poster="assets/j-jump.jpg" src="assets/j-jump.mp4" aria-label="ג׳וני קופץ משמחה"></video></div><h3 id="ovT">יש מאץ׳!</h3><p id="ovP"></p><a href="#download">להורדת TinDog</a><button id="ovNext">ממשיכים להחליק</button></div>
+        </div>
+        <div class="tab" aria-hidden="true">
+          <span class="on"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="10" r="2.200"/><circle cx="10" cy="6" r="2.200"/><circle cx="14.500" cy="6" r="2.200"/><circle cx="18.500" cy="10" r="2.200"/><path d="M12 11c-3 0-5.500 3-5.500 5.500 0 1.700 1.300 2.500 2.800 2.500 1 0 1.700-.500 2.700-.500s1.700.500 2.700.500c1.500 0 2.800-.800 2.800-2.500C17.500 14 15 11 12 11Z"/></svg>גילוי</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v12H8l-4 4V4Z"/></svg>צ׳אטים</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.500-4.600-9.600-9.200C.900 8.300 3 4.500 6.600 4.500c2.200 0 3.900 1.200 5.400 3 1.500-1.800 3.200-3 5.400-3 3.600 0 5.700 3.800 4.200 7.300C19.500 16.400 12 21 12 21Z"/></svg>לייקים</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7H4Z"/></svg>פרופיל</span>
         </div>
       </div>
+      <span class="try" aria-hidden="true">נסו בעצמכם ↙</span>
     </div>
   </div>
 </section>
 
-<!-- ===== LIKES FEATURE ===== -->
-<section class="block likes-feature" id="likes">
-  <div class="likes-inner">
-    <div class="likes-copy reveal fade-start">
-      <span class="section-eyebrow">מי כבר אהב אתכם</span>
-      <h2 class="section-title">מישהו כבר החליק<br/>ימינה על שניכם.</h2>
-      <p class="section-sub">
-        בלשונית הלייקים רואים מי כבר עשה לכם לייק, ומחזירים לייק בהקשה.
-        עם TinDog Pro נפתחים כל הלייקים.
-      </p>
-      <div class="likes-tags">
-        <div class="likes-tag"><span class="material-symbols-rounded">favorite</span> לייק חוזר בהקשה</div>
-        <div class="likes-tag"><span class="material-symbols-rounded">pets</span> פרופיל לכם ולכלב</div>
-        <div class="likes-tag"><span class="material-symbols-rounded">workspace_premium</span> TinDog Pro פותח את כולם</div>
-      </div>
-    </div>
+<style>
+.tick{background:var(--sun);color:var(--night);overflow:hidden;padding:14px 0;font:600 17px var(--display);transform:rotate(-1.2deg) scale(1.03);margin-top:-14px;position:relative;z-index:3}
+.tick div{display:flex;gap:44px;width:max-content;animation:tk 46s linear infinite}.tick span{display:flex;gap:44px;white-space:nowrap;align-items:center}.tick span::after{content:"🐾"}
+@keyframes tk{to{transform:translateX(50%)}}
+</style>
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
 
-    <div class="likes-phone-stage reveal fade-end">
-      <!-- Back layer: dense on the sides, drifts outward — most visible alongside the phone -->
-      <div class="hearts back" aria-hidden="true">
-        <span class="huge"          style="left: 2%;  --drift: -40px; animation-duration: 10s;  animation-delay: 0s;">♥</span>
-        <span class="purple large"  style="left: 7%;  --drift: -20px; animation-duration: 11s;  animation-delay: -2s;">♥</span>
-        <span class="pink"          style="left: 12%; --drift: -60px; animation-duration: 8.5s; animation-delay: -4s;">♥</span>
-        <span                       style="left: 17%; --drift: 30px;  animation-duration: 9.5s; animation-delay: -1s;">♥</span>
-        <span class="purple huge"   style="left: 22%; --drift: -50px; animation-duration: 12s;  animation-delay: -5s;">♥</span>
-        <span class="small"         style="left: 28%; --drift: 20px;  animation-duration: 10s;  animation-delay: -3s;">♥</span>
-        <span class="pink large"    style="left: 33%; --drift: -10px; animation-duration: 11s;  animation-delay: -6s;">♥</span>
-        <span                       style="left: 67%; --drift: 30px;  animation-duration: 10s;  animation-delay: -2.5s;">♥</span>
-        <span class="purple"        style="left: 72%; --drift: 60px;  animation-duration: 9.5s; animation-delay: -7s;">♥</span>
-        <span class="pink huge"     style="left: 78%; --drift: 20px;  animation-duration: 11s;  animation-delay: -3.5s;">♥</span>
-        <span class="large"         style="left: 84%; --drift: 50px;  animation-duration: 8.5s; animation-delay: -1.5s;">♥</span>
-        <span class="purple large"  style="left: 89%; --drift: 70px;  animation-duration: 12s;  animation-delay: -4.5s;">♥</span>
-        <span                       style="left: 94%; --drift: 30px;  animation-duration: 9s;   animation-delay: -2s;">♥</span>
-        <span class="pink huge"     style="left: 99%; --drift: 60px;  animation-duration: 10.5s; animation-delay: -5.5s;">♥</span>
-      </div>
-      <!-- Front layer: a few hearts that fly past the phone face for foreground depth -->
-      <div class="hearts front" aria-hidden="true">
-        <span class="pink large"    style="left: 38%; --drift: -30px; animation-duration: 9s;   animation-delay: -1s;  opacity: 1;">♥</span>
-        <span class="purple"        style="left: 56%; --drift: 40px;  animation-duration: 11s;  animation-delay: -4s;  opacity: 1;">♥</span>
-        <span class="small"         style="left: 48%; --drift: 25px;  animation-duration: 10s;  animation-delay: -7s;  opacity: 1;">♥</span>
-      </div>
-      <img class="likes-presenter" src="assets/mascot_sunglasses_lean_transparent.png" alt="" aria-hidden="true" />
-      <div class="likes-phone">
-        <img class="likes-presenter-mobile" src="assets/mascot_lying_side.png" alt="" aria-hidden="true" />
-        <div class="likes-phone-screen">
-          <img src="assets/app/likes-open.webp" alt="מסך הלייקים של TinDog" loading="lazy" />
-        </div>
-      </div>
+<style>
+.how{background:var(--paper)}
+.how-grid{display:grid;grid-template-columns:330px 1fr;gap:clamp(40px,7vw,110px);margin-top:20px}
+.how-phone{position:sticky;top:96px;align-self:start;margin-top:40px}
+.how-phone .phone img{position:absolute;inset:0;opacity:0;transition:opacity .45s}.how-phone .phone img.on{opacity:1}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{min-height:58vh;display:flex;flex-direction:column;justify-content:center;gap:12px;opacity:.5;transition:opacity .35s}.steps li.on{opacity:1}
+.steps .n{font:700 clamp(64px,9vw,120px)/.8 var(--display);color:transparent;-webkit-text-stroke:2px var(--violet-2)}
+.steps li.on .n{color:var(--violet-2)}
+.steps h3{font-size:clamp(28px,3.6vw,44px);font-weight:700}.steps p{color:var(--soft);font-size:19px;max-width:26em}
+.steps .phone{display:none}
+#howNav{display:none}
+@media(max-width:860px){.how-grid{display:block}.how-phone{display:none}
+ .steps{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding:10px 20px 14px;scroll-padding-inline:20px}.steps::-webkit-scrollbar{display:none}
+ .steps li{min-height:0;opacity:1;flex:none;width:min(78vw,320px);scroll-snap-align:center;background:#fff;border-radius:28px;padding:22px 20px 0;justify-content:flex-start;box-shadow:0 10px 30px -12px rgba(42,18,88,.25);overflow:hidden}
+ .steps .n{font-size:54px;color:var(--violet-2)}.steps p{font-size:16px}
+ .steps .phone{display:block;width:78%;margin:14px auto -90px;border-radius:34px;border-width:7px}#howNav{display:flex}}
+</style>
+<section class="sec how" id="how"><div class="wrap">
+  <span class="eyebrow">איך זה עובד</span>
+  <h2 class="h2" style="margin-top:14px">ארבעה צעדים.<br>ארבע רגליים.</h2>
+  <div class="how-grid">
+    <div class="how-phone"><div class="phone" id="howPhone">
+      <img class="on" src="assets/f-cover.jpg" alt="מסך תמונת שער של הבעלים והכלב ביחד">
+      <img src="assets/f-dog.jpg" alt="צד הכלב בכרטיס הגילוי" loading="lazy">
+      <img src="assets/f-match.jpg" alt="מסך יש מאץ׳" loading="lazy">
+      <img src="assets/f-plan.jpg" alt="מסך קביעת טיול: יום, שעה ומקום" loading="lazy">
+    </div></div>
+    <ol class="steps" id="steps">
+      <li class="on"><span class="n">1</span><h3>פרופיל אחד לשניכם</h3><p>תמונת שער של שניכם ביחד, גלריה ותגיות לכל אחד. הכלב לא צריך להקליד.</p><div class="phone"><img src="assets/f-cover.jpg" alt="" loading="lazy"></div></li>
+      <li><span class="n">2</span><h3>מחליקים על זוגות</h3><p>בכל כרטיס יש שני צדדים: הבן אדם והכלב. החלקה ימינה היא כן לשניהם.</p><div class="phone"><img src="assets/f-dog.jpg" alt="" loading="lazy"></div></li>
+      <li><span class="n">3</span><h3>יש מאץ׳!</h3><p>גם הם החליקו ימינה? בוחרים משפט פתיחה בלחיצה ומתחילים לדבר. או לנבוח.</p><div class="phone"><img src="assets/f-match.jpg" alt="" loading="lazy"></div></li>
+      <li><span class="n">4</span><h3>מדלגים על הסמול טוק</h3><p>יום, שעה ומקום ישר מהצ׳אט. גינה, חוף או הפארק השכונתי, ותזכורת שעה לפני.</p><div class="phone"><img src="assets/f-plan.jpg" alt="" loading="lazy"></div></li>
+    </ol>
+  </div>
+  <div class="railnav" id="howNav"></div>
+</div></section>
+
+<style>
+.build{background:linear-gradient(180deg,var(--lav),#F3ECFC)}
+.build .grid{display:grid;grid-template-columns:1fr 340px;gap:clamp(30px,6vw,80px);align-items:center;margin-top:34px}
+.form{display:grid;gap:22px}
+.form label,.form legend{font:600 16px var(--display);display:block;margin-bottom:8px;padding:0}
+.form fieldset{border:0;margin:0;padding:0;min-width:0}
+.form input[type=text]{width:100%;max-width:340px;font:600 20px var(--display);color:var(--ink);padding:13px 18px;border-radius:16px;border:2px solid #D5C6F0;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 15px var(--body);padding:9px 16px;border-radius:99px;background:#fff;border:2px solid #D5C6F0;transition:.15s}
+.chips button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.pics{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pics button{width:62px;height:62px;border-radius:18px;background-size:cover;background-position:center 20%;border:3px solid transparent;position:relative}
+.pics button[aria-pressed=true]{border-color:var(--pink)}
+.pics .up{font:600 14px var(--display);background:#fff;border:2px dashed var(--violet-2);color:var(--violet);padding:0 16px;height:62px;border-radius:18px;display:inline-grid;place-items:center;cursor:pointer}
+.pics small{flex-basis:100%;color:var(--soft);font-size:13px}
+.mine{position:relative;justify-self:center;width:min(320px,100%);padding-top:180px}
+.mine .jl{position:absolute;top:0;left:50%;transform:translateX(-50%);width:200px;height:auto;z-index:2}
+.pcard{position:relative;aspect-ratio:3/4.300;border-radius:30px;overflow:hidden;background:#3A1F72;box-shadow:0 30px 60px -22px rgba(42,18,88,.6);color:#fff}
+.pcard img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.pcard::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(42,18,88,.95) 65%)}
+.pcard>div{position:absolute;inset:auto 18px 18px;z-index:2}
+.pcard h3{font-size:30px;overflow-wrap:anywhere}.pcard p{font-size:14.5px;line-height:1.5;margin:8px 0 10px;color:#EFE7FB}
+.verdict{margin-top:16px;text-align:center}.verdict::after{top:-6px;left:50%;margin-left:-8px}
+@media(max-width:860px){.build .grid{grid-template-columns:1fr}.mine{order:-1}}
+</style>
+<section class="sec build" id="build"><div class="wrap">
+  <span class="eyebrow">נסו עכשיו</span>
+  <h2 class="h2" style="margin-top:14px">תנו לכלב פרופיל.<br>ג׳וני יגיד מה הוא חושב.</h2>
+  <p class="lead" style="margin-top:16px">עשר שניות, שלוש בחירות. ככה זה מתחיל גם באפליקציה, רק ששם יש מי שמחליק ימינה.</p>
+  <div class="grid">
+    <form class="form" id="bForm">
+      <div><label for="dogName">איך קוראים לכלב?</label><input type="text" id="dogName" maxlength="14" value="רמבו" autocomplete="off"></div>
+      <fieldset><legend>מה הכי מתאר אותו? עד שלוש.</legend><div class="chips" id="chips"></div></fieldset>
+      <fieldset><legend>תמונה</legend><div class="pics" id="pics">
+        <button type="button" aria-pressed="true" aria-label="תמונה לדוגמה: צ׳יוואווה" data-src="assets/card-rambo.jpg" style="background-image:url(assets/card-rambo.jpg)"></button>
+        <button type="button" aria-pressed="false" aria-label="תמונה לדוגמה: סן ברנרד" data-src="assets/card-princess.jpg" style="background-image:url(assets/card-princess.jpg)"></button>
+        <label class="up" for="dogPic">העלאת תמונה שלכם</label><input type="file" id="dogPic" accept="image/*" hidden>
+        <small>שתי התמונות הן דוגמאות. תמונה שתעלו נשארת אצלכם במכשיר ולא נשלחת לשום מקום.</small>
+      </div></fieldset>
+    </form>
+    <div class="mine">
+      <img class="jl" src="assets/johnny-lean.webp" alt="ג׳וני נשען ומצביע על הכרטיס" width="560" height="720" loading="lazy">
+      <div class="pcard"><img id="pImg" src="assets/card-rambo.jpg" alt="תמונת הכלב בכרטיס" loading="lazy"><div><h3 id="pName">רמבו</h3><p id="pBio"></p><div class="tags" id="pTags"></div></div></div>
+      <div class="bubble verdict" id="verdict" aria-live="polite"></div>
     </div>
   </div>
-</section>
+</div></section>
 
-<!-- ===== THE MATCH MOMENT ===== -->
-<section class="block" id="how" style="background: linear-gradient(180deg, #fff 0%, #F9F4FF 100%); overflow: hidden;">
-  <div class="block-inner">
-    <div class="match-hero">
-      <div class="match-hero-copy reveal fade-start">
-        <span class="section-eyebrow">הרגע הקסום</span>
-        <h2 class="section-title">שניכם החלקתם ימינה.<br/>יש מאץ׳.</h2>
-        <p class="section-sub">המאץ׳ מגיע עם הצעות לשבירת הקרח. אומרים היי, או קובעים טיול ישר מהמסך.</p>
-        <div class="match-tags">
-          <div class="match-tag"><span class="material-symbols-rounded">favorite</span> לייק הדדי</div>
-          <div class="match-tag"><span class="material-symbols-rounded">chat_bubble</span> שוברים את הקרח בהקשה</div>
-          <div class="match-tag"><span class="material-symbols-rounded">directions_walk</span> מכאן לטיול</div>
-        </div>
-        <div class="match-hero-mascots">
-          <img src="assets/mascot_match_couple_clean.png" alt="שני כלבים חוגגים מאץ׳" />
-        </div>
-      </div>
-      <div class="match-hero-stage reveal fade-end">
-        <!-- Back layer: heavy on the sides, drifts outward -->
-        <div class="confetti back" aria-hidden="true">
-          <span class="huge bar"     style="left:1%;  --drift: -50px; background:#6C4BA7; animation-duration: 8s;   animation-delay: 0s;"></span>
-          <span class="large circle" style="left:6%;  --drift: -30px; background:#E91E63; animation-duration: 9s;   animation-delay: -1.5s;"></span>
-          <span class="large bar"    style="left:11%; --drift: -60px; background:#F5A623; animation-duration: 7s;   animation-delay: -3s;"></span>
-          <span                      style="left:16%; --drift: -20px; background:#8B6ABF; animation-duration: 9.5s; animation-delay: -2s;"></span>
-          <span class="huge circle"  style="left:21%; --drift: -40px; background:#EF3A5D; animation-duration: 8s;   animation-delay: -4s;"></span>
-          <span class="bar"          style="left:26%; --drift: -10px; background:#6C4BA7; animation-duration: 9s;   animation-delay: -1s;"></span>
-          <span class="large circle" style="left:31%; --drift: 20px;  background:#F5A623; animation-duration: 7.5s; animation-delay: -5s;"></span>
-          <span class="huge bar"     style="left:69%; --drift: 30px;  background:#E91E63; animation-duration: 8.5s; animation-delay: -2.5s;"></span>
-          <span class="large bar"    style="left:74%; --drift: 50px;  background:#6C4BA7; animation-duration: 7s;   animation-delay: -3.5s;"></span>
-          <span class="huge circle"  style="left:79%; --drift: 40px;  background:#EF3A5D; animation-duration: 8s;   animation-delay: -0.5s;"></span>
-          <span class="large circle" style="left:84%; --drift: 60px;  background:#F5A623; animation-duration: 7.5s; animation-delay: -4.5s;"></span>
-          <span class="bar"          style="left:89%; --drift: 30px;  background:#8B6ABF; animation-duration: 9s;   animation-delay: -1.8s;"></span>
-          <span class="large bar"    style="left:94%; --drift: 70px;  background:#E91E63; animation-duration: 8s;   animation-delay: -3.2s;"></span>
-          <span class="huge circle"  style="left:99%; --drift: 50px;  background:#EF3A5D; animation-duration: 9s;   animation-delay: -2.8s;"></span>
-        </div>
-        <!-- Front layer: a few pieces flying past the phone face -->
-        <div class="confetti front" aria-hidden="true">
-          <span class="large bar"    style="left:40%; --drift: -25px; background:#E91E63; animation-duration: 7s;   animation-delay: -1s;"></span>
-          <span class="large circle" style="left:55%; --drift: 35px;  background:#F5A623; animation-duration: 9s;   animation-delay: -4s;"></span>
-          <span class="bar"          style="left:48%; --drift: 20px;  background:#6C4BA7; animation-duration: 8s;   animation-delay: -6s;"></span>
-        </div>
-        <div class="match-hero-phone">
-          <div class="match-hero-phone-screen">
-            <img src="assets/app/match.webp" alt="מסך יש מאץ׳" />
-          </div>
-        </div>
-        <div class="float-card match-float">
-          <div class="fc-icon" aria-hidden="true"><span class="material-symbols-rounded">favorite</span></div>
-          <div class="fc-text">
-            <b>יש מאץ׳!</b>
-            <span>נועה וג׳ינג׳ר אהבו אתכם</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FROM CHAT TO WALK ===== -->
-<section class="block walk-block" id="walk">
-  <div class="block-inner">
-    <div class="section-head center reveal">
-      <span class="section-eyebrow">מצ׳אט לטיול</span>
-      <h2 class="section-title">מדלגים על הסמול טוק.<br/>יוצאים לטיול.</h2>
-      <p class="section-sub">ב-TinDog השיחה לא נתקעת בצ׳אט. קובעים יום ושעה, מזמינים לטיול ישר מהכרטיס, או מצטרפים למי שכבר בחוץ עם הכלב.</p>
-    </div>
-    <div class="walk-grid">
-      <div class="walk-step reveal" data-delay="1">
-        <div class="walk-phone"><img src="assets/app/chat.webp" alt="מסך שיחה" loading="lazy" /></div>
-        <h3>מתחילים לדבר</h3>
-        <p>שיחה רגילה, רק שכאן תמיד יש על מה לדבר: הכלבים.</p>
-      </div>
-      <div class="walk-step reveal" data-delay="2">
-        <div class="walk-phone"><img src="assets/app/plan-walk.webp" alt="מסך קביעת טיול" loading="lazy" /></div>
-        <h3>יום, שעה, רצועה.</h3>
-        <p>בוחרים מתי נפגשים ושולחים הזמנה לטיול מתוך השיחה.</p>
-      </div>
-      <div class="walk-step reveal" data-delay="3">
-        <div class="walk-phone"><img src="assets/app/walk-confirmed.webp" alt="מסך יוצאים לטיול, אחרי שההזמנה התקבלה" loading="lazy" /></div>
-        <h3>יוצאים לטיול!</h3>
-        <p>ההזמנה התקבלה והיום והשעה נקבעו. נשאר רק לצאת עם הכלבים.</p>
-      </div>
-      <div class="walk-step reveal" data-delay="4">
-        <div class="walk-phone"><img src="assets/app/direct-invite.webp" alt="הזמנה ישירה לטיול מכרטיס הגילוי" loading="lazy" /></div>
-        <h3>הזמנה ישירה</h3>
-        <p>רואים מישהו שמתאים? מזמינים אותו לטיול ישר מהכרטיס.</p>
-      </div>
-      <div class="walk-step reveal" data-delay="5">
-        <div class="walk-phone"><img src="assets/app/out-now.webp" alt="מסך יוצאים עכשיו" loading="lazy" /></div>
-        <h3>מי בחוץ עכשיו?</h3>
-        <p>רואים מי מטייל עם הכלב לידכם ומבקשים להצטרף.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== STORE SCREENSHOT GALLERY ===== -->
-<section class="block" id="gallery">
-  <div class="block-inner">
-    <div class="section-head center reveal">
-      <span class="section-eyebrow">TinDog החדשה</span>
-      <h2 class="section-title">ככה זה נראה<br/>באפליקציה.</h2>
-      <p class="section-sub">הצצה למסכים של הגרסה החדשה, מהכרטיס הראשון ועד הטיול.</p>
-    </div>
-    <ul class="gallery reveal" aria-label="צילומי מסך מהאפליקציה">
-      <li><img src="assets/app/store-01.webp" alt="הכלב שלכם כבר סידר לכם דייט" loading="lazy" /></li>
-      <li><img src="assets/app/store-02.webp" alt="שני פרופילים. כרטיס אחד." loading="lazy" /></li>
-      <li><img src="assets/app/store-03.webp" alt="יש מאץ׳" loading="lazy" /></li>
-      <li><img src="assets/app/store-04.webp" alt="מדלגים על הסמול טוק. יוצאים לטיול." loading="lazy" /></li>
-      <li><img src="assets/app/store-05.webp" alt="יום, שעה, רצועה." loading="lazy" /></li>
-      <li><img src="assets/app/store-06.webp" alt="דייט ראשון בפארק" loading="lazy" /></li>
-      <li><img src="assets/app/store-07.webp" alt="מי יורד עכשיו עם הכלב?" loading="lazy" /></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ===== FINAL CTA ===== -->
-<section class="final-cta-block" id="download">
-  <div class="final-cta reveal zoom">
-    <div class="paw-trail" aria-hidden="true">
-      <svg class="trail-path" viewBox="0 0 1000 150" preserveAspectRatio="none">
-        <path class="path-line" d="M 1000 15 Q 820 50, 640 70 T 320 105 T 0 140" />
-      </svg>
+<style>
+.walks{background:var(--night);color:#fff;overflow:clip}
+.walks .lead{color:#C9B6F5}
+.walks .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center;margin-top:40px}
+.radar{position:relative;aspect-ratio:1;width:min(480px,100%);margin-inline:auto;border-radius:50%;background:radial-gradient(circle,rgba(108,71,166,.55) 0,rgba(108,71,166,.12) 60%,transparent 61%)}
+.radar i{position:absolute;inset:0;border-radius:50%;border:2px solid #8E6BD0;animation:pulse 3.6s linear infinite}.radar i:nth-child(2){animation-delay:1.2s}.radar i:nth-child(3){animation-delay:2.4s}
+.radar .me{position:absolute;inset:50% auto auto 50%;width:40%;aspect-ratio:322/574;transform:translate(-50%,-52%);animation:none}
+.pin{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);padding:6px;padding-inline-end:12px;border-radius:99px;box-shadow:0 10px 24px rgba(0,0,0,.3);font:600 13px/1.2 var(--display);white-space:nowrap}
+.pin b{width:40px;height:40px;border-radius:50%;background-size:cover;flex:none;display:block}.pin small{display:block;font:500 11px var(--body);color:var(--mint)}
+.pin.a{top:6%;right:4%}.pin.b{top:44%;left:-2%}.pin.c{bottom:5%;right:12%}.pin.b small,.pin.c small{color:#A26A00}
+.ways{display:grid;gap:14px;margin-top:28px}
+.way{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:18px 20px}
+.way span{grid-row:span 2;align-self:start;font:700 12px var(--display);background:var(--sun);color:var(--night);padding:5px 11px;border-radius:99px;margin-top:3px}
+.way h3{font-size:21px;font-weight:600}.way p{color:#C9B6F5;font-size:15.5px;line-height:1.55}
+.join{margin-top:22px;display:inline-flex;min-height:52px;align-items:center;padding:0 26px;border-radius:99px;background:var(--pink);color:#fff;font:600 17px var(--display)}
+.join[disabled]{background:var(--mint);cursor:default}
+@media(max-width:860px){.walks .grid{grid-template-columns:1fr}.pin{font-size:12px}.pin b{width:34px;height:34px}.pin.b{left:0}.pin.a{right:0}}
+</style>
+<section class="sec walks" id="walks"><div class="wrap">
+  <span class="eyebrow" style="color:var(--sun)">חדש: טיולים</span>
+  <h2 class="h2" style="margin-top:14px">בא לכם טיול?<br>מישהו כבר בחוץ.</h2>
+  <div class="grid">
+    <div class="radar" role="img" aria-label="המחשה: שלושה זוגות שיוצאים לטיול בסביבה">
+      <i></i><i></i><i></i>
+      <div class="me spot"><video class="loop" muted loop playsinline preload="metadata" poster="assets/j-phone.jpg" src="assets/j-phone.mp4" aria-label="ג׳וני בודק בטלפון מי בחוץ"></video></div>
+      <div class="pin a"><b style="background-image:url(assets/card-dan.jpg);background-position:45% 30%"></b><span>דן ושוקו<small>● יוצאים עכשיו · 8 דק׳ הליכה</small></span></div>
+      <div class="pin b"><b style="background-image:url(assets/card-maya.jpg);background-position:50% 25%"></b><span>מאיה ולונה<small>בעוד 15 דק׳</small></span></div>
+      <div class="pin c"><b style="background-image:url(assets/card-hila.jpg);background-position:60% 30%"></b><span>הילה ובינגי<small>בעוד 30 דק׳</small></span></div>
     </div>
     <div>
-      <span class="section-eyebrow" style="color: rgba(255,255,255,.8);">הורדת TinDog</span>
-      <h2>הטיול הבא שלכם<br/>יכול לשנות הכל.</h2>
-      <p>ההורדה בחינם. כל מה שצריך זה כלב, ורצון להכיר מישהו שיאהב אותו כמו שאתם אוהבים.</p>
-      <div class="hero-ctas">
-        <a class="store-badge" href="#download" aria-label="להורדת TinDog מ-App Store">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-          <div><div class="sb-small">להורדה מ-</div><div class="sb-big">App Store</div></div>
-        </a>
-        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.tindog.tindog" target="_blank" rel="noopener noreferrer" aria-label="להורדת TinDog מ-Google Play">
-          <svg viewBox="0 0 24 24"><path fill="#00C853" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1L12 13.4v-.2L3.6 2.3z"/><path fill="#FFAB00" d="M14.9 16.2l-2.9-2.8v-.3l2.9-2.8.1.1 3.4 1.9c1 .6 1 1.5 0 2.1l-3.5 1.8z"/><path fill="#EF3A5D" d="M15 16.1L12 13 3.6 21.4c.4.3 1 .4 1.6.1L15 16.1"/><path fill="#2962FF" d="M15 9.9L5.2 4.4c-.6-.3-1.2-.3-1.6.1L12 13l3-3.1z"/></svg>
-          <div><div class="sb-small">זמין ב-</div><div class="sb-big">Google Play</div></div>
-        </a>
+      <p class="lead">שתי דרכים להיפגש בלי שבועות של התכתבות: להצטרף למי שיוצא עכשיו ליד הבית, או לקבוע מראש.</p>
+      <div class="ways">
+        <div class="way"><span>עכשיו</span><h3>יוצאים עכשיו</h3><p>רואים מי יוצא לטיול בסביבה ומבקשים להצטרף בלחיצה.</p></div>
+        <div class="way"><span>בשליטה שלכם</span><h3>מודיעים ללהקה</h3><p>בוחרים מקום ומתי. גלוי לשעה בלבד, ורק אזור משוער: אף אחד לא רואה מיקום מדויק.</p></div>
+        <div class="way"><span>מראש</span><h3>הזמנה לטיול</h3><p>ישר מהכרטיס או מהצ׳אט. הצד השני מאשר בלחיצה ושניכם מקבלים תזכורת.</p></div>
       </div>
-    </div>
-    <div class="final-cta-media">
-      <img src="assets/app/final-cta-walk.webp" alt="זוג יוצא לטיול עם הכלבים, ולידם הקמע של TinDog" />
+      <button class="join" id="join">להצטרף לדן ושוקו</button>
     </div>
   </div>
-</section>
+</div></section>
+
+<style>
+.vs .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:200px;align-items:stretch}
+.vs .col{border-radius:30px;padding:30px 28px;position:relative}
+.vs .col h3{font-size:26px;margin-bottom:14px}
+.vs ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:18px}
+.vs li{display:flex;gap:10px;align-items:baseline}.vs li::before{flex:none;font-weight:800}
+.vs .a{background:#fff;color:var(--soft);border:2px dashed #D5C6F0}.vs .a li::before{content:"✕";color:#B9A8DA}
+.vs .b{background:var(--violet);color:#fff;box-shadow:0 30px 60px -24px rgba(75,44,132,.7)}.vs .b li::before{content:"♥";color:var(--sun)}
+.vs .lie{position:absolute;bottom:calc(100% - 34px);left:6%;width:min(400px,82%);height:auto}
+@media(max-width:760px){.vs .cols{grid-template-columns:1fr;margin-top:26px}.vs .b{margin-top:160px}.vs .lie{left:50%;transform:translateX(-50%);width:290px}}
+</style>
+<section class="sec vs"><div class="wrap">
+  <span class="eyebrow">למה זה עובד</span>
+  <h2 class="h2" style="margin-top:14px">אותו דייט.<br>רק עם זנב.</h2>
+  <div class="cols">
+    <div class="col a"><h3>דייט רגיל</h3><ul><li>שבועיים של ״מה נשמע?״</li><li>בר רועש ושתיקה מביכה</li><li>״אז... מה אתה עושה בחיים?״</li><li>חוזרים הביתה לבד</li></ul></div>
+    <div class="col b"><img class="lie" src="assets/johnny-side2.webp" alt="ג׳וני שוכב על הצד" width="894" height="525" loading="lazy"><h3>דייט TinDog</h3><ul><li>״גינה בחמש?״ ונפגשים</li><li>הכלבים כבר שברו את הקרח</li><li>״איך קוראים לו? בת כמה היא?״</li><li>גם אם לא הלך, יצאתם לטיול</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.johnny{background:linear-gradient(180deg,#F3ECFC,var(--lav))}
+.johnny .grid{display:grid;grid-template-columns:1fr 310px;gap:clamp(30px,6vw,90px);align-items:start;margin-top:36px}
+.who{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:stretch}.jcard{border-radius:30px;overflow:hidden;aspect-ratio:420/600;box-shadow:0 20px 50px -22px rgba(42,18,88,.55)}
+.id{display:grid;align-content:center;background:#fff;border-radius:30px;padding:8px 26px;box-shadow:0 20px 50px -26px rgba(42,18,88,.4)}
+.id div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:16px 0;border-bottom:1.5px solid var(--lav);font-size:18px}.id div:last-child{border:0}
+.id b{font:600 15px var(--display);color:var(--pink);padding-top:3px}
+.lines{margin-top:26px;display:grid;gap:14px;justify-items:start}
+.lines .bubble{font-size:21px;padding:18px 22px;border-radius:22px;min-height:66px;display:flex;align-items:center}.lines .bubble::after{bottom:-6px;right:34px}
+.lines button{font:600 16px var(--display);background:var(--violet);color:#fff;padding:12px 22px;border-radius:99px}
+.reel{position:relative}
+.reel .phone{aspect-ratio:9/16}.reel video{width:100%;height:100%;object-fit:cover;background:#140829}
+.rtabs{display:grid;gap:8px;margin-top:16px}
+.rtabs button{text-align:start;font:600 15px var(--display);padding:12px 16px;border-radius:16px;background:#fff;border:2px solid transparent;display:flex;gap:10px;align-items:center}
+.rtabs button::before{content:"▶";font-size:11px;color:var(--pink)}.rtabs button[aria-pressed=true]{border-color:var(--violet-2)}
+@media(max-width:860px){.johnny .grid{grid-template-columns:1fr}.reel{width:min(300px,84%);margin-inline:auto}.who{grid-template-columns:1fr}.jcard{width:min(270px,80%);margin-inline:auto}.id div{grid-template-columns:86px 1fr;font-size:16.5px}}
+</style>
+<section class="sec johnny" id="johnny"><div class="wrap">
+  <span class="eyebrow">הכירו את השדכן</span>
+  <h2 class="h2" style="margin-top:14px">ג׳וני.<br>כלב, שדכן, אגדה.</h2>
+  <div class="grid">
+    <div>
+      <div class="who"><div class="jcard"><video class="loop" muted loop playsinline preload="metadata" poster="assets/j-shades.jpg" src="assets/j-shades.mp4" aria-label="ג׳וני מרים את המשקפיים וקורץ"></video></div>
+      <div class="id">
+        <div><b>מקצוע</b><span>שדכן ראשי. עובד תמורת חטיפים.</span></div>
+        <div><b>מחפש</b><span>בשבילכם. לעצמו הוא כבר מצא את בלה.</span></div>
+        <div><b>דגל ירוק</b><span>מריח אנשים טובים מקילומטר.</span></div>
+        <div><b>דגל אדום</b><span>מסתובב בתחתונים. תמיד.</span></div>
+      </div></div>
+      <div class="lines"><h3 style="font-size:24px">תקועים על משפט פתיחה?</h3><div class="bubble" id="line" aria-live="polite">את באה לגינה הזאת הרבה?</div><button id="lineBtn">ג׳וני, תן עוד אחד</button></div>
+    </div>
+    <div class="reel">
+      <div class="phone"><video id="vid" controls playsinline preload="none" poster="assets/reel-signs.jpg" src="assets/reel-signs.mp4"></video></div>
+      <div class="rtabs" id="rtabs">
+        <button aria-pressed="true" data-v="reel-signs">3 סימנים שהכלב כבר מחפש לכם דייט</button>
+        <button aria-pressed="false" data-v="reel-d47">דייט מספר 47</button>
+        <button aria-pressed="false" data-v="reel-four">ופתאום אתם ארבעה</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.stories .rail{margin:34px calc(50% - 50vw) 0;padding-inline:max(20px,calc(50vw - 560px));scroll-padding-inline:max(20px,calc(50vw - 560px))}
+.story{position:relative;width:min(80vw,360px);aspect-ratio:4/5;border-radius:30px;overflow:hidden;color:#fff}
+.story img{width:100%;height:100%;object-fit:cover}.story::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(30,13,69,.92))}
+.story div{position:absolute;inset:auto 20px 20px;z-index:2}.story h3{font-size:26px}.story p{font-size:15.5px;color:#EFE7FB;margin-top:4px}
+.shot{width:min(58vw,230px)}.shot .phone{border-radius:34px;border-width:7px}.shot p{text-align:center;font:600 15px var(--display);margin-top:12px}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:6px}
+</style>
+<section class="sec stories" id="stories"><div class="wrap">
+  <span class="eyebrow">ככה זה מתחיל</span>
+  <h2 class="h2" style="margin-top:14px">הכלבים נפגשים קודם.<br>אתם רק מגיעים.</h2>
+  <div class="rail" id="storyRail">
+    <article class="story"><img src="assets/story-park.jpg" alt="חבורה עם כלבים בגינה בשקיעה" loading="lazy"><div><h3>כולם כבר בגינה.</h3><p>הכלב שלכם מכיר שם את כולם. עכשיו תורכם.</p></div></article>
+    <article class="story"><img src="assets/story-meet.jpg" alt="שני אנשים צוחקים כשהרצועות של הכלבים מסתבכות" loading="lazy"><div><h3>הרצועות הסתבכו.</h3><p>קלאסי. אף אחד לא ממהר להתיר.</p></div></article>
+    <article class="story"><img src="assets/story-home.jpg" alt="זוג ושני כלבים ישנים על הספה" loading="lazy"><div><h3>זה התחיל מטיול אחד.</h3><p>ועכשיו רבים על מקום בספה. ארבעתכם.</p></div></article>
+  </div>
+  <div class="railnav" data-for="storyRail"></div>
+  <p class="note">התמונות להמחשה בלבד.</p>
+
+  <h2 class="h2" style="margin-top:clamp(64px,8vw,100px);font-size:clamp(28px,4vw,44px)">ועוד קצת מבפנים.</h2>
+  <div class="rail" id="shotRail">
+    <div class="shot"><div class="phone"><img src="assets/f-owner.jpg" alt="כרטיס גילוי, צד הבעלים" loading="lazy"></div><p>כרטיס גדול, כפתורים ליד האגודל</p></div>
+    <div class="shot"><div class="phone"><img src="assets/f-profile.jpg" alt="פרופיל מלא על רקע זכוכית" loading="lazy"></div><p>פרופיל על זכוכית</p></div>
+    <div class="shot"><div class="phone"><img src="assets/f-answers.jpg" alt="תשובות היכרות והטיולים של הבעלים והכלב" loading="lazy"></div><p>שתדעו עלינו</p></div>
+    <div class="shot"><div class="phone"><img src="assets/f-likes.jpg" alt="מסך הלייקים" loading="lazy"></div><p>מי עשה לכם לייק</p></div>
+    <div class="shot"><div class="phone"><img src="assets/f-gold.jpg" alt="הזמנה ישירה לטיול מהכרטיס" loading="lazy"></div><p>טיול? בלי לעבור בצ׳אט</p></div>
+    <div class="shot"><div class="phone"><img src="assets/f-outnow.jpg" alt="מסך יוצאים עכשיו" loading="lazy"></div><p>מי בחוץ עכשיו</p></div>
+    <div class="shot"><div class="phone"><img src="assets/f-confirmed.jpg" alt="טיול שנקבע בצ׳אט" loading="lazy"></div><p>נקבע. יוצאים.</p></div>
+    <div class="shot"><div class="phone"><img src="assets/f-dark.jpg" alt="מצב כהה" loading="lazy"></div><p>מצב כהה לטיולי לילה</p></div>
+  </div>
+  <div class="railnav" data-for="shotRail"></div>
+</div></section>
+
+<style>
+.faq{background:#fff}
+.faq .grid{display:grid;grid-template-columns:290px 1fr;gap:clamp(24px,5vw,70px);align-items:start;margin-top:30px}
+.faq .fq{position:sticky;top:100px}
+.faq details{border-bottom:2px solid var(--lav);padding:6px 0}
+.faq summary{font:600 clamp(19px,2.200vw,24px)/1.3 var(--display);padding:16px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--pink);font-size:28px;line-height:.9;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}.faq details p{color:var(--soft);padding-bottom:18px;max-width:38em;font-size:18px}
+@media(max-width:760px){.faq .grid{grid-template-columns:1fr}.faq .fq{position:static;width:min(250px,76%);margin-inline:auto}}
+</style>
+<section class="sec faq" id="faq"><div class="wrap">
+  <span class="eyebrow">שאלות שכלבים שואלים</span>
+  <h2 class="h2" style="margin-top:14px">ג׳וני עונה.</h2>
+  <div class="grid">
+    <div class="jcard fq"><video class="loop" muted loop playsinline preload="metadata" poster="assets/j-think.jpg" src="assets/j-think.mp4" aria-label="ג׳וני חושב על התשובה"></video></div>
+    <div>
+      <details open><summary>זה עולה כסף?</summary><p>ההורדה חינם, וגם ההחלקה. TinDog Pro פותח את כל מי שעשה לכם לייק. את החטיפים תביאו מהבית.</p></details>
+      <details><summary>הכלב שלי ביישן. זה בסדר?</summary><p>בטח. כותבים את זה בפרופיל שלו, ומי שיחליק ימינה כבר יודע שצריך להתקרב לאט.</p></details>
+      <details><summary>חייבים כלב כדי להצטרף?</summary><p>האפליקציה בנויה על פרופיל משותף לכם ולכלב, אז כן, זה מועדון של בעלי כלבים. חתולים מתבקשים לא לנסות.</p></details>
+      <details><summary>ומה אם הכלבים לא מסתדרים?</summary><p>בדיוק בשביל זה נפגשים קודם לטיול. אם הזנבות לא מכשכשים, לפחות יצאתם לסיבוב.</p></details>
+      <details><summary>רואים איפה אני גר?</summary><p>לא. ב״יוצאים עכשיו״ רואים רק מרחק משוער, ונקודת המפגש נחשפת רק אחרי ששניכם אומרים כן.</p></details>
+      <details><summary>רגע, למה ג׳וני בתחתונים?</summary><p>שאלנו. הוא אמר שזה עניין של ביטחון עצמי, והרים את המשקפיים. לא שאלנו שוב.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.final{background:radial-gradient(50% 60% at 75% 60%,#7A4FC0,transparent 70%),linear-gradient(200deg,#2A1258,#1E0D45);color:#fff;overflow:clip}
+.final .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;padding-top:clamp(60px,8vw,110px)}
+.final h2{font-size:clamp(42px,7vw,92px);font-weight:700;line-height:1}.final h2 em{font-style:normal;color:var(--sun)}
+.final .txt{padding-bottom:clamp(50px,8vw,110px)}.final .lead{color:#DCCFF5;margin-top:18px}
+.final .couple{width:min(500px,100%);aspect-ratio:560/684;justify-self:center}
+footer{background:#140829;color:#B9A8DA;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding-block:26px}
+footer img{height:28px;width:auto}footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-inline-start:auto}footer a{text-decoration:none}footer a:hover{color:#fff}
+.bar{position:fixed;inset:auto 12px 12px;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;background:rgba(30,13,69,.94);backdrop-filter:blur(12px);color:#fff;border-radius:20px;padding:10px 10px 10px 16px;font:600 15px var(--display);box-shadow:0 14px 34px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .3s}
+.bar.show{transform:none}.bar a{background:var(--pink);color:#fff;text-decoration:none;padding:11px 22px;border-radius:14px}
+@media(max-width:820px){.final .wrap{grid-template-columns:1fr;text-align:center}.final .txt{padding-bottom:10px}.final .lead{margin-inline:auto}.final .stores{justify-content:center}.final .couple{width:min(340px,92%)}.bar{display:flex}footer .wrap{justify-content:center;text-align:center;padding-bottom:90px}footer nav{margin:0;justify-content:center}}
+</style>
+<section class="final" id="download"><div class="wrap">
+  <div class="txt">
+    <h2>הטיול הבא שלכם <em>יכול לשנות הכול.</em></h2>
+    <p class="lead">כל מה שצריך זה כלב, ורצון להכיר מישהו שיאהב אותו כמו שאתם אוהבים.</p>
+    <div class="stores">
+      <a class="store" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2Zm-5 20.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4ZM17 17H7V4h10v13Zm-5-2 3.5-3.5-1.4-1.4L13 11.2V6h-2v5.200L9.900 10.100 8.500 11.500 12 15Z"/></svg><span><small>להורדה מ-</small>App Store</span></a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.tindog.tindog"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.500v17a1 1 0 0 0 1.500.870l14.500-8.500a1 1 0 0 0 0-1.740L6.500 2.630A1 1 0 0 0 5 3.500Z"/></svg><span><small>זמין ב-</small>Google Play</span></a>
+    </div>
+  </div>
+  <div class="couple spot"><video class="loop" muted loop playsinline preload="metadata" poster="assets/j-couple2.jpg" src="assets/j-couple2.mp4" aria-label="ג׳וני ובלה, החברה שלו, מחובקים"></video></div>
+</div></section>
 </main>
 
-<!-- ===== FOOTER ===== -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <img src="assets/logo.svg" class="footer-animated-logo" alt="TinDog" />
-      <p>המקום שבו אוהבי כלבים מוצאים זה את זה, וכל מאץ׳ מתחיל בזנב מכשכש.</p>
-      <div class="footer-socials">
-        <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 2.2c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 10.3 2.6 10.7 2.6 14s0 3.7.1 4.9c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.7a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2.1a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8zm6.2-2.4a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0z"/></svg></a>
-        <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.324V1.325C24 .597 23.403 0 22.675 0z"/></svg></a>
-      </div>
-    </div>
-
-
-    <div class="footer-col">
-      <h4>תמיכה</h4>
-      <ul>
-        <li><a href="support.html">עזרה ויצירת קשר</a></li>
-        <li><a href="delete-account.html">מחיקת חשבון</a></li>
-        <li><a href="privacy.html">מדיניות פרטיות</a></li>
-        <li><a href="terms.html">תנאי שימוש</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <div>© TinDog 2026</div>
-    <div>נעשה באהבה ♥ לכלבים ולבני האדם שלהם</div>
-  </div>
-</footer>
+<footer><div class="wrap">
+  <img src="assets/logo2-white.png" alt="TinDog" width="968" height="340" loading="lazy">
+  <span>נעשה באהבה לכלבים ולבני האדם שלהם · © TinDog 2026</span>
+  <nav aria-label="קישורי תמיכה"><a href="support.html">עזרה ויצירת קשר</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="delete-account.html">מחיקת חשבון</a></nav>
+</div></footer>
+<div class="bar" id="bar"><span>הכלב כבר מחכה ליד הדלת</span><a href="https://play.google.com/store/apps/details?id=com.tindog.tindog">להורדה</a></div>
 
 <script>
-(function () {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  // ---- Top scroll progress bar ----
-  const progress = document.getElementById('scrollProgress');
-  let ticking = false;
-  function updateProgress() {
-    const h = document.documentElement;
-    const max = h.scrollHeight - h.clientHeight;
-    const p = max > 0 ? h.scrollTop / max : 0;
-    if (progress) progress.style.setProperty('--p', p.toFixed(4));
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking) { requestAnimationFrame(updateProgress); ticking = true; }
-  }, { passive: true });
-  updateProgress();
+/* headline word */
+(()=>{const w=['דייט','טיול','מאץ׳'],el=$('#slot');let i=0;if(calm)return;
+setInterval(()=>{el.classList.add('out');setTimeout(()=>{i=(i+1)%w.length;el.textContent=w[i];el.classList.remove('out')},260)},2600)})();
 
-  // ---- Nav shrink-on-scroll ----
-  const nav = document.querySelector('.nav');
-  function updateNav() { nav.classList.toggle('scrolled', window.scrollY > 16); }
-  window.addEventListener('scroll', updateNav, { passive: true });
-  updateNav();
+/* ticker */
+(()=>{const t=['מחפש: מישהי שתזרוק כדור. שוב. ושוב.','מביא מקל משלו','לא נוטש באמצע טיול','ישן באלכסון','נאמן. אולי קצת יותר מדי','אוהב טיולים ארוכים על החוף, ברצינות','מקשיב מצוין, עונה פחות','הכי שמח לראות אותך. כל יום'];
+const h='<span>'+t.map(x=>x).join('</span><span>')+'</span>';$('#tick').innerHTML=h+h})();
 
-  // ---- Mobile hamburger ----
-  const toggle = document.querySelector('.nav-toggle');
-  if (toggle) {
-    function closeMenu() {
-      nav.classList.remove('menu-open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('menu-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    nav.querySelectorAll('.nav-links a').forEach(a => {
-      a.addEventListener('click', closeMenu);
-    });
-    document.addEventListener('click', (e) => {
-      if (nav.classList.contains('menu-open') && !nav.contains(e.target)) closeMenu();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMenu();
-    });
-  }
+/* swipe demo */
+(()=>{
+const C=[{k:'dan',o:'דן',oa:34,d:'שוקו',da:5,city:'תל אביב · 2 ק״מ',c:['ים','קפה','גלישה'],dc:['לברדור','גונב כריכים','שוחה'],ox:55,oy:20,fx:36,fy:43,ax:62,ay:22,say:'דן ושוקו. אחד גולש, השני גונב כריכים.'},
+{k:'maya',o:'מאיה',oa:31,d:'לונה',da:4,city:'ירושלים · 3 ק״מ',c:['טיולי זריחה','חומוס','צחוק'],dc:['מעורבת','מביאה כדור','רכה'],ox:50,oy:20,fx:45,fy:56,ax:50,ay:18,say:'מאיה ולונה. אני רק אומר: בול.'},
+{k:'hila',o:'הילה',oa:44,d:'בינגי',da:5,city:'תל אביב · 4 ק״מ',c:['יצירתיות','בישול','צילום'],dc:['מעורב','חיבוקים','שובב'],ox:60,oy:30,fx:14,fy:58,ax:62,ay:26,say:'הילה ובינגי. מי מחבק את מי פה?'}];
+const deck=$('#deck'),say=$('#say'),over=$('#over'),fo=$('#fOwner'),fd=$('#fDog');let i=0,side='o',likes=0,top=null;
+function mk(c){const a=document.createElement('article');a.className='card';
+ a.innerHTML=`<img src="assets/card-${c.k}.jpg" alt="${c.o} ו${c.d}" style="object-position:${c.ox}% ${c.oy}%;transform-origin:${c.fx}% ${c.fy}%"><span class="stamp y">כן!</span><span class="stamp n">לא</span><div class="info"><div class="nm"><b></b><i></i><button class="walkq" type="button">טיול?</button></div><div class="loc">${c.city}</div><div class="tags"></div></div>`;return a}
+function paint(){const c=C[i];if(!top)return;const dog=side=='d';
+ top.querySelector('img').style.transform=dog?'scale(1.9)':'none';
+ top.querySelector('.nm b').textContent=dog?c.d:c.o;top.querySelector('.nm i').textContent=dog?c.da:c.oa;
+ top.querySelector('.tags').innerHTML=(dog?c.dc:c.c).map(t=>`<span>${t}</span>`).join('');
+ fo.classList.toggle('on',!dog);fd.classList.toggle('on',dog);
+ fo.querySelector('span').textContent=c.o;fd.querySelector('span').textContent=c.d;
+ const u=`url(assets/card-${c.k}.jpg)`;fo.querySelector('b').style.cssText=`background-image:${u};background-position:${c.ax}% ${c.ay}%;background-size:260%`;fd.querySelector('b').style.cssText=`background-image:${u};background-position:${c.fx}% ${c.fy}%;background-size:330%`}
+function render(){deck.querySelectorAll('.card').forEach(n=>n.remove());top=null;side='o';
+ if(i>=C.length){end();return}
+ if(C[i+1]){const b=mk(C[i+1]);b.classList.add('back');b.querySelector('.nm b').textContent=C[i+1].o;deck.prepend(b)}
+ top=mk(C[i]);deck.insertBefore(top,deck.querySelector('.ctrl'));say.textContent=C[i].say;paint();bind(top)}
+function bind(el){let sx=0,sy=0,dx=0,on=false;
+ el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;on=true;sx=e.clientX;sy=e.clientY;dx=0;el.classList.add('drag');el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!on)return;dx=e.clientX-sx;const dy=(e.clientY-sy)*.25;el.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/16}deg)`;
+  el.querySelector('.y').style.opacity=Math.max(0,Math.min(1,dx/70));el.querySelector('.n').style.opacity=Math.max(0,Math.min(1,-dx/70))});
+ const up=()=>{if(!on)return;on=false;el.classList.remove('drag');if(Math.abs(dx)>80)go(dx>0);else{el.style.transform='';el.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}};
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.querySelector('.walkq').addEventListener('click',()=>{const t=$('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)})}
+function go(yes){if(!top)return;const c=C[i],el=top;top=null;el.querySelector(yes?'.y':'.n').style.opacity=1;
+ el.style.transform=`translate(${yes?130:-130}%,-6%) rotate(${yes?24:-24}deg)`;el.style.opacity=0;
+ setTimeout(()=>{i++;if(yes){likes++;match(c)}else render()},calm?0:330)}
+function match(c){$('#ovT').textContent='יש מאץ׳!';$('#ovP').textContent=`גם ${c.o} ו${c.d} בעניין. ככה זה מרגיש, ובאפליקציה זה על אמת.`;
+ $('#ovNext').textContent=i<C.length?'ממשיכים להחליק':'שוב מההתחלה';say.textContent='בוללל! אמרתי לכם.';over.classList.add('show');const jv=over.querySelector('video');if(!calm){jv.currentTime=0;jv.play().catch(()=>{})}confetti()}
+function end(){$('#ovT').textContent=likes?'נגמר הדמו':'בררנים, אה?';$('#ovP').textContent=likes?'באפליקציה יש הרבה יותר זנבות. וכולם אמיתיים.':'לא נורא. באפליקציה יש הרבה יותר זנבות.';
+ $('#ovNext').textContent='שוב מההתחלה';say.textContent=likes?'עכשיו על אמת?':'אף אחד?! קשה לרצות אתכם.';over.classList.add('show')}
+$('#ovNext').onclick=()=>{over.classList.remove('show');if(i>=C.length){i=0;likes=0}render()};
+$('#bLike').onclick=()=>go(true);$('#bNope').onclick=()=>go(false);
+fo.onclick=()=>{side='o';paint()};fd.onclick=()=>{side='d';paint()};
+function confetti(){if(calm)return;const cv=$('#conf'),x=cv.getContext('2d'),W=cv.width=cv.offsetWidth,H=cv.height=cv.offsetHeight,col=['#F5B731','#E5486E','#fff','#22B07D','#8FB8FF'];
+ const P=Array.from({length:46},(_,n)=>({x:(n+.5)/46*W,y:-Math.random()*H*.6,v:1.6+Math.random()*2,r:Math.random()*6,s:4+Math.random()*4,c:col[n%5]}));let t=0;
+ (function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.y+=p.v;p.r+=.08;x.save();x.translate(p.x+Math.sin(p.r)*8,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-t/150);x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++t<150&&over.classList.contains('show'))requestAnimationFrame(f);else x.clearRect(0,0,W,H)})()}
+render();
+})();
 
-  // ---- Mark the visible section in the nav ----
-  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-  const navSections = navAnchors
-    .map(a => ({ link: a, section: document.querySelector(a.getAttribute('href')) }))
-    .filter(item => item.section);
-  if ('IntersectionObserver' in window && navSections.length) {
-    const sectionIO = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        navAnchors.forEach(a => a.removeAttribute('aria-current'));
-        const active = navSections.find(item => item.section === entry.target);
-        if (active) active.link.setAttribute('aria-current', 'true');
-      });
-    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
-    navSections.forEach(item => sectionIO.observe(item.section));
-  }
+/* carousels: dots, buttons, arrow keys */
+function rail(el,nav){const items=[...el.children],dots=document.createElement('span');dots.className='dots';
+ const b=(t,l)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.setAttribute('aria-label',l);return x};
+ const prev=b('→','הקודם'),next=b('←','הבא');items.forEach(()=>dots.appendChild(document.createElement('i')));nav.append(prev,dots,next);
+ let cur=0;const to=n=>{cur=Math.max(0,Math.min(items.length-1,n));items[cur].scrollIntoView({behavior:calm?'auto':'smooth',inline:'center',block:'nearest'})};
+ const sync=()=>{const m=el.getBoundingClientRect(),c=m.left+m.width/2;let best=0,bd=1e9;items.forEach((it,n)=>{const r=it.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-c);if(d<bd){bd=d;best=n}});cur=best;[...dots.children].forEach((d,n)=>d.classList.toggle('on',n==best))};
+ el.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});prev.onclick=()=>to(cur-1);next.onclick=()=>to(cur+1);
+ el.tabIndex=0;el.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'){to(cur+1);e.preventDefault()}if(e.key=='ArrowRight'){to(cur-1);e.preventDefault()}});sync()}
+document.querySelectorAll('.railnav[data-for]').forEach(n=>rail(document.getElementById(n.dataset.for),n));
+rail($('#steps'),$('#howNav'));
 
-  // ---- Reveal-on-scroll ----
-  const revealEls = document.querySelectorAll('.reveal');
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-    revealEls.forEach(el => io.observe(el));
-  } else {
-    revealEls.forEach(el => el.classList.add('in'));
-  }
+/* how it works: sticky phone follows the step in view */
+(()=>{const li=[...$('#steps').children],im=[...$('#howPhone').children];
+let cur=-1,tk=0;const pick=()=>{if(innerWidth<=860)return;const mid=innerHeight*.5;let n=0,bd=1e9;li.forEach((l,k)=>{const r=l.querySelector('h3').getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;n=k}});if(n!=cur){cur=n;li.forEach((l,k)=>l.classList.toggle('on',k==n));im.forEach((m,k)=>m.classList.toggle('on',k==n))}};
+addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;pick()})}},{passive:true});addEventListener('resize',pick);pick()})();
 
+/* dog profile builder */
+(()=>{const T=[['גרביים','הגרב השנייה אצלי. אל תחפשו.'],['מלכות הגינה','בגינה קוראים לי בשם הפרטי.'],['שינה באלכסון','המיטה שלי. לפעמים אני מרשה לבני אדם.'],['יונים','עוד לא תפסתי יונה. זה עניין של זמן.'],['חיבוקים','חיבוקים אצלי בלי תור.'],['קצת דרמה','האוכל איחר בדקה. כמעט התעלפתי.'],['מקלות','לכל טיול יש לי מקל משלי.'],['ים','במים אני לפני כולם.'],['חטיפים','בשביל חטיף יש לי את כל הטריקים.'],['ביישנות קלה','תנו לי שתי דקות, ואז אנחנו החברים הכי טובים.']];
+const chips=$('#chips'),nm=$('#dogName');let sel=[5,0,3];
+T.forEach((t,n)=>{const b=document.createElement('button');b.type='button';b.textContent=t[0];b.onclick=()=>{const k=sel.indexOf(n);if(k>-1)sel.splice(k,1);else{if(sel.length==3)sel.shift();sel.push(n)}draw()};chips.appendChild(b)});
+function draw(){[...chips.children].forEach((b,n)=>b.setAttribute('aria-pressed',sel.includes(n)));
+ const name=nm.value.trim()||'הכלב שלכם';$('#pName').textContent=name;
+ $('#pBio').textContent=sel.map(n=>T[n][1]).join(' ');$('#pTags').innerHTML=sel.map(n=>`<span>${T[n][0]}</span>`).join('');
+ $('#verdict').textContent=sel.length==0?'בחרו משהו. אני שדכן, לא קורא מחשבות.':sel.length<3?`${name}? יש פה פוטנציאל. עוד תגית ואני מחליק ימינה.`:`${name} זה פרופיל שעוצרים עליו. מחליק ימינה.`}
+nm.addEventListener('input',draw);$('#bForm').addEventListener('submit',e=>e.preventDefault());
+const pics=[...document.querySelectorAll('#pics button')];pics.forEach(p=>p.onclick=()=>{pics.forEach(q=>q.setAttribute('aria-pressed',q==p));$('#pImg').src=p.dataset.src});
+$('#dogPic').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;pics.forEach(q=>q.setAttribute('aria-pressed',false));$('#pImg').src=URL.createObjectURL(f)});
+draw()})();
 
-  // ---- Hero phone 3D mouse parallax ----
-  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const heroMedia = document.querySelector('.hero .hero-media');
-    const phone = heroMedia && heroMedia.querySelector('.phone');
-    if (phone) {
-      let raf = 0, tx = 0, ty = 0;
-      window.addEventListener('mousemove', (e) => {
-        const r = heroMedia.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        const cy = r.top + r.height / 2;
-        tx = (e.clientX - cx) / window.innerWidth;
-        ty = (e.clientY - cy) / window.innerHeight;
-        if (!raf) raf = requestAnimationFrame(() => {
-          phone.style.transform = `rotateX(${(-ty * 7).toFixed(2)}deg) rotateY(${(tx * 9).toFixed(2)}deg)`;
-          raf = 0;
-        });
-      });
-      heroMedia.addEventListener('mouseleave', () => { phone.style.transform = ''; });
-    }
+/* small interactions */
+$('#join').onclick=e=>{e.target.textContent='ביקשתם להצטרף ✓ ככה זה עובד באפליקציה';e.target.disabled=true};
+(()=>{const L=['את באה לגינה הזאת הרבה?','הבעלים שלך חמוד, אבל באתי בשבילך.','אני לא מכשכש ככה לכל אחת.','רוצה לרחרח את אותו עץ ביחד?','מצאתי מקל. חשבתי עלייך.','נלך לאט. חוץ מכשיש חתול.','אצלי או אצלך? אצלי יש חצר.'];let n=0;$('#lineBtn').onclick=()=>{n=(n+1)%L.length;$('#line').textContent=L[n]}})();
+(()=>{const v=$('#vid'),bs=[...$('#rtabs').children];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x==b));v.pause();v.poster=`assets/${b.dataset.v}.jpg`;v.src=`assets/${b.dataset.v}.mp4`;v.play().catch(()=>{})})})();
+(()=>{const bar=$('#bar');let a=true,z=false;const set=()=>bar.classList.toggle('show',!a&&!z);
+new IntersectionObserver(e=>{a=e[0].isIntersecting;set()}).observe($('#heroStores'));new IntersectionObserver(e=>{z=e[0].isIntersecting;set()}).observe($('#download'))})();
 
-    // ---- Feature card cursor-follow glow ----
-    document.querySelectorAll('.feature').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
-        card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
-      });
-    });
-
-    // ---- Magnetic CTAs ----
-    document.querySelectorAll('.nav-cta, .hero-ctas .store-badge, .final-cta .store-badge').forEach(btn => {
-      btn.addEventListener('mousemove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
-        const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
-        btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-      });
-      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-    });
-  }
-
-  // ---- Hero blob parallax on scroll ----
-  if (!reduceMotion) {
-    const blobs = document.querySelectorAll('.hero-blob');
-    let scrollRaf = 0;
-    window.addEventListener('scroll', () => {
-      if (scrollRaf) return;
-      scrollRaf = requestAnimationFrame(() => {
-        const y = window.scrollY;
-        blobs.forEach((b, i) => {
-          const speed = i === 0 ? 0.18 : -0.12;
-          b.style.transform = `translateY(${(y * speed).toFixed(1)}px)`;
-        });
-        scrollRaf = 0;
-      });
-    }, { passive: true });
-  }
-
-  // ---- Main Animated logo runs once on load ----
-  setTimeout(() => {
-    document.querySelectorAll('img[src="assets/animated_logo.svg"]').forEach(img => {
-      img.src = "assets/logo.svg";
-    });
-  }, 1950);
-
-  // ---- Footer Animated Logo triggers on scroll ----
-  if ('IntersectionObserver' in window) {
-    const footerLogo = document.querySelector('.footer-animated-logo');
-    if (footerLogo) {
-      const footerLogoObserver = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            // Play animation by swapping to animated SVG
-            footerLogo.src = "assets/animated_logo.svg?v=" + Date.now();
-            // Switch back to static logo after animation completes
-            setTimeout(() => {
-              footerLogo.src = "assets/logo.svg";
-            }, 1950);
-            // Only play once
-            footerLogoObserver.unobserve(footerLogo);
-          }
-        });
-      }, { threshold: 0.1 });
-      footerLogoObserver.observe(footerLogo);
-    }
-  }
-
+/* Johnny clips play only while on screen */
+(()=>{if(calm)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.target.closest('.over'))return;e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{rootMargin:'120px'});document.querySelectorAll('video.loop').forEach(v=>io.observe(v))})();
+/* the paw itself is drawn by the page and follows the mouse, so it cannot fall back to the system arrow */
+(()=>{document.getElementById('tdcur')?.remove();const c=document.createElement('div');c.id='tdcur';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+const root=document.documentElement,hot='a,button,summary,label,.card,video';
+const hide=()=>c.classList.remove('on');
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;root.classList.add('tdc');c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;c.classList.add('on');c.classList.toggle('hot',!!(e.target.closest&&e.target.closest(hot)))},{passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType=='mouse')c.classList.add('down')},{passive:true});
+addEventListener('pointerup',()=>c.classList.remove('down'),{passive:true});
+root.addEventListener('pointerleave',hide);addEventListener('blur',hide);document.addEventListener('pointerout',e=>{if(!e.relatedTarget)hide()});
+addEventListener('touchstart',()=>{root.classList.remove('tdc');hide()},{passive:true});
+})();
+/* paw cursor extras: a faint trail of prints while moving, a bigger print on click. Nothing persistent, so nothing can get stuck. */
+(()=>{if(calm||window.__tdPaws)return;window.__tdPaws=1;
+const SVG='<svg viewBox="0 0 24 24" fill="#F5B731"><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="6" r="2.2"/><circle cx="14.5" cy="6" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M12 11c-3 0-5.500 3-5.500 5.500 0 1.700 1.300 2.500 2.800 2.500 1 0 1.700-.5 2.700-.5s1.700.5 2.700.5c1.500 0 2.800-.8 2.800-2.500C17.500 14 15 11 12 11Z"/></svg>';
+let lx=null,ly=null,side=1,live=0;
+const drop=(x,y,rot,o,big)=>{if(live>14)return;const p=document.createElement('div');p.className='print'+(big?' big':'');p.setAttribute('aria-hidden','true');p.style.cssText=`left:${x}px;top:${y}px;--r:${rot}deg;--o:${o}`;p.innerHTML=SVG;document.body.appendChild(p);live++;setTimeout(()=>{p.remove();live--},920)};
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;if(lx===null){lx=e.clientX;ly=e.clientY;return}
+ const dx=e.clientX-lx,dy=e.clientY-ly,d=Math.hypot(dx,dy);if(d<95)return;
+ if(d<400&&!e.target.closest('video,input,.phone')){const a=Math.atan2(dy,dx),nx=-Math.sin(a)*9*side,ny=Math.cos(a)*9*side;drop(e.clientX-dx*.35+nx,e.clientY-dy*.35+ny,a*180/Math.PI+90,.38,false);side=-side}
+ lx=e.clientX;ly=e.clientY},{passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'&&!e.target.closest('video,input'))drop(e.clientX,e.clientY,Math.random()*50-25,.9,true)},{passive:true});
 })();
 </script>
-
 </body>
 </html>
