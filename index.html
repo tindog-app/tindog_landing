@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; frame-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>TinDog — Find Love, One Paw at a Time</title>
+<title>TinDog · הכלב שלכם כבר סידר לכם דייט</title>
 <link rel="stylesheet" href="assets/colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; }
@@ -18,7 +21,7 @@
     outline-offset: 4px;
   }
   .skip-link {
-    position: fixed; left: 16px; top: 12px; z-index: 200;
+    position: fixed; inset-inline-start: 16px; top: 12px; z-index: 200;
     transform: translateY(-140%);
     background: var(--color-secondary); color: #fff;
     padding: 10px 14px; border-radius: 10px;
@@ -135,19 +138,6 @@
   .store-badge .sb-small { font-size: 11px; opacity: .8; line-height: 1; margin-bottom: 3px; }
   .store-badge .sb-big { font-size: 18px; font-weight: 700; line-height: 1; letter-spacing: .01em; }
 
-  .hero-proof {
-    display: flex; align-items: center; gap: 16px;
-    font-size: 14px; color: #5a5169;
-  }
-  .proof-avatars { display: flex; }
-  .proof-avatars img {
-    width: 36px; height: 36px; border-radius: 50%;
-    border: 2px solid #fff; object-fit: cover;
-    margin-left: -10px;
-    box-shadow: 0 2px 6px rgba(40,17,88,.15);
-  }
-  .proof-avatars img:first-child { margin-left: 0; }
-  .proof-stars { color: #F5A623; letter-spacing: 1px; font-size: 13px; }
 
   .hero-trust {
     display: flex; flex-wrap: wrap; gap: 10px;
@@ -228,13 +218,13 @@
   }
   .float-card.tl { top: 48px; left: -32px; animation-delay: -1s; }
   .float-card.br { bottom: 80px; right: -32px; }
-  .float-card .fc-avs { display: flex; }
-  .float-card .fc-avs img {
-    width: 40px; height: 40px; border-radius: 50%;
-    border: 2px solid #fff; object-fit: cover;
-    margin-left: -12px;
+  .float-card .fc-icon {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-bone-accent));
+    color: #fff;
   }
-  .float-card .fc-avs img:first-child { margin-left: 0; }
+  .float-card .fc-icon .material-symbols-rounded { font-size: 22px; }
   .float-card .fc-text { font-size: 13px; line-height: 1.3; }
   .float-card .fc-text b { display: block; color: var(--color-text-dark-purple); font-weight: 800; font-size: 14px; }
   .float-card .fc-text span { color: #7a7289; }
@@ -289,7 +279,7 @@
   .strip-stats { display: flex; gap: 56px; flex-wrap: wrap; }
   .strip-stat .num {
     font-family: var(--font-display);
-    font-size: 34px; font-weight: 900; color: var(--color-text-dark-purple);
+    font-size: 26px; font-weight: 900; color: var(--color-text-dark-purple);
     line-height: 1; letter-spacing: -0.02em;
   }
   .strip-stat .lbl {
@@ -327,8 +317,11 @@
 
   /* ===== Features ===== */
   .features-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr);
+    display: grid; grid-template-columns: repeat(4, 1fr);
     gap: 24px; margin-top: 64px;
+  }
+  @media (max-width: 1200px) {
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
   }
   .feature {
     --accent: #6C4BA7;
@@ -611,34 +604,7 @@
     position: relative; background: #fff;
     contain: strict;
   }
-  .likes-phone-screen iframe {
-    position: absolute; top: 0; left: 0;
-    width: 436px; height: 936px; border: 0; display: block;
-    margin: 0; padding: 0;
-    transform: scale(0.826);
-    transform-origin: top left;
-  }
-  .likes-float-note {
-    position: absolute;
-    z-index: 5;
-    background: #fff;
-    border-radius: 20px;
-    padding: 14px 18px;
-    box-shadow: 0 16px 40px rgba(40,17,88,.2);
-    display: flex; align-items: center; gap: 12px;
-    animation: float 4s ease-in-out infinite;
-  }
-  .likes-float-note.tl { top: 40px; left: 10px; animation-delay: -1.5s; }
-  .likes-float-note.br { bottom: 80px; right: 10px; }
-  .likes-float-note .badge {
-    width: 42px; height: 42px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-bone-accent));
-    color: #fff; display: grid; place-items: center;
-    font-size: 20px;
-    box-shadow: 0 6px 16px rgba(233,30,99,.3);
-  }
-  .likes-float-note b { color: var(--color-text-dark-purple); font-size: 14px; display: block; }
-  .likes-float-note span { color: #7a7289; font-size: 12px; }
+  .likes-phone-screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   @media (max-width: 960px) {
     .likes-inner { grid-template-columns: 1fr; }
@@ -650,16 +616,6 @@
     .likes-tags { justify-content: center; }
     .likes-feature { margin-bottom: 80px; }
     .likes-phone { width: 320px; height: 670px; margin-bottom: -70px; }
-    /* Drop the transform-scale trick on mobile: iOS Safari includes the
-       iframe's pre-transform 436px width in shrink-to-fit, which forces
-       the whole page to load zoomed-out. Render the iframe at the
-       container's native size instead — the embed is responsive. */
-    .likes-phone-screen iframe {
-      position: static;
-      width: 100%; height: 100%;
-      transform: none;
-    }
-    .likes-float-note { display: none; }
   }
 
   /* ===== The Match Moment ===== */
@@ -764,7 +720,7 @@
   }
   @media (max-width: 560px) {
     .float-card.match-float { top: 12px; padding: 10px 14px; }
-    .float-card.match-float .fc-avs img { width: 32px; height: 32px; }
+    .float-card.match-float .fc-icon { width: 32px; height: 32px; }
   }
 
   /* Confetti around the match phone — front + back layers */
@@ -814,41 +770,49 @@
     100% { transform: translate(calc(var(--drift, 0px) * 1.4), 760px) rotate(720deg); opacity: 0; }
   }
 
-  /* ===== Testimonials ===== */
-  .testimonials-block {
-    background: linear-gradient(180deg, #F9F4FF 0%, #fff 100%);
+  /* ===== From chat to walk ===== */
+  .walk-block { background: linear-gradient(180deg, #F9F4FF 0%, #fff 100%); }
+  /* Flex, not grid: an odd last row stays centered */
+  .walk-grid {
+    --cols: 5; --gap: 28px;
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: var(--gap); margin-top: 64px;
   }
-  .tm-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 20px; margin-top: 64px;
+  .walk-step {
+    text-align: center;
+    flex: 0 1 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
   }
-  .tm-card {
-    background: #fff;
-    border-radius: 24px;
-    padding: 32px 28px;
-    border: 1px solid rgba(108,75,167,.1);
-    box-shadow: 0 8px 24px rgba(40,17,88,.06);
-    display: flex; flex-direction: column;
+  @media (max-width: 1200px) {
+    .walk-grid { --cols: 3; }
   }
-  .tm-stars { color: #F5A623; letter-spacing: 2px; font-size: 15px; margin-bottom: 16px; }
-  .tm-quote {
-    font-size: 17px; line-height: 1.55;
+  .walk-phone {
+    width: 100%; max-width: 250px; margin: 0 auto 24px;
+    aspect-ratio: 750 / 1624;
+    background: #0c0b10; border-radius: 36px; padding: 8px;
+    box-shadow:
+      0 30px 60px -20px rgba(40,17,88,.35),
+      0 14px 28px -10px rgba(40,17,88,.2);
+  }
+  .walk-phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; }
+  .walk-step h3 {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 800;
     color: var(--color-text-dark-purple);
-    font-weight: 600;
-    flex: 1;
-    margin: 0 0 24px;
-    text-wrap: pretty;
+    margin: 0 0 8px;
   }
-  .tm-person { display: flex; align-items: center; gap: 12px; }
-  .tm-person img {
-    width: 44px; height: 44px; border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #fff; box-shadow: 0 2px 6px rgba(40,17,88,.15);
+  .walk-step p { font-size: 15px; line-height: 1.6; color: #5a5169; margin: 0 auto; max-width: 260px; }
+
+  /* ===== Store screenshot gallery ===== */
+  .gallery {
+    list-style: none; padding: 0;
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 16px; margin: 56px 0 0;
   }
-  .tm-person .pair { display: flex; }
-  .tm-person .pair img:last-child { margin-left: -14px; }
-  .tm-person .name { font-weight: 800; font-size: 15px; color: var(--color-text-dark-purple); }
-  .tm-person .sub { font-size: 13px; color: #7a7289; margin-top: 2px; }
+  .gallery img {
+    width: 100%; aspect-ratio: 738 / 1600; object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 16px 32px -12px rgba(40,17,88,.3);
+  }
 
   /* ===== Final CTA ===== */
   .final-cta-block {
@@ -983,16 +947,23 @@
     .hero-inner { grid-template-columns: 1fr; padding: 40px 20px 56px; gap: 200px; text-align: center; }
     .hero-sub { margin-left: auto; margin-right: auto; }
     .hero-ctas { justify-content: center; }
-    .hero-proof { justify-content: center; }
     .hero-trust { justify-content: center; margin-left: auto; margin-right: auto; }
-    .features-grid, .tm-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .walk-grid { --cols: 2; --gap: 16px; row-gap: 32px; }
+    .walk-phone { border-radius: 28px; padding: 6px; }
+    .walk-phone img { border-radius: 22px; }
+    .gallery {
+      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%;
+      overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px;
+    }
+    .gallery li { scroll-snap-align: center; }
     #features > .block-inner > .section-head { text-align: center; }
     #features > .block-inner > .section-head .section-sub { margin-left: auto; margin-right: auto; }
     .feature { text-align: center; }
     .feature .feature-icon { margin-left: auto; margin-right: auto; }
     .showcase { grid-template-columns: 1fr; }
     .showcase-text { padding: 40px 32px; text-align: center; }
-    .showcase-text .bullets li { justify-content: center; text-align: left; }
+    .showcase-text .bullets li { justify-content: center; text-align: start; }
     .final-cta { grid-template-columns: 1fr; padding: 56px 32px 80px; text-align: center; }
     .final-cta p { margin-left: auto; margin-right: auto; }
     .final-cta .hero-ctas { justify-content: center; }
@@ -1020,7 +991,7 @@
   .scroll-progress {
     position: fixed; top: 0; left: 0; right: 0; height: 3px;
     background: linear-gradient(90deg, var(--color-primary) 0%, #E91E63 50%, var(--color-bone-accent) 100%);
-    transform-origin: 0 50%;
+    transform-origin: 100% 50%; /* RTL: grows from the right */
     transform: scaleX(var(--p, 0));
     z-index: 100;
     pointer-events: none;
@@ -1082,13 +1053,13 @@
     will-change: opacity, transform;
   }
   .reveal.in { opacity: 1; transform: none; }
-  .reveal.fade-left  { transform: translate(-32px, 0); }
-  .reveal.fade-right { transform: translate(32px, 0); }
-  .reveal.fade-left.in, .reveal.fade-right.in { transform: none; }
+  .reveal.fade-start { transform: translate(32px, 0); }
+  .reveal.fade-end   { transform: translate(-32px, 0); }
+  .reveal.fade-start.in, .reveal.fade-end.in { transform: none; }
   /* On mobile, drop the horizontal slide to avoid expanding the layout viewport
      (iOS Safari can include transformed children even with overflow-x: clip). */
   @media (max-width: 960px) {
-    .reveal.fade-left, .reveal.fade-right { transform: translateY(28px); }
+    .reveal.fade-start, .reveal.fade-end { transform: translateY(28px); }
   }
   .reveal.zoom { transform: scale(.94); }
   .reveal.zoom.in { transform: none; }
@@ -1171,17 +1142,8 @@
     transition: transform .25s cubic-bezier(.2,.8,.2,1), background .2s, box-shadow .25s;
   }
 
-  /* Testimonial cards — subtle lift on hover */
-  .tm-card {
-    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .25s;
-  }
-  .tm-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 44px rgba(40,17,88,.14);
-    border-color: rgba(108,75,167,.22);
-  }
 
-  /* Trusted strip — subtle gradient sweep on the numbers */
+  /* Trusted strip — subtle gradient sweep on the headline text */
   .strip-stat .num {
     background: linear-gradient(135deg, var(--color-text-dark-purple) 0%, var(--color-primary) 100%);
     -webkit-background-clip: text; background-clip: text;
@@ -1210,27 +1172,39 @@
     .final-cta { animation: none !important; }
     .scroll-progress { display: none; }
   }
+
+  /* ===== Hebrew typography =====
+     Nunito has no Hebrew glyphs, so the page uses Heebo for everything. */
+  :root {
+    --font-sans: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    --font-display: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  }
+  .hero-title, .section-title, .showcase h3, .final-cta h2,
+  .feature h3, .strip-stat .num { letter-spacing: 0; }
+  .hero-title { line-height: 1.1; }
+  .section-title, .showcase h3, .final-cta h2 { line-height: 1.15; }
+  .section-eyebrow, .strip-label, .footer-col h4 { letter-spacing: .02em; }
 </style>
 </head>
 <body>
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">דלגו לתוכן</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <!-- ===== NAV ===== -->
-<nav class="nav" aria-label="Primary navigation">
-  <a class="nav-logo-link" href="#main" aria-label="TinDog home">
+<nav class="nav" aria-label="ניווט ראשי">
+  <a class="nav-logo-link" href="#main" aria-label="TinDog, לראש העמוד">
     <img src="assets/animated_logo.svg" alt="TinDog" class="nav-logo" />
   </a>
   <div class="nav-links" id="primaryNavLinks">
-    <a href="#features">Features</a>
-    <a href="#how">How it works</a>
-    <a href="#stories">Stories</a>
-    <a href="#download">Download</a>
+    <a href="#features">למה TinDog</a>
+    <a href="#how">איך זה עובד</a>
+    <a href="#walk">מצ׳אט לטיול</a>
+    <a href="#download">הורדה</a>
   </div>
   <div style="display:flex; align-items:center; gap:8px;">
-    <button class="nav-cta" onclick="document.getElementById('download').scrollIntoView({behavior:'smooth', block:'start'})">Get the app</button>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primaryNavLinks">
+    <button class="nav-cta" onclick="document.getElementById('download').scrollIntoView({behavior:'smooth', block:'start'})">להורדה</button>
+    <button class="nav-toggle" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="primaryNavLinks">
       <span class="material-symbols-rounded">menu</span>
     </button>
   </div>
@@ -1244,39 +1218,26 @@
   <div class="hero-inner">
     <div class="hero-copy">
       <h1 class="hero-title hero-load d2" id="hero-title">
-        Find your <span class="accent">perfect match</span><span class="heart">♥</span><br/>
-        with a little help from your pup.
+        הכלב שלכם כבר<br/><span class="accent">סידר לכם דייט</span><span class="heart">♥</span>
       </h1>
       <p class="hero-sub hero-load d3">
-        TinDog is where dog lovers meet. Swipe on pairs — not profiles — and find someone
-        for date night, a beach-day walk, or just the best dog park buddy in town.
+        TinDog היא אפליקציית היכרויות לאוהבי כלבים. מחליקים על זוג, לא על פרופיל: בן אדם והכלב שלו.
+        יש מאץ׳? קובעים טיול, והכלבים כבר ישברו את הקרח.
       </p>
       <div class="hero-ctas hero-load d4">
-        <a class="store-badge" href="#download" aria-label="Download TinDog on the App Store">
+        <a class="store-badge" href="#download" aria-label="להורדת TinDog מ-App Store">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-          <div><div class="sb-small">Download on the</div><div class="sb-big">App Store</div></div>
+          <div><div class="sb-small">להורדה מ-</div><div class="sb-big">App Store</div></div>
         </a>
-        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.tindog.tindog&hl=en_IN" target="_blank" rel="noopener noreferrer" aria-label="Get TinDog on Google Play">
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.tindog.tindog" target="_blank" rel="noopener noreferrer" aria-label="להורדת TinDog מ-Google Play">
           <svg viewBox="0 0 24 24"><path fill="#00C853" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1L12 13.4v-.2L3.6 2.3z"/><path fill="#FFAB00" d="M14.9 16.2l-2.9-2.8v-.3l2.9-2.8.1.1 3.4 1.9c1 .6 1 1.5 0 2.1l-3.5 1.8z"/><path fill="#EF3A5D" d="M15 16.1L12 13 3.6 21.4c.4.3 1 .4 1.6.1L15 16.1"/><path fill="#2962FF" d="M15 9.9L5.2 4.4c-.6-.3-1.2-.3-1.6.1L12 13l3-3.1z"/></svg>
-          <div><div class="sb-small">GET IT ON</div><div class="sb-big">Google Play</div></div>
+          <div><div class="sb-small">זמין ב-</div><div class="sb-big">Google Play</div></div>
         </a>
       </div>
-      <div class="hero-proof hero-load d5">
-        <div class="proof-avatars">
-          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80" alt="" />
-          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=80&q=80" alt="" />
-          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&q=80" alt="" />
-          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" alt="" />
-        </div>
-        <div>
-          <div class="proof-stars">★★★★★</div>
-          <div><b style="color:var(--color-text-dark-purple)">10K+</b> happy owners &amp; pups matched</div>
-        </div>
-      </div>
-      <div class="hero-trust hero-load d5" aria-label="TinDog trust and safety highlights">
-        <span><span class="material-symbols-rounded" aria-hidden="true">verified_user</span> Verified humans</span>
-        <span><span class="material-symbols-rounded" aria-hidden="true">pets</span> Pup-first profiles</span>
-        <span><span class="material-symbols-rounded" aria-hidden="true">location_on</span> Nearby walks</span>
+      <div class="hero-trust hero-load d5" aria-label="מה יש ב-TinDog">
+        <span><span class="material-symbols-rounded" aria-hidden="true">pets</span> פרופיל לכם ולכלב</span>
+        <span><span class="material-symbols-rounded" aria-hidden="true">directions_walk</span> מצ׳אט לטיול</span>
+        <span><span class="material-symbols-rounded" aria-hidden="true">location_on</span> יוצאים עכשיו באזור</span>
       </div>
     </div>
 
@@ -1284,42 +1245,40 @@
       <div class="phone">
         <img class="hero-presenter" src="assets/joni_seats.png" alt="" aria-hidden="true" />
         <div class="phone-screen">
-          <img src="assets/screen_swipe.png" alt="TinDog swipe screen" />
+          <img src="assets/app/discover-owner.webp" alt="מסך הגילוי של TinDog, צד הבעלים בכרטיס" />
         </div>
       </div>
 
       <div class="float-card br">
-        <div class="fc-avs">
-          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=80&q=80" alt="" />
-        </div>
+        <div class="fc-icon" aria-hidden="true"><span class="material-symbols-rounded">directions_walk</span></div>
         <div class="fc-text">
-          <b>150m away 📍</b>
-          <span>Max is at the dog park</span>
+          <b>יוצאים עכשיו · 150 מ׳</b>
+          <span>נועה וג׳ינג׳ר בדרך לגינה</span>
         </div>
       </div>
 
-      <div class="float-sticker heart">♥</div>
-      <div class="float-sticker paw">🐾</div>
+      <div class="float-sticker heart" aria-hidden="true">♥</div>
+      <div class="float-sticker paw" aria-hidden="true">🐾</div>
     </div>
   </div>
 </section>
 
 <!-- ===== TRUSTED STRIP ===== -->
-<section class="strip" aria-label="TinDog community stats">
+<section class="strip" aria-label="מה מיוחד ב-TinDog">
   <div class="strip-inner">
-    <div class="strip-label">Built for real-world dog people</div>
+    <div class="strip-label">לאנשים שהכלב הוא חלק מהחיים שלהם</div>
     <div class="strip-stats">
       <div class="strip-stat">
-        <div class="num" data-count="10000" data-suffix="+">10K+</div>
-        <div class="lbl">owners and pups matched</div>
+        <div class="num">כרטיס אחד</div>
+        <div class="lbl">אתם והכלב, באותו פרופיל</div>
       </div>
       <div class="strip-stat">
-        <div class="num" data-count="4.8">4.8</div>
-        <div class="lbl">average early rating</div>
+        <div class="num">מצ׳אט לטיול</div>
+        <div class="lbl">קובעים יום ושעה מתוך השיחה</div>
       </div>
       <div class="strip-stat">
-        <div class="num" data-count="3" data-suffix=" min">3 min</div>
-        <div class="lbl">to find nearby profiles</div>
+        <div class="num">יוצאים עכשיו</div>
+        <div class="lbl">רואים מי מטייל לידכם</div>
       </div>
     </div>
   </div>
@@ -1331,10 +1290,10 @@
 <section class="block" id="features">
   <div class="block-inner">
     <div class="section-head reveal">
-      <span class="section-eyebrow">Why TinDog</span>
-      <h2 class="section-title">More than dating.<br/>It's a whole pack.</h2>
+      <span class="section-eyebrow">למה TinDog</span>
+      <h2 class="section-title">היכרות שמתחילה<br/>בטיול עם הכלב.</h2>
       <p class="section-sub">
-        Love, walking buddies, playdates, or just someone who won't roll their eyes when you talk about your dog for 45 minutes straight — TinDog is built for all of it.
+        TinDog היא קודם כל אפליקציית היכרויות. הכלב פותח את השיחה, ואתם ממשיכים אותה: בטיול, בקפה או בדייט.
       </p>
     </div>
 
@@ -1342,45 +1301,45 @@
       <div class="feature f1 reveal" data-delay="1">
         <span class="card-glow" aria-hidden="true"></span>
         <div class="feature-icon"><span class="material-symbols-rounded">favorite</span></div>
-        <h3>Swipe on the pair</h3>
-        <p>See the human and the hound from the very first swipe. No surprises, no awkward "so… are you a dog person?" first dates.</p>
+        <h3>מחליקים על הזוג</h3>
+        <p>רואים את הבן אדם ואת הכלב כבר מההחלקה הראשונה. ככה יודעים מראש שגם הכלבים יסתדרו.</p>
       </div>
       <div class="feature f2 reveal" data-delay="2">
         <span class="card-glow" aria-hidden="true"></span>
         <div class="feature-icon"><span class="material-symbols-rounded">near_me</span></div>
-        <h3>Discover nearby walks</h3>
-        <p>Find matches at your local park, beach, or trail. Plan a walk, meet for coffee, or just let the dogs do the icebreaking.</p>
+        <h3>יוצאים עכשיו</h3>
+        <p>רואים מי מטייל עם הכלב לידכם ממש עכשיו, מבקשים להצטרף ונפגשים בגינה.</p>
       </div>
       <div class="feature f3 reveal" data-delay="3">
         <span class="card-glow" aria-hidden="true"></span>
         <div class="feature-icon"><span class="material-symbols-rounded">chat_bubble</span></div>
-        <h3>Chat that leads somewhere</h3>
-        <p>Share real plans, not just emojis. Suggest a park, a café, a hike — and leave the small talk at home.</p>
+        <h3>צ׳אט שמוביל לטיול</h3>
+        <p>בוחרים יום ושעה ושולחים הזמנה לטיול ישר מתוך השיחה. פחות סמול טוק, יותר יציאות.</p>
       </div>
       <div class="feature f5 reveal" data-delay="4">
         <span class="card-glow" aria-hidden="true"></span>
         <div class="feature-icon"><span class="material-symbols-rounded">interests</span></div>
-        <h3>Match on personality</h3>
-        <p>Energy levels, hobbies, training style. Find someone whose idea of Saturday matches yours (and whose dog gets along with yours).</p>
+        <h3>האופי של הכלב</h3>
+        <p>מספרים בפרופיל מה הכלב אוהב ואיך הוא עם כלבים אחרים, ומוצאים מישהו שהכלב שלו יסתדר עם שלכם.</p>
       </div>
     </div>
 
     <!-- Showcase -->
     <div class="showcase reveal zoom">
       <div class="showcase-text">
-        <span class="section-eyebrow" style="color: var(--color-light-primary);">One profile, two stars</span>
-        <h3>Toggle between you and your pup. Same card, twice the charm.</h3>
-        <p>We're the only dating app where your dog gets their own side of the card. Flip it, show them off, and let people match with the whole package.</p>
+        <span class="section-eyebrow" style="color: var(--color-light-primary);">שני פרופילים. כרטיס אחד.</span>
+        <h3>מחליפים בין הבעלים לכלב, באותו כרטיס.</h3>
+        <p>ב-TinDog לכלב יש צד משלו בכרטיס. מי שרואה אתכם מכיר את שניכם, ולייק אחד הולך לשניכם.</p>
         <ul class="bullets">
-          <li><span class="material-symbols-rounded">check</span> Personality tags for both — "playful", "loyal", "art", "hikes"</li>
-          <li><span class="material-symbols-rounded">check</span> Separate photos, bios, even age</li>
-          <li><span class="material-symbols-rounded">check</span> Swipe right means yes to both</li>
+          <li><span class="material-symbols-rounded">check</span> תגיות אופי לכם ולכלב</li>
+          <li><span class="material-symbols-rounded">check</span> תמונות ופרטים נפרדים לכל צד</li>
+          <li><span class="material-symbols-rounded">check</span> החלקה ימינה היא כן לשניכם</li>
         </ul>
       </div>
       <div class="showcase-media">
         <div class="phone">
           <div class="phone-screen">
-            <img src="assets/screen_dog.png" alt="Dog profile card" />
+            <img src="assets/app/discover-dog.webp" alt="צד הכלב בכרטיס הגילוי" />
           </div>
         </div>
       </div>
@@ -1391,22 +1350,21 @@
 <!-- ===== LIKES FEATURE ===== -->
 <section class="block likes-feature" id="likes">
   <div class="likes-inner">
-    <div class="likes-copy reveal fade-left">
-      <span class="section-eyebrow">See who's already smitten</span>
-      <h2 class="section-title">Someone out there already<br/>swiped right on you two.</h2>
+    <div class="likes-copy reveal fade-start">
+      <span class="section-eyebrow">מי כבר אהב אתכם</span>
+      <h2 class="section-title">מישהו כבר החליק<br/>ימינה על שניכם.</h2>
       <p class="section-sub">
-        Open the Likes tab and see every human and pup who's already interested.
-        Pick your favorites, skip the rest, and match on your terms — not theirs.
+        בלשונית הלייקים רואים מי כבר עשה לכם לייק, ומחזירים לייק בהקשה.
+        עם TinDog Pro נפתחים כל הלייקים.
       </p>
       <div class="likes-tags">
-        <div class="likes-tag"><span class="material-symbols-rounded">bolt</span> Fresh likes, fastest</div>
-        <div class="likes-tag"><span class="material-symbols-rounded">pets</span> Pup-first profiles</div>
-        <div class="likes-tag"><span class="material-symbols-rounded">near_me</span> Sorted by distance</div>
-        <div class="likes-tag"><span class="material-symbols-rounded">shield_person</span> No ghosts — real matches</div>
+        <div class="likes-tag"><span class="material-symbols-rounded">favorite</span> לייק חוזר בהקשה</div>
+        <div class="likes-tag"><span class="material-symbols-rounded">pets</span> פרופיל לכם ולכלב</div>
+        <div class="likes-tag"><span class="material-symbols-rounded">workspace_premium</span> TinDog Pro פותח את כולם</div>
       </div>
     </div>
 
-    <div class="likes-phone-stage reveal fade-right">
+    <div class="likes-phone-stage reveal fade-end">
       <!-- Back layer: dense on the sides, drifts outward — most visible alongside the phone -->
       <div class="hearts back" aria-hidden="true">
         <span class="huge"          style="left: 2%;  --drift: -40px; animation-duration: 10s;  animation-delay: 0s;">♥</span>
@@ -1434,16 +1392,8 @@
       <div class="likes-phone">
         <img class="likes-presenter-mobile" src="assets/mascot_lying_side.png" alt="" aria-hidden="true" />
         <div class="likes-phone-screen">
-          <iframe src="Likes Screen Embed.html" title="TinDog Likes Screen" loading="lazy"></iframe>
+          <img src="assets/app/likes-open.webp" alt="מסך הלייקים של TinDog" loading="lazy" />
         </div>
-      </div>
-      <div class="likes-float-note tl">
-        <div class="badge">♥</div>
-        <div><b>+12 new likes</b><span>this week alone</span></div>
-      </div>
-      <div class="likes-float-note br">
-        <div class="badge">🐾</div>
-        <div><b>3 nearby now</b><span>within 1 km</span></div>
       </div>
     </div>
   </div>
@@ -1453,20 +1403,20 @@
 <section class="block" id="how" style="background: linear-gradient(180deg, #fff 0%, #F9F4FF 100%); overflow: hidden;">
   <div class="block-inner">
     <div class="match-hero">
-      <div class="match-hero-copy reveal fade-left">
-        <span class="section-eyebrow">The magic moment</span>
-        <h2 class="section-title">When the tails start wagging,<br/>it's a match.</h2>
-        <p class="section-sub">Both of you swiped right. Both pups approve. Open the chat, plan the first walk, and let the leashes do the talking.</p>
+      <div class="match-hero-copy reveal fade-start">
+        <span class="section-eyebrow">הרגע הקסום</span>
+        <h2 class="section-title">שניכם החלקתם ימינה.<br/>יש מאץ׳.</h2>
+        <p class="section-sub">המאץ׳ מגיע עם הצעות לשבירת הקרח. אומרים היי, או קובעים טיול ישר מהמסך.</p>
         <div class="match-tags">
-          <div class="match-tag"><span class="material-symbols-rounded">favorite</span> Mutual likes</div>
-          <div class="match-tag"><span class="material-symbols-rounded">chat_bubble</span> Instant chat</div>
-          <div class="match-tag"><span class="material-symbols-rounded">pets</span> Pup-approved</div>
+          <div class="match-tag"><span class="material-symbols-rounded">favorite</span> לייק הדדי</div>
+          <div class="match-tag"><span class="material-symbols-rounded">chat_bubble</span> שוברים את הקרח בהקשה</div>
+          <div class="match-tag"><span class="material-symbols-rounded">directions_walk</span> מכאן לטיול</div>
         </div>
         <div class="match-hero-mascots">
-          <img src="assets/mascot_match_couple_clean.png" alt="Two matched dogs celebrating" />
+          <img src="assets/mascot_match_couple_clean.png" alt="שני כלבים חוגגים מאץ׳" />
         </div>
       </div>
-      <div class="match-hero-stage reveal fade-right">
+      <div class="match-hero-stage reveal fade-end">
         <!-- Back layer: heavy on the sides, drifts outward -->
         <div class="confetti back" aria-hidden="true">
           <span class="huge bar"     style="left:1%;  --drift: -50px; background:#6C4BA7; animation-duration: 8s;   animation-delay: 0s;"></span>
@@ -1492,17 +1442,14 @@
         </div>
         <div class="match-hero-phone">
           <div class="match-hero-phone-screen">
-            <img src="assets/screen_match.png" alt="It's a match screen" />
+            <img src="assets/app/match.webp" alt="מסך יש מאץ׳" />
           </div>
         </div>
         <div class="float-card match-float">
-          <div class="fc-avs">
-            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80" alt="" />
-            <img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=80&q=80" alt="" />
-          </div>
+          <div class="fc-icon" aria-hidden="true"><span class="material-symbols-rounded">favorite</span></div>
           <div class="fc-text">
-            <b>It's a match!</b>
-            <span>Hila &amp; Bingy liked you</span>
+            <b>יש מאץ׳!</b>
+            <span>נועה וג׳ינג׳ר אהבו אתכם</span>
           </div>
         </div>
       </div>
@@ -1510,61 +1457,61 @@
   </div>
 </section>
 
-<!-- ===== TESTIMONIALS ===== -->
-<section class="block testimonials-block" id="stories">
+<!-- ===== FROM CHAT TO WALK ===== -->
+<section class="block walk-block" id="walk">
   <div class="block-inner">
     <div class="section-head center reveal">
-      <span class="section-eyebrow">Real stories</span>
-      <h2 class="section-title">Tails wagging,<br/>hearts full.</h2>
-      <p class="section-sub">We may be a little biased, but these are our favorite love stories — the kind with four legs, two hearts, and a lot of walks.</p>
+      <span class="section-eyebrow">מצ׳אט לטיול</span>
+      <h2 class="section-title">מדלגים על הסמול טוק.<br/>יוצאים לטיול.</h2>
+      <p class="section-sub">ב-TinDog השיחה לא נתקעת בצ׳אט. קובעים יום ושעה, מזמינים לטיול ישר מהכרטיס, או מצטרפים למי שכבר בחוץ עם הכלב.</p>
     </div>
-
-    <div class="tm-grid">
-      <div class="tm-card reveal" data-delay="1">
-        <div class="tm-stars">★★★★★</div>
-        <p class="tm-quote">"Matched with Dan &amp; his border collie Rio at the beach. A year later, we're all living together. Rio picked him first, honestly."</p>
-        <div class="tm-person">
-          <div class="pair">
-            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&q=80" alt="" />
-            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=120&q=80" alt="" />
-          </div>
-          <div>
-            <div class="name">Maya &amp; Luna</div>
-            <div class="sub">Tel Aviv · Together 1 year</div>
-          </div>
-        </div>
+    <div class="walk-grid">
+      <div class="walk-step reveal" data-delay="1">
+        <div class="walk-phone"><img src="assets/app/chat.webp" alt="מסך שיחה" loading="lazy" /></div>
+        <h3>מתחילים לדבר</h3>
+        <p>שיחה רגילה, רק שכאן תמיד יש על מה לדבר: הכלבים.</p>
       </div>
-
-      <div class="tm-card reveal" data-delay="2">
-        <div class="tm-stars">★★★★★</div>
-        <p class="tm-quote">"I wasn't looking for love — just someone who'd walk with me on Sundays. I got both. Max found his best friend Kuky on the same day I found Tom."</p>
-        <div class="tm-person">
-          <div class="pair">
-            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&q=80" alt="" />
-            <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=120&q=80" alt="" />
-          </div>
-          <div>
-            <div class="name">Daniel &amp; Max</div>
-            <div class="sub">Berlin · Walking together since 2025</div>
-          </div>
-        </div>
+      <div class="walk-step reveal" data-delay="2">
+        <div class="walk-phone"><img src="assets/app/plan-walk.webp" alt="מסך קביעת טיול" loading="lazy" /></div>
+        <h3>יום, שעה, רצועה.</h3>
+        <p>בוחרים מתי נפגשים ושולחים הזמנה לטיול מתוך השיחה.</p>
       </div>
-
-      <div class="tm-card reveal" data-delay="3">
-        <div class="tm-stars">★★★★★</div>
-        <p class="tm-quote">"Every app I tried pretended dogs didn't exist. On TinDog they're the whole point. It feels like the first app that actually knows me."</p>
-        <div class="tm-person">
-          <div class="pair">
-            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=120&q=80" alt="" />
-            <img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=120&q=80" alt="" />
-          </div>
-          <div>
-            <div class="name">Hila &amp; Bingy</div>
-            <div class="sub">Tel Aviv · Still swiping, happily</div>
-          </div>
-        </div>
+      <div class="walk-step reveal" data-delay="3">
+        <div class="walk-phone"><img src="assets/app/walk-confirmed.webp" alt="מסך יוצאים לטיול, אחרי שההזמנה התקבלה" loading="lazy" /></div>
+        <h3>יוצאים לטיול!</h3>
+        <p>ההזמנה התקבלה והיום והשעה נקבעו. נשאר רק לצאת עם הכלבים.</p>
+      </div>
+      <div class="walk-step reveal" data-delay="4">
+        <div class="walk-phone"><img src="assets/app/direct-invite.webp" alt="הזמנה ישירה לטיול מכרטיס הגילוי" loading="lazy" /></div>
+        <h3>הזמנה ישירה</h3>
+        <p>רואים מישהו שמתאים? מזמינים אותו לטיול ישר מהכרטיס.</p>
+      </div>
+      <div class="walk-step reveal" data-delay="5">
+        <div class="walk-phone"><img src="assets/app/out-now.webp" alt="מסך יוצאים עכשיו" loading="lazy" /></div>
+        <h3>מי בחוץ עכשיו?</h3>
+        <p>רואים מי מטייל עם הכלב לידכם ומבקשים להצטרף.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ===== STORE SCREENSHOT GALLERY ===== -->
+<section class="block" id="gallery">
+  <div class="block-inner">
+    <div class="section-head center reveal">
+      <span class="section-eyebrow">TinDog החדשה</span>
+      <h2 class="section-title">ככה זה נראה<br/>באפליקציה.</h2>
+      <p class="section-sub">הצצה למסכים של הגרסה החדשה, מהכרטיס הראשון ועד הטיול.</p>
+    </div>
+    <ul class="gallery reveal" aria-label="צילומי מסך מהאפליקציה">
+      <li><img src="assets/app/store-01.webp" alt="הכלב שלכם כבר סידר לכם דייט" loading="lazy" /></li>
+      <li><img src="assets/app/store-02.webp" alt="שני פרופילים. כרטיס אחד." loading="lazy" /></li>
+      <li><img src="assets/app/store-03.webp" alt="יש מאץ׳" loading="lazy" /></li>
+      <li><img src="assets/app/store-04.webp" alt="מדלגים על הסמול טוק. יוצאים לטיול." loading="lazy" /></li>
+      <li><img src="assets/app/store-05.webp" alt="יום, שעה, רצועה." loading="lazy" /></li>
+      <li><img src="assets/app/store-06.webp" alt="דייט ראשון בפארק" loading="lazy" /></li>
+      <li><img src="assets/app/store-07.webp" alt="מי יורד עכשיו עם הכלב?" loading="lazy" /></li>
+    </ul>
   </div>
 </section>
 
@@ -1577,22 +1524,22 @@
       </svg>
     </div>
     <div>
-      <span class="section-eyebrow" style="color: rgba(255,255,255,.8);">Download TinDog</span>
-      <h2>Your next walk<br/>could change everything.</h2>
-      <p>Free to download. Free to swipe. The only thing you need is a dog — and the willingness to meet someone who'll love them as much as you do.</p>
+      <span class="section-eyebrow" style="color: rgba(255,255,255,.8);">הורדת TinDog</span>
+      <h2>הטיול הבא שלכם<br/>יכול לשנות הכל.</h2>
+      <p>ההורדה בחינם. כל מה שצריך זה כלב, ורצון להכיר מישהו שיאהב אותו כמו שאתם אוהבים.</p>
       <div class="hero-ctas">
-        <a class="store-badge" href="#download" aria-label="Download TinDog on the App Store">
+        <a class="store-badge" href="#download" aria-label="להורדת TinDog מ-App Store">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-          <div><div class="sb-small">Download on the</div><div class="sb-big">App Store</div></div>
+          <div><div class="sb-small">להורדה מ-</div><div class="sb-big">App Store</div></div>
         </a>
-        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.tindog.tindog&hl=en_IN" target="_blank" rel="noopener noreferrer" aria-label="Get TinDog on Google Play">
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.tindog.tindog" target="_blank" rel="noopener noreferrer" aria-label="להורדת TinDog מ-Google Play">
           <svg viewBox="0 0 24 24"><path fill="#00C853" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1L12 13.4v-.2L3.6 2.3z"/><path fill="#FFAB00" d="M14.9 16.2l-2.9-2.8v-.3l2.9-2.8.1.1 3.4 1.9c1 .6 1 1.5 0 2.1l-3.5 1.8z"/><path fill="#EF3A5D" d="M15 16.1L12 13 3.6 21.4c.4.3 1 .4 1.6.1L15 16.1"/><path fill="#2962FF" d="M15 9.9L5.2 4.4c-.6-.3-1.2-.3-1.6.1L12 13l3-3.1z"/></svg>
-          <div><div class="sb-small">GET IT ON</div><div class="sb-big">Google Play</div></div>
+          <div><div class="sb-small">זמין ב-</div><div class="sb-big">Google Play</div></div>
         </a>
       </div>
     </div>
     <div class="final-cta-media">
-      <img src="assets/mascot_double_date.png?v=2" alt="TinDog mascot" />
+      <img src="assets/app/final-cta-walk.webp" alt="זוג יוצא לטיול עם הכלבים, ולידם הקמע של TinDog" />
     </div>
   </div>
 </section>
@@ -1603,7 +1550,7 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <img src="assets/logo.svg" class="footer-animated-logo" alt="TinDog" />
-      <p>Where dog lovers find each other — and where every match starts with a wagging tail.</p>
+      <p>המקום שבו אוהבי כלבים מוצאים זה את זה, וכל מאץ׳ מתחיל בזנב מכשכש.</p>
       <div class="footer-socials">
         <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 2.2c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 10.3 2.6 10.7 2.6 14s0 3.7.1 4.9c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.7a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2.1a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8zm6.2-2.4a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0z"/></svg></a>
         <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.324V1.325C24 .597 23.403 0 22.675 0z"/></svg></a>
@@ -1612,18 +1559,18 @@
 
 
     <div class="footer-col">
-      <h4>Support</h4>
+      <h4>תמיכה</h4>
       <ul>
-        <li><a href="support.html">Help &amp; contact</a></li>
-        <li><a href="delete-account.html">Delete account</a></li>
-        <li><a href="privacy.html">Privacy Policy</a></li>
-        <li><a href="terms.html">Terms of Use</a></li>
+        <li><a href="support.html">עזרה ויצירת קשר</a></li>
+        <li><a href="delete-account.html">מחיקת חשבון</a></li>
+        <li><a href="privacy.html">מדיניות פרטיות</a></li>
+        <li><a href="terms.html">תנאי שימוש</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <div>CopyRight TinDog 2026 ©</div>
-    <div>Made with ♥ for dogs and their humans</div>
+    <div>© TinDog 2026</div>
+    <div>נעשה באהבה ♥ לכלבים ולבני האדם שלהם</div>
   </div>
 </footer>
 
@@ -1707,41 +1654,6 @@
     revealEls.forEach(el => el.classList.add('in'));
   }
 
-  // ---- Animated stat counter ----
-  function animateNumber(el) {
-    const target = parseFloat(el.dataset.count);
-    const suffix = el.dataset.suffix || '';
-    if (isNaN(target)) return;
-    const isFloat = String(el.dataset.count).includes('.');
-    const dur = 1600;
-    const t0 = performance.now();
-    function tick(t) {
-      const k = Math.min(1, (t - t0) / dur);
-      const eased = 1 - Math.pow(1 - k, 3);
-      const v = target * eased;
-      let display;
-      if (isFloat) {
-        display = v.toFixed(1);
-      } else if (target >= 1000) {
-        // Pretty-print as "10K+" style: count up in thousands
-        const k1 = v / 1000;
-        display = (k1 >= 100 ? Math.round(k1) : k1.toFixed(0)) + 'K';
-      } else {
-        display = Math.round(v).toLocaleString();
-      }
-      el.textContent = display + suffix;
-      if (k < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    const numIO = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { animateNumber(e.target); numIO.unobserve(e.target); }
-      });
-    }, { threshold: 0.5 });
-    document.querySelectorAll('.strip-stat .num[data-count]').forEach(el => numIO.observe(el));
-  }
 
   // ---- Hero phone 3D mouse parallax ----
   if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
