@@ -41,6 +41,8 @@ const LikesHeader = ({ total, fresh, sort, setSort, hasPremium, setHasPremium })
           key={t.id}
           className={`sort-tab ${sort === t.id ? "active" : ""}`}
           onClick={() => setSort(t.id)}
+          type="button"
+          aria-pressed={sort === t.id}
         >
           {t.label}
           {t.count !== undefined && <span className="count">{t.count}</span>}
@@ -56,7 +58,7 @@ const LikesHeader = ({ total, fresh, sort, setSort, hasPremium, setHasPremium })
 const LikeCard = ({ like, locked, density = "comfy" }) => {
   const imgH = density === "compact" ? 150 : 180;
   return (
-    <div className="like-card" style={{ height: "fit-content" }}>
+    <div className="like-card" style={{ height: "fit-content" }} aria-label={`${locked ? "Locked like" : `${like.name}, ${like.age}, ${like.distance}`}`}>
       {like.isNew && !locked && (
         <div className="new-badge">
           <span className="dot" /> NEW
@@ -72,7 +74,7 @@ const LikeCard = ({ like, locked, density = "comfy" }) => {
       )}
 
       <div style={{ position: "relative" }}>
-        <img className="pair-img" src={like.pairPhoto} style={{ height: imgH }} alt="" />
+        <img className="pair-img" src={like.pairPhoto} style={{ height: imgH }} alt={locked ? "" : `${like.name} with ${like.dogName}`} />
         {locked && (
           <div className="blur-overlay">
             <div className="lock-mark">
@@ -82,7 +84,7 @@ const LikeCard = ({ like, locked, density = "comfy" }) => {
         )}
         {!locked && (
           <div className="dog-avatar">
-            <img src={like.dogPhoto} alt="" />
+            <img src={like.dogPhoto} alt={`${like.dogName}, ${like.dogBreed}`} />
           </div>
         )}
       </div>
@@ -116,7 +118,7 @@ const LikeCard = ({ like, locked, density = "comfy" }) => {
 // Premium upsell banner
 // ————————————————————————————————————————————————————————————
 const PremiumBanner = ({ hiddenCount, onUpgrade }) => (
-  <div className="premium-banner" onClick={onUpgrade}>
+  <button className="premium-banner" onClick={onUpgrade} type="button">
     <div style={{ width: 38, height: 38, borderRadius: "50%", background: "rgba(255,255,255,.2)", display: "grid", placeItems: "center", flexShrink: 0, border: "1px solid rgba(255,255,255,.3)" }}>
       <span className="material-symbols-rounded" style={{fontSize: 20, fontVariationSettings:'"FILL" 1'}}>workspace_premium</span>
     </div>
@@ -126,8 +128,8 @@ const PremiumBanner = ({ hiddenCount, onUpgrade }) => (
       </div>
       <div className="pb-sub">Unlock TinDog Gold to see them all</div>
     </div>
-    <button className="pb-cta">Unlock</button>
-  </div>
+    <span className="pb-cta">Unlock</span>
+  </button>
 );
 
 // ————————————————————————————————————————————————————————————
@@ -135,21 +137,21 @@ const PremiumBanner = ({ hiddenCount, onUpgrade }) => (
 // ————————————————————————————————————————————————————————————
 const HeroLike = ({ like, onPass, onLike }) => (
   <div className="hero-like-card">
-    <img className="hero-img" src={like.pairPhoto} alt="" />
+    <img className="hero-img" src={like.pairPhoto} alt={`${like.name} with ${like.dogName}`} />
     <div className="hero-grad" />
 
     <div className="hero-pair-badge">
       <span className="mini-av">
-        <img src={like.dogPhoto} alt="" />
+        <img src={like.dogPhoto} alt={`${like.dogName}, ${like.dogBreed}`} />
       </span>
       {like.dogName} · {like.dogBreed}
     </div>
 
     <div className="hero-actions">
-      <button className="hero-action" onClick={onPass} aria-label="Pass">
+      <button className="hero-action" onClick={onPass} aria-label={`Pass on ${like.name}`} type="button">
         <span className="material-symbols-rounded">close</span>
       </button>
-      <button className="hero-action like" onClick={onLike} aria-label="Like back">
+      <button className="hero-action like" onClick={onLike} aria-label={`Like ${like.name} back`} type="button">
         <span className="material-symbols-rounded">favorite</span>
       </button>
     </div>
@@ -190,7 +192,7 @@ const StoriesRow = ({ likes }) => (
     <div className="story-item add">
       <div className="story-avatar-wrap">
         <div className="story-avatar">
-          <span className="material-symbols-rounded">add</span>
+          <span className="material-symbols-rounded" aria-hidden="true">add</span>
         </div>
       </div>
       <div className="story-name" style={{ color: "#63646E" }}>See all</div>
@@ -199,9 +201,9 @@ const StoriesRow = ({ likes }) => (
       <div className="story-item" key={l.id}>
         <div className={`story-avatar-wrap ${i >= 3 ? "viewed" : ""}`}>
           <div className="story-avatar">
-            <img src={l.pairPhoto} alt="" />
+            <img src={l.pairPhoto} alt={l.name} />
           </div>
-          <div className="story-pup"><img src={l.dogPhoto} alt="" /></div>
+          <div className="story-pup"><img src={l.dogPhoto} alt={l.dogName} /></div>
         </div>
         <div className="story-name">{l.name}</div>
       </div>
@@ -223,7 +225,7 @@ const TabBar = ({ active = "likes" }) => {
   return (
     <div className="tabbar">
       {tabs.map(t => (
-        <button key={t.id} className={`tab ${active === t.id ? "active" : ""}`}>
+        <button key={t.id} className={`tab ${active === t.id ? "active" : ""}`} type="button" aria-label={`${t.id}${t.badge ? `, ${t.badge} new` : ""}`} aria-current={active === t.id ? "page" : undefined}>
           <span style={{ position: "relative", display: "inline-flex" }}>
             <span className="material-symbols-rounded">{t.icon}</span>
             {t.badge && (
