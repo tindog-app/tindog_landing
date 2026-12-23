@@ -1,7 +1,6 @@
 <!doctype html>
 <!--
   TinDog — Privacy Policy (bilingual he/en)
-  DRAFT pending legal review. Source of truth: legal/privacy-he.md
   Language: ?lang=he | ?lang=en  (default: he, RTL). Toggle button in header.
 -->
 <html lang="he" dir="rtl">
@@ -28,6 +27,7 @@
     h1 { font-family: var(--font-display); font-size: clamp(26px, 6vw, 32px); font-weight: var(--weight-extrabold); color: var(--color-text-dark-purple); line-height: var(--line-tight); margin: 0 0 var(--space-2); }
     .updated { font-size: 14px; color: var(--color-text-grey); margin: 0 0 var(--space-6); }
     h2 { font-family: var(--font-display); font-size: 20px; font-weight: var(--weight-bold); color: var(--color-text-dark-purple); line-height: var(--line-snug); margin: var(--space-8) 0 var(--space-3); }
+    h3 { font-size: 16px; font-weight: var(--weight-bold); color: var(--color-text-dark-purple); margin: var(--space-5) 0 var(--space-2); }
     p, li { font-size: 16px; color: var(--color-text-dark); }
     a { color: var(--color-primary); font-weight: var(--weight-bold); }
     ul { padding-inline-start: 1.3em; }
@@ -35,7 +35,6 @@
     table { width: 100%; border-collapse: collapse; margin: var(--space-4) 0; font-size: 15px; }
     th, td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--color-divider); vertical-align: top; }
     th { color: var(--color-text-dark-purple); font-weight: var(--weight-bold); background: var(--color-light-primary-2); }
-    .draft-banner { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: var(--radius-md); padding: 10px 14px; font-size: 13px; font-weight: var(--weight-semibold); margin-bottom: var(--space-5); }
     .legal-footer { margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--color-divider); font-size: 14px; color: var(--color-text-grey); }
     [hidden] { display: none !important; }
   </style>
@@ -54,151 +53,253 @@
       <!-- ===================== HEBREW ===================== -->
       <article lang="he" dir="rtl" data-content="he">
         <h1>מדיניות פרטיות</h1>
-        <p class="updated">עודכן לאחרונה: 19 בנובמבר 2026</p>
+        <p class="updated">עודכן לאחרונה: 23 בדצמבר 2026</p>
 
-        <p>מדיניות פרטיות זו מבהירה למשתמש באפליקציית TinDog (להלן "<strong>האפליקציה</strong>") כיצד נאסף, נשמר ומשמש מידע על ידי TinDog (להלן "<strong>אנחנו</strong>" / "<strong>מפעיל האפליקציה</strong>"), המפעיל את האפליקציה. אנו רשאים לעדכן מעת לעת את מדיניות הפרטיות; המשך שימושך באפליקציה לאחר פרסום גרסה מעודכנת מהווה הסכמה לשינוי.</p>
-        <p><strong>מי אחראי למידע</strong> — בעל השליטה במאגר המידע ומפעיל האפליקציה הוא מתן קאליפה, הפועל תחת השם המסחרי TinDog. ניתן לפנות אלינו בכל עניין הנוגע לפרטיות בכתובת <a href="mailto:tindog1111@gmail.com">tindog1111@gmail.com</a>.</p>
-        <p>האפליקציה היא אפליקציית היכרויות לבעלי כלבים, ולשם מתן השירות אנו אוספים מידע מסוגים שונים, כמפורט להלן.</p>
+        <p>TinDog היא אפליקציית היכרויות לבעלי כלבים (להלן "<strong>האפליקציה</strong>"). המסמך הזה מסביר איזה מידע אנחנו אוספים, למה, מי רואה אותו, ואיך אפשר לעיין בו, לתקן אותו או למחוק אותו.</p>
+        <p><strong>מי אחראי למידע:</strong> בעל השליטה במאגר המידע ומפעיל האפליקציה הוא מתן קאליפה, הפועל תחת השם המסחרי TinDog (להלן "<strong>אנחנו</strong>"). לכל עניין הנוגע לפרטיות: <a href="mailto:tindog1111@gmail.com">tindog1111@gmail.com</a>.</p>
 
-        <h2>1. סוגי המידע שאנו אוספים</h2>
-        <p><strong>מידע שאתה מוסר לנו ישירות</strong> — בעת ההרשמה ובמהלך השימוש: שם, כתובת דואר אלקטרוני, מספר טלפון (ככל שתמסור), תאריך לידה ומגדר, תמונות שלך ושל כלבך, ופרטי הפרופיל שתבחר לחשוף (תחביבים, מאפייני הכלב, טקסט חופשי וכיו"ב). מסירת המידע היא מרצונך החופשי, אך חלקה נדרש לתפעול בסיסי של האפליקציה.</p>
-        <p><strong>מידע מחשבון Google / Apple</strong> — בעת התחברות באמצעות Google או Apple אנו מקבלים מהן את שמך, את כתובת הדואר האלקטרוני שלך ומזהה חשבון. איננו מקבלים את סיסמתך.</p>
-        <p><strong>העדפות חיפוש והתאמה</strong> — סוג הקשר שאתה מחפש, המגדר וטווח הגילים של המשתמשים שתרצה שיוצגו לך, טווח המרחק והעדפות הנוגעות לכלבים. העדפת המגדר, יחד עם מגדרך, עשויה ללמד על נטייתך המינית, שהיא מידע בעל רגישות מיוחדת. אנו משתמשים בה אך ורק כדי להציג לך משתמשים מתאימים; היא אינה מוצגת למשתמשים אחרים ואינה משמשת לפרסום.</p>
-        <p><strong>מידע מיקום (Location)</strong> — האפליקציה היא שירות מבוסס‑מיקום. בכפוף להרשאה שתעניק במכשירך, אנו אוספים את מיקומך הגאוגרפי כדי להציג לך משתמשים רלוונטיים לפי קרבה ולהציג אותך למשתמשים אחרים בהתאם. תוכל לשלוט בהרשאה דרך הגדרות מערכת ההפעלה; חסימתה עשויה לפגוע בתפקוד מרכזי של האפליקציה. משתמשים אחרים אינם רואים את מיקומך המדויק — רק מרחק משוער בקילומטרים שלמים, המחושב ממיקום מקורב (ברמת דיוק של כקילומטר אחד).</p>
-        <p><strong>מה רואים משתמשים אחרים</strong> — הפרופיל שלך מוצג למשתמשים אחרים באפליקציה וכולל את שמך, גילך, מגדרך, עיר מגוריך, התמונות שהעלית, הטקסט החופשי, תחומי העניין, סוג הקשר שאתה מחפש, פרטי כלבך והמרחק המשוער ממך. כתובת הדואר האלקטרוני, תאריך הלידה המדויק והמיקום המדויק שלך אינם מוצגים.</p>
-        <p><strong>פעילות ותוכן באפליקציה</strong> — הודעות שאתה שולח בצ'אט, לייקים, התאמות, חסימות ודיווחים (לרבות טקסט חופשי שתכתוב בדיווח).</p>
-        <p><strong>רכישות</strong> — רישומים של המנויים והרכישות שלך באפליקציה (המוצר, מזהה העסקה בחנות, תאריכים וסטטוס). התשלום מעובד על ידי Apple / Google; איננו מקבלים את פרטי אמצעי התשלום שלך.</p>
-        <p><strong>מידע טכני הנאסף אוטומטית</strong> — מזהה התקן, אסימון התראות (push token), סוג המכשיר ומערכת ההפעלה, נתוני התחברות ופעילות בסיסיים, ויומני שרת לצורך אבטחה ותחזוקה.</p>
-
-        <h2>2. כיצד אנו משתמשים במידע</h2>
+        <h2>בקצרה</h2>
         <ul>
-          <li>מתן השירות והפעלת האפליקציה, לרבות התאמות בין משתמשים, צ'אט ושירותי הליבה.</li>
-          <li>אימות זהות, מניעת הונאה, אכיפת תנאי השימוש ומודרציה של תכנים (לרבות סינון אוטומטי של תמונות בעלות אופי מיני בוטה).</li>
-          <li>שיפור איכות השירות, ניתוחים סטטיסטיים ופילוחים על בסיס מצטבר ואנונימי.</li>
-          <li>יצירת קשר בנוגע לשירות, ודיוור שיווקי — בכפוף להסכמתך ולסעיף הדיוור הישיר להלן.</li>
+        <li>איננו מוכרים מידע אישי, ואין באפליקציה פרסומות של צדדים שלישיים.</li>
+        <li>משתמשים אחרים רואים מרחק משוער בלבד, אף פעם לא את המיקום המדויק שלכם.</li>
+        <li>אפשר למחוק את החשבון ואת הנתונים בכל רגע, מתוך האפליקציה.</li>
+        <li>האפליקציה מיועדת לבני 18 ומעלה בלבד.</li>
         </ul>
-        <p><strong>מודרציה ובדיקת תכנים</strong> — תמונות שמועלות לאפליקציה נסרקות באופן אוטומטי. תמונה שמזוהה ברמת ודאות גבוהה כעירום מוסרת אוטומטית, ואנו נודיע לך על כך; מקרים גבוליים מועברים לבדיקה אנושית. הודעות הצ'אט נשמרות בשרתינו ואינן מוצפנות מקצה לקצה. איננו מעיינים בשיחות באופן שוטף, אך כאשר מוגש דיווח על משתמש, עותק של השיחה בין המדווח לבין המשתמש שעליו דווח מצורף לדיווח ונבדק על ידינו. אם לדעתך תוכן הוסר או חשבון הוגבל בטעות, ניתן לפנות אלינו.</p>
-        <p>המידע הוא ונשאר בבעלותך; מסירתו מהווה הסכמה לכך שתינתן לנו זכות להשתמש בו למטרות המפורטות במדיניות זו ובתנאי השימוש.</p>
 
-        <h2>3. שיתוף מידע עם צדדים שלישיים</h2>
-        <p>אנו נעזרים בספקי שירות (מעבדי משנה) לצורך הפעלת האפליקציה, ומעבירים אליהם מידע אך ורק במידה הנדרשת לאספקת שירותם:</p>
+        <h2>1. המידע שאנחנו אוספים</h2>
+        <p>המידע שלהלן כולל גם מידע שמסרתם או שנוצר בגרסאות קודמות של האפליקציה, לרבות מספר טלפון אם נרשמתם באמצעותו.</p>
+        <h3>מידע שאתם מוסרים</h3>
+        <ul>
+        <li><strong>פרטי חשבון:</strong> שם, כתובת דוא"ל ומזהה חשבון, שמתקבלים מ־Google או מ־Apple בעת ההתחברות. איננו מקבלים את הסיסמה שלכם.</li>
+        <li><strong>פרופיל:</strong> תאריך לידה, מגדר, עיר, תמונות, טקסט חופשי, תחומי עניין, תשובות לשאלות הפרופיל והרגלי טיול (מתי, איפה ואיך).</li>
+        <li><strong>הכלב שלכם:</strong> שם, גזע, גודל, מין, תיאור, תכונות ותמונות.</li>
+        <li><strong>העדפות:</strong> סוג הקשר שאתם מחפשים, מגדר וטווח גילים, מרחק והעדפות לגבי כלבים. העדפת המגדר, יחד עם המגדר שלכם, עשויה ללמד על נטייה מינית, שהיא מידע בעל רגישות מיוחדת. אנחנו משתמשים בה, בהסכמתכם, רק כדי להציג לכם אנשים מתאימים. היא אינה מוצגת לאחרים ואינה משמשת לפרסום.</li>
+        <li><strong>פניות אלינו:</strong> תוכן ההודעות שאתם שולחים לתמיכה.</li>
+        </ul>
+        <h3>מידע שנוצר בזמן השימוש</h3>
+        <ul>
+        <li><strong>פעילות:</strong> לייקים, דילוגים, התאמות, הודעות צ'אט, הזמנות לטיול (כולל המועד שהוצע והתשובה), חסימות ודיווחים.</li>
+        <li><strong>מיקום:</strong> רק אם אישרתם זאת במכשיר, כדי להציג אנשים קרובים ומרחק משוער. המיקום הוא רשות: בלי הרשאה, האפליקציה משתמשת בעיר שבפרופיל. אפשר לשנות את ההרשאה בכל עת בהגדרות המכשיר.</li>
+        <li><strong>רכישות,</strong> אם וכאשר יוצעו באפליקציה: המוצר, מזהה העסקה, תאריכים וסטטוס. התשלום מתבצע אצל Apple או Google, ואיננו מקבלים את פרטי אמצעי התשלום.</li>
+        <li><strong>מידע טכני:</strong> מזהה התקן, מזהה להתראות, סוג המכשיר ומערכת ההפעלה, כתובת IP, זמני התחברות, יומני שרת ודיווחי תקלות.</li>
+        </ul>
+        <h3>מסירת המידע והסכמה</h3>
+        <p>אין חובה חוקית למסור לנו מידע, והמסירה תלויה ברצונכם ובהסכמתכם. בלי פרטי החובה בהרשמה לא נוכל לפתוח עבורכם חשבון. את שאר הפרטים אפשר לא למסור, ואז ייתכן שחלק מהאפשרויות באפליקציה לא יהיו זמינות או יתאימו לכם פחות.</p>
+
+        <h2>2. מה משתמשים אחרים רואים</h2>
+        <ul>
+        <li><strong>מוצג:</strong> שם, גיל, מגדר, עיר, תמונות, טקסט חופשי, תחומי עניין, תשובות לשאלות הפרופיל, הרגלי טיול, סוג הקשר שאתם מחפשים, פרטי הכלב ומרחק משוער.</li>
+        <li><strong>מוצג רק למי שיש לכם התאמה איתו:</strong> סימון "מחובר" בזמן שהאפליקציה פתוחה אצלכם.</li>
+        <li><strong>לא מוצג:</strong> כתובת הדוא"ל, תאריך הלידה המלא, המיקום המדויק והעדפת המגדר. המרחק מוצג בקילומטרים שלמים ומחושב ממיקום מקורב, ברמת דיוק של כקילומטר.</li>
+        </ul>
+        <p>מה שתכתבו בטקסט החופשי ובתשובות לשאלות גלוי למשתמשים אחרים. מומלץ לא לכלול בו כתובת, מספר טלפון או מידע רגיש.</p>
+
+        <h2>3. למה אנחנו משתמשים במידע</h2>
+        <p>אנחנו משתמשים במידע רק למטרות האלה:</p>
+        <ul>
+        <li>להפעיל את האפליקציה: פרופילים, התאמות, צ'אט, הזמנות לטיול והתראות.</li>
+        <li>לשמור על בטיחות: אימות גיל, מניעת הונאה, טיפול בדיווחים ואכיפת <a href="terms.html">תנאי השימוש</a>.</li>
+        <li>לתקן תקלות ולשפר את השירות, לרבות סטטיסטיקה מצטברת שאינה מזהה אתכם.</li>
+        <li>לענות לפניות ולעמוד בחובות לפי דין.</li>
+        </ul>
+
+        <h2>4. בדיקת תכנים</h2>
+        <ul>
+        <li><strong>תמונות:</strong> תמונות שאתם מעלים נסרקות באופן אוטומטי. תמונה שמזוהה ברמת ודאות גבוהה כעירום מוסרת אוטומטית, ואנחנו מודיעים לכם על כך. מקרים גבוליים עוברים לבדיקה אנושית.</li>
+        <li><strong>הודעות:</strong> הצ'אטים נשמרים בשרתים שלנו ואינם מוצפנים מקצה לקצה. איננו קוראים שיחות באופן שוטף. כשמוגש דיווח בזמן שקיימת שיחה, עותק שלה מצורף לדיווח ונבדק על ידינו.</li>
+        <li><strong>ערעור:</strong> אם לדעתכם תוכן הוסר או חשבון הוגבל בטעות, כתבו לנו ואדם יבדוק את המקרה.</li>
+        </ul>
+
+        <h2>5. עם מי אנחנו חולקים מידע</h2>
+        <p>אנחנו נעזרים בספקים הבאים, ומעבירים לכל אחד רק את המידע שנדרש לשירות שלו:</p>
         <table>
-          <thead><tr><th>ספק</th><th>מטרת השירות</th></tr></thead>
-          <tbody>
-            <tr><td>Supabase</td><td>תשתית, בסיס נתונים וניהול התחברות</td></tr>
-            <tr><td>Railway</td><td>אירוח שרתי האפליקציה</td></tr>
-            <tr><td>Cloudinary</td><td>אחסון ועיבוד תמונות</td></tr>
-            <tr><td>OneSignal</td><td>משלוח התראות (push)</td></tr>
-            <tr><td>RevenueCat + Apple App Store / Google Play</td><td>עיבוד וניהול מנויים ורכישות בתוך האפליקציה</td></tr>
-            <tr><td>Google Sign-In / Apple Sign-In</td><td>אימות והתחברות</td></tr>
-            <tr><td>Sentry</td><td>ניטור תקלות וביצועים (דוחות קריסה ושגיאות, הכוללים נתונים טכניים על המכשיר והאפליקציה)</td></tr>
-          </tbody>
+        <thead><tr><th>ספק</th><th>מטרה</th></tr></thead>
+        <tbody>
+        <tr><td>Supabase</td><td>בסיס נתונים וניהול התחברות</td></tr>
+        <tr><td>Railway</td><td>אירוח שרתי האפליקציה</td></tr>
+        <tr><td>Cloudinary</td><td>אחסון ועיבוד תמונות</td></tr>
+        <tr><td>OneSignal ו־Apple</td><td>משלוח התראות למכשיר</td></tr>
+        <tr><td>Google / Apple</td><td>התחברות לחשבון</td></tr>
+        <tr><td>Sentry</td><td>דיווחי קריסות ושגיאות, עם נתונים טכניים ומזהה משתמש פנימי</td></tr>
+        <tr><td>RevenueCat, App Store ו־Google Play</td><td>ניהול רכישות, אם וכאשר יוצעו</td></tr>
+        <tr><td>Google Firebase</td><td>משלוח התראות למכשיר ואחסון נתונים מגרסאות קודמות</td></tr>
+        </tbody>
         </table>
-        <p>מעבר לאמור, <strong>לא נמכור ולא נעביר לאחרים מידע מזהה אודותיך ללא הסכמתך המוקדמת</strong>, למעט: (א) חובה שבדין או החלטה שיפוטית; (ב) סכסוך בינך ובינינו בקשר עם המידע; (ג) שימוש באפליקציה בניגוד לתנאי השימוש, למדיניות זו או לכל דין; (ד) מידע שאינו מזהה אותך אישית, שעיקרו הרגלי שימוש ומידע סטטיסטי; (ה) העברה לספקי השירות או לעובדינו לצורך מתן השירות.</p>
-        <p>ספקי השירות מחויבים, בהתאם לתנאי ההתקשרות עמם, לשמור על סודיות המידע ולהשתמש בו אך ורק לצורך מתן שירותיהם לנו. האפליקציה אינה כוללת פרסומות של צדדים שלישיים, ואיננו עוקבים אחריך באפליקציות או באתרים של אחרים.</p>
+        <p>הספקים רשאים להשתמש במידע לצורך מתן השירות לנו, ומחויבים לשמור על סודיותו ועל אבטחתו לפי תנאי ההתקשרות איתם.</p>
+        <p>איננו מוכרים מידע אישי ואיננו עוקבים אחריכם באפליקציות או באתרים אחרים. מלבד הספקים, נעביר מידע מזהה רק במקרים האלה:</p>
+        <ul>
+        <li>נתתם לכך הסכמה.</li>
+        <li>הדין או צו של רשות מוסמכת מחייבים זאת.</li>
+        <li>הדבר נדרש כדי להגן על בטיחותו של אדם, או לברר הפרה של תנאי השימוש או מחלוקת משפטית.</li>
+        <li>הפעילות מועברת לגוף אחר, שיתחייב לפעול לפי מדיניות זו.</li>
+        </ul>
 
-        <h2>4. העברת מידע אל מחוץ לישראל</h2>
-        <p>חלק מספקי השירות שלעיל מאחסנים ומעבדים מידע בשרתים מחוץ לישראל, בעיקר באיחוד האירופי ובארצות הברית. בעצם השימוש באפליקציה אתה מסכים להעברה ולאחסון של המידע מחוץ לישראל לצורך מתן השירות.</p>
+        <h2>6. העברת מידע לחו"ל</h2>
+        <p>בסיס הנתונים והשרתים שלנו נמצאים באיחוד האירופי. חלק מהספקים מעבדים מידע גם בארצות הברית ובמדינות נוספות, שרמת ההגנה על מידע בהן עשויה להיות שונה מזו שבישראל. בשימוש באפליקציה אתם מסכימים להעברת המידע אל מחוץ לישראל לצורך מתן השירות.</p>
 
-        <h2>5. אבטחת מידע</h2>
-        <p>אנו נוקטים באמצעי זהירות התואמים את הסטנדרטים הנהוגים בתחום כדי לשמור על סודיות המידע. עם זאת, קיים סיכון מובנה של חדירה לא מורשית. ככל שננקטו אמצעים סבירים ומקובלים למניעת חדירות, לא נישא באחריות לנזק שייגרם כתוצאה מחדירה או משימוש לרעה במידע בידי צד שלישי.</p>
+        <h2>7. אבטחת מידע</h2>
+        <p>אנחנו מגינים על המידע באמצעים מקובלים, ובהם הצפנת התעבורה והגבלת הגישה למערכות. אף מערכת אינה חסינה לחלוטין. אם יתרחש אירוע אבטחה חמור, נפעל לפי הדין, לרבות דיווח לרשויות ולמשתמשים כשהדבר נדרש.</p>
 
-        <h2>6. שמירת מידע (Retention)</h2>
-        <p>אנו שומרים את המידע כל עוד חשבונך פעיל. עם מחיקת החשבון נמחקים ממערכותינו באופן מיידי הפרופיל שלך, פרופילי הכלבים, ההתאמות, הלייקים, ההודעות ורישומי הרכישות, והתמונות שהעלית נמחקות מאחסון התמונות זמן קצר לאחר מכן.</p>
-        <p>יוצאים מן הכלל: (א) דיווחים שהגשת או שהוגשו נגדך, לרבות עותק השיחה שצורף לדיווח, נשמרים גם לאחר מחיקת החשבון, לצורך הגנה על משתמשים, מניעת הישנות של הפרות ובירור תלונות; (ב) רישומי רכישות נשמרים אצל Apple / Google ואצל RevenueCat בהתאם למדיניותן; (ג) גיבויים ויומני מערכת נמחקים במחזוריות הרגילה שלהם; (ד) מידע שאנו נדרשים לשמור על פי דין, או לצורך יישוב מחלוקות ואכיפת זכויותינו, יישמר לתקופה הנדרשת לכך בלבד. בתום הצורך המידע יימחק או יהפוך לאנונימי.</p>
+        <h2>8. כמה זמן המידע נשמר</h2>
+        <p>המידע נשמר כל עוד החשבון פעיל. כשמוחקים את החשבון, הפרופיל, הכלבים, ההתאמות, הלייקים, ההזמנות לטיול וההודעות נמחקים מיד, והתמונות נמחקות מהאחסון זמן קצר אחר כך. אלה החריגים:</p>
+        <ul>
+        <li>דיווחים שהגשתם או שהוגשו נגדכם, כולל עותק השיחה שצורף אליהם, נשמרים כל עוד הם דרושים להגנה על משתמשים, לבירור תלונות או להתגוננות מפני תביעה.</li>
+        <li>רישומי רכישות נשמרים אצל Apple, Google ו־RevenueCat לפי המדיניות שלהן.</li>
+        <li>גיבויים ויומני מערכת נמחקים במחזוריות הרגילה שלהם.</li>
+        <li>מידע שהדין מחייב לשמור, או שדרוש לבירור מחלוקת, נשמר רק לתקופה הנדרשת.</li>
+        </ul>
 
-        <h2>7. זכות עיון, תיקון ומחיקת חשבון</h2>
-        <p>בהתאם לחוק הגנת הפרטיות, התשמ"א–1981, אתה זכאי לעיין במידע שנאסף אודותיך ולבקש לתקנו או למחקו אם אינו נכון, שלם, ברור או מעודכן. את רוב המידע תוכל לראות ולעדכן בעצמך במסכי הפרופיל שבאפליקציה, ואת חשבונך תוכל למחוק <strong>ישירות מתוך האפליקציה</strong> (במסך ההגדרות) או בפנייה במייל. בקשת מחיקה במייל תטופל בתוך 3 ימי עסקים, ובקשת עיון או תיקון — בתוך 30 יום. מחיקת מידע עלולה לפגוע בחלק מהשירותים. אם לדעתך פנייתך לא טופלה כראוי, באפשרותך לפנות לרשות להגנת הפרטיות.</p>
+        <h2>9. הזכויות שלכם</h2>
+        <p>לפי חוק הגנת הפרטיות, התשמ"א–1981, אתם זכאים לעיין במידע עליכם ולבקש לתקן או למחוק מידע שאינו נכון, שלם, ברור או מעודכן.</p>
+        <ul>
+        <li><strong>עיון ותיקון:</strong> רוב המידע זמין לעריכה במסך הפרופיל. לכל השאר כתבו לנו, בעצמכם או באמצעות מי שהרשיתם בכתב. נאמת את זהותכם ונשיב בתוך 30 יום.</li>
+        <li><strong>מחיקת החשבון:</strong> מתוך האפליקציה, במסך ההגדרות, או בדוא"ל. בקשה בדוא"ל תטופל בתוך 3 ימי עסקים. <a href="delete-account.html">הוראות מלאות</a>.</li>
+        <li><strong>ביטול הסכמה:</strong> אפשר לבטל הרשאות מיקום והתראות בהגדרות המכשיר, להסיר פרטי רשות מהפרופיל, או למחוק את החשבון.</li>
+        <li><strong>תלונה:</strong> אם הפנייה לא טופלה כראוי, אפשר לפנות לרשות להגנת הפרטיות. על סירוב לבקשת עיון או תיקון אפשר לפנות גם לבית המשפט.</li>
+        </ul>
 
-        <h2>8. קטינים</h2>
-        <p>האפליקציה מיועדת למשתמשים מגיל 18 ומעלה בלבד. איננו אוספים ביודעין מידע על קטינים. אם נודע לנו שנאסף מידע על משתמש מתחת לגיל 18, נמחק אותו ונסגור את החשבון. תאריך הלידה שתמסור משמש לאימות עמידתך בתנאי הגיל.</p>
+        <h2>10. קטינים</h2>
+        <p>האפליקציה מיועדת לבני 18 ומעלה בלבד. איננו אוספים ביודעין מידע על קטינים. אם נגלה חשבון של אדם מתחת לגיל 18, נסגור אותו ונמחק את המידע. אפשר לדווח לנו על חשבון כזה מתוך האפליקציה או בדוא"ל. ראו גם <a href="child-safety.html">בטיחות ילדים</a>.</p>
 
-        <h2>9. התראות ודיוור ישיר</h2>
-        <p><strong>התראות שירות</strong> — האפליקציה שולחת התראות (push) הנוגעות לשימושך בה, כגון התאמה חדשה, הודעה חדשה או עדכון הנוגע לחשבונך. תוכל לכבות את ההתראות בכל עת בהגדרות המכשיר.</p>
-        <p><strong>דיוור שיווקי</strong> — דברי פרסומת, כמשמעותם בסעיף 30א לחוק התקשורת (בזק ושידורים), התשמ"ב–1982, יישלחו אליך רק אם נתת לכך הסכמה מפורשת. תוכל לחזור בך מהסכמתך ולהסיר את עצמך מרשימת הדיוור בכל עת, בדרכים הקבועות בחוק ובפנייה לכתובת המייל שלהלן.</p>
+        <h2>11. התראות ודיוור</h2>
+        <p><strong>התראות שירות</strong> נשלחות על הודעה חדשה, התאמה, הזמנה לטיול או עדכון חשוב לגבי החשבון. אפשר לכבות אותן בהגדרות המכשיר.</p>
+        <p><strong>דברי פרסומת</strong>, כמשמעותם בסעיף 30א לחוק התקשורת (בזק ושידורים), התשמ"ב–1982, יישלחו רק אם נתתם לכך הסכמה מפורשת, ואפשר לבטל אותה בכל עת.</p>
 
-        <h2>10. שינויים במדיניות</h2>
-        <p>אנו רשאים לעדכן מדיניות זו מעת לעת. נעדכן את תאריך "עודכן לאחרונה" שבראש המסמך, והמשך השימוש לאחר העדכון מהווה הסכמה לשינוי.</p>
+        <h2>12. שינויים במדיניות</h2>
+        <p>כשנעדכן את המדיניות נשנה את התאריך שבראש הדף. על שינוי מהותי נודיע באפליקציה או בדוא"ל לפני שייכנס לתוקף.</p>
 
-        <h2>11. יצירת קשר</h2>
-        <p>לכל שאלה, בקשת עיון/מחיקה או הסרה מדיוור — ניתן לפנות אלינו בכתובת: <a href="mailto:tindog1111@gmail.com">tindog1111@gmail.com</a></p>
+        <h2>13. יצירת קשר</h2>
+        <p>לכל שאלה או בקשה: <a href="mailto:tindog1111@gmail.com">tindog1111@gmail.com</a></p>
 
-        <div class="legal-footer">© 2026 TinDog · <a href="/">חזרה לאתר</a> · <a href="terms.html">תנאי שימוש</a></div>
+
+
+        <div class="legal-footer">© 2026 TinDog · <a href="/">חזרה לאתר</a> · <a href="/support?lang=he">תמיכה</a> · <a href="/terms?lang=he">תנאי שימוש</a> · <a href="/child-safety?lang=he">בטיחות ילדים</a></div>
       </article>
 
       <!-- ===================== ENGLISH ===================== -->
       <article lang="en" dir="ltr" data-content="en" hidden>
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: November 19, 2026</p>
+        <p class="updated">Last updated: December 23, 2026</p>
 
-        <p>This Privacy Policy explains how TinDog (the "<strong>App</strong>"), operated by TinDog ("<strong>we</strong>" / the "<strong>App operator</strong>"), collects, stores and uses information. We may update this policy from time to time; your continued use of the App after an updated version is published constitutes acceptance of the change.</p>
-        <p><strong>Who is responsible for your information</strong> — the controller of the database and operator of the App is Matan Kalifa, operating under the trade name TinDog. You can contact us on any privacy matter at <a href="mailto:tindog1111@gmail.com">tindog1111@gmail.com</a>.</p>
-        <p>The App is a dating app for dog owners, and to provide the service we collect several types of information, as described below.</p>
+        <p>TinDog is a dating app for dog owners (the "<strong>App</strong>"). This document explains what information we collect, why, who sees it, and how you can access, correct or delete it.</p>
+        <p><strong>Who is responsible for your information:</strong> the controller of the database and operator of the App is Matan Kalifa, operating under the trade name TinDog ("<strong>we</strong>"). For any privacy matter: <a href="mailto:tindog1111@gmail.com">tindog1111@gmail.com</a>.</p>
+
+        <h2>In short</h2>
+        <ul>
+        <li>We do not sell personal information, and the App has no third-party advertising.</li>
+        <li>Other users see only an approximate distance, never your exact location.</li>
+        <li>You can delete your account and data at any time, from inside the App.</li>
+        <li>The App is for people aged 18 and over only.</li>
+        </ul>
 
         <h2>1. Information we collect</h2>
-        <p><strong>Information you provide directly</strong> — at sign-up and during use: name, email address, phone number (if provided), date of birth and gender, photos of you and your dog, and the profile details you choose to share (interests, dog attributes, free text, etc.). Providing information is voluntary, though some of it is required for basic operation of the App.</p>
-        <p><strong>Information from your Google / Apple account</strong> — when you sign in with Google or Apple, we receive your name, your email address and an account identifier from them. We never receive your password.</p>
-        <p><strong>Search and matching preferences</strong> — the kind of connection you are looking for, the gender and age range of the people you want to be shown, your distance range, and preferences relating to dogs. Your gender preference, together with your own gender, may reveal your sexual orientation, which is especially sensitive information. We use it only to show you suitable users; it is not displayed to other users and is not used for advertising.</p>
-        <p><strong>Location information</strong> — the App is a location-based service. Subject to the permission you grant on your device, we collect your geographic location to show you nearby relevant users and to show you to others accordingly. You can control this permission through your operating system settings; blocking it may impair core functionality. Other users never see your exact location — only an approximate distance in whole kilometres, calculated from an approximate position (accurate to about 1 km).</p>
-        <p><strong>What other users see</strong> — your profile is shown to other users of the App and includes your name, age, gender, city, the photos you uploaded, your free text, your interests, the kind of connection you are looking for, your dog's details and your approximate distance. Your email address, exact date of birth and exact location are not shown.</p>
-        <p><strong>Activity and content in the App</strong> — messages you send in chat, likes, matches, blocks and reports (including any text you write in a report).</p>
-        <p><strong>Purchases</strong> — records of your in-app subscriptions and purchases (product, store transaction identifier, dates and status). Payments are processed by Apple / Google; we do not receive your payment details.</p>
-        <p><strong>Automatically collected technical information</strong> — device identifier, push token, device type and operating system, basic login and activity data, and server logs for security and maintenance.</p>
-
-        <h2>2. How we use information</h2>
+        <p>The information below includes information you provided or that was created in earlier versions of the App, including a phone number if you registered with one.</p>
+        <h3>Information you provide</h3>
         <ul>
-          <li>Providing and operating the App, including matching, chat and core services.</li>
-          <li>Identity verification, fraud prevention, enforcement of the Terms, and content moderation (including automated screening of sexually explicit images).</li>
-          <li>Improving service quality, and statistical analysis on an aggregated, anonymous basis.</li>
-          <li>Contacting you about the service, and marketing communications — subject to your consent and the Direct Marketing section below.</li>
+        <li><strong>Account details:</strong> name, email address and an account identifier, received from Google or Apple when you sign in. We never receive your password.</li>
+        <li><strong>Profile:</strong> date of birth, gender, city, photos, free text, interests, answers to profile prompts, and walking habits (when, where and how).</li>
+        <li><strong>Your dog:</strong> name, breed, size, sex, description, traits and photos.</li>
+        <li><strong>Preferences:</strong> the kind of connection you are looking for, gender and age range, distance, and preferences about dogs. Your gender preference, together with your own gender, may reveal your sexual orientation, which is especially sensitive information. We use it, with your consent, only to show you suitable people. It is not shown to others and is not used for advertising.</li>
+        <li><strong>Messages to us:</strong> the content of what you send to support.</li>
         </ul>
-        <p><strong>Moderation and content review</strong> — photos uploaded to the App are screened automatically. A photo identified with high confidence as nudity is removed automatically and we will notify you; borderline cases are passed to human review. Chat messages are stored on our servers and are not end-to-end encrypted. We do not routinely read conversations, but when a user is reported, a copy of the conversation between the reporter and the reported user is attached to the report and reviewed by us. If you believe content was removed or an account was restricted by mistake, you can contact us.</p>
-        <p>The information remains yours; providing it constitutes consent to grant us the right to use it for the purposes set out in this policy and the Terms of Use.</p>
+        <h3>Information created as you use the App</h3>
+        <ul>
+        <li><strong>Activity:</strong> likes, passes, matches, chat messages, walk invites (including the proposed time and the answer), blocks and reports.</li>
+        <li><strong>Location:</strong> only if you allow it on your device, to show nearby people and an approximate distance. Location is optional: without permission, the App uses the city in your profile. You can change the permission at any time in your device settings.</li>
+        <li><strong>Purchases,</strong> if and when they are offered in the App: product, transaction identifier, dates and status. Payment is made through Apple or Google, and we do not receive your payment details.</li>
+        <li><strong>Technical information:</strong> device identifier, notification identifier, device type and operating system, IP address, sign-in times, server logs and error reports.</li>
+        </ul>
+        <h3>Providing information and consent</h3>
+        <p>You have no legal obligation to give us information; doing so depends on your own will and consent. Without the details that sign-up requires, we cannot open an account for you. You may leave out the other details, in which case some features may be unavailable or suit you less well.</p>
 
-        <h2>3. Sharing information with third parties</h2>
-        <p>We use service providers (sub-processors) to operate the App, and share information with them only to the extent required to deliver their service:</p>
+        <h2>2. What other users see</h2>
+        <ul>
+        <li><strong>Shown:</strong> name, age, gender, city, photos, free text, interests, prompt answers, walking habits, the kind of connection you are looking for, your dog's details and an approximate distance.</li>
+        <li><strong>Shown only to people you matched with:</strong> an "Online" mark while you have the App open.</li>
+        <li><strong>Not shown:</strong> your email address, full date of birth, exact location and gender preference. Distance is shown in whole kilometres and is calculated from an approximate position, accurate to about 1 km.</li>
+        </ul>
+        <p>What you write in free text and prompt answers is visible to other users. We recommend leaving out your address, phone number and any sensitive information.</p>
+
+        <h2>3. Why we use the information</h2>
+        <p>We use the information only for these purposes:</p>
+        <ul>
+        <li>To run the App: profiles, matches, chat, walk invites and notifications.</li>
+        <li>To keep people safe: age checks, fraud prevention, handling reports and enforcing the <a href="terms.html?lang=en">Terms of Use</a>.</li>
+        <li>To fix faults and improve the service, including aggregated statistics that do not identify you.</li>
+        <li>To answer your requests and meet legal obligations.</li>
+        </ul>
+
+        <h2>4. Content review</h2>
+        <ul>
+        <li><strong>Photos:</strong> photos you upload are screened automatically. A photo identified with high confidence as nudity is removed automatically, and we let you know. Borderline cases go to human review.</li>
+        <li><strong>Messages:</strong> chats are stored on our servers and are not end-to-end encrypted. We do not routinely read conversations. When a report is filed while a conversation exists, a copy of it is attached to the report and reviewed by us.</li>
+        <li><strong>Appeals:</strong> if you think content was removed or an account was restricted by mistake, write to us and a person will look into it.</li>
+        </ul>
+
+        <h2>5. Who we share information with</h2>
+        <p>We use the following providers, and give each one only the information its service requires:</p>
         <table>
-          <thead><tr><th>Provider</th><th>Purpose</th></tr></thead>
-          <tbody>
-            <tr><td>Supabase</td><td>Infrastructure, database and authentication</td></tr>
-            <tr><td>Railway</td><td>Hosting of our application servers</td></tr>
-            <tr><td>Cloudinary</td><td>Image storage and processing</td></tr>
-            <tr><td>OneSignal</td><td>Push notifications</td></tr>
-            <tr><td>RevenueCat + Apple App Store / Google Play</td><td>Processing and managing in-app subscriptions and purchases</td></tr>
-            <tr><td>Google Sign-In / Apple Sign-In</td><td>Authentication and login</td></tr>
-            <tr><td>Sentry</td><td>Error and performance monitoring (crash and error reports containing technical device and app data)</td></tr>
-          </tbody>
+        <thead><tr><th>Provider</th><th>Purpose</th></tr></thead>
+        <tbody>
+        <tr><td>Supabase</td><td>Database and sign-in management</td></tr>
+        <tr><td>Railway</td><td>Hosting of our application servers</td></tr>
+        <tr><td>Cloudinary</td><td>Image storage and processing</td></tr>
+        <tr><td>OneSignal and Apple</td><td>Delivering notifications to your device</td></tr>
+        <tr><td>Google / Apple</td><td>Account sign-in</td></tr>
+        <tr><td>Sentry</td><td>Crash and error reports, with technical data and an internal user identifier</td></tr>
+        <tr><td>RevenueCat, App Store and Google Play</td><td>Managing purchases, if and when they are offered</td></tr>
+        <tr><td>Google Firebase</td><td>Delivering notifications to your device and storing data from earlier versions</td></tr>
+        </tbody>
         </table>
-        <p>Beyond the above, <strong>we will not sell or transfer identifying information about you to others without your prior consent</strong>, except: (a) where required by law or judicial order; (b) a dispute between you and us regarding the information; (c) use of the App in breach of the Terms, this policy or any law; (d) information that does not personally identify you, consisting mainly of usage habits and statistics; (e) transfer to our service providers or employees to provide the service.</p>
-        <p>Our service providers are bound, under their terms of engagement with us, to keep the information confidential and to use it only to provide their services to us. The App contains no third-party advertising, and we do not track you across other companies' apps or websites.</p>
+        <p>Providers may use the information to provide their service to us, and are bound by their terms with us to keep it confidential and secure.</p>
+        <p>We do not sell personal information and do not track you across other apps or websites. Apart from these providers, we share identifying information only when:</p>
+        <ul>
+        <li>You have consented.</li>
+        <li>The law or an order of a competent authority requires it.</li>
+        <li>It is needed to protect a person's safety, or to look into a breach of the Terms of Use or a legal dispute.</li>
+        <li>The service is transferred to another body, which will commit to act under this policy.</li>
+        </ul>
 
-        <h2>4. Transfer of information outside Israel</h2>
-        <p>Some of the service providers above store and process information on servers outside Israel, mainly in the European Union and the United States. By using the App you consent to the transfer and storage of information outside Israel for the purpose of providing the service.</p>
+        <h2>6. Transfer of information abroad</h2>
+        <p>Our database and servers are located in the European Union. Some providers also process information in the United States and other countries, where the level of data protection may differ from that in Israel. By using the App you agree to the transfer of information outside Israel for the purpose of providing the service.</p>
 
-        <h2>5. Information security</h2>
-        <p>We take precautions consistent with industry standards to protect the confidentiality of information. However, there is an inherent risk of unauthorized intrusion. Provided we have taken reasonable and accepted measures to prevent such intrusions, we will not be liable for damage resulting from intrusion or misuse of information by a third party.</p>
+        <h2>7. Information security</h2>
+        <p>We protect information with accepted measures, including encryption in transit and restricted access to our systems. No system is completely immune. If a serious security incident occurs, we will act as the law requires, including notifying the authorities and users where needed.</p>
 
-        <h2>6. Data retention</h2>
-        <p>We retain your information for as long as your account is active. When you delete your account, your profile, dog profiles, matches, likes, messages and purchase records are deleted from our systems immediately, and the photos you uploaded are removed from our image storage shortly afterwards.</p>
-        <p>The exceptions are: (a) reports you filed or that were filed against you, including the copy of the conversation attached to a report, are kept after account deletion, to protect users, prevent repeat violations and investigate complaints; (b) purchase records are kept by Apple / Google and by RevenueCat under their own policies; (c) backups and system logs are deleted on their regular cycle; (d) information we are required to keep by law, or need in order to resolve disputes and enforce our rights, is kept only for as long as that requires. When no longer needed, information is deleted or anonymized.</p>
+        <h2>8. How long information is kept</h2>
+        <p>Information is kept for as long as your account is active. When you delete your account, your profile, dogs, matches, likes, walk invites and messages are deleted immediately, and your photos are removed from storage shortly afterwards. These are the exceptions:</p>
+        <ul>
+        <li>Reports you filed or that were filed against you, including any attached copy of the conversation, are kept for as long as they are needed to protect users, look into complaints or defend against a claim.</li>
+        <li>Purchase records are kept by Apple, Google and RevenueCat under their own policies.</li>
+        <li>Backups and system logs are deleted on their regular cycle.</li>
+        <li>Information that the law requires us to keep, or that is needed to resolve a dispute, is kept only for as long as necessary.</li>
+        </ul>
 
-        <h2>7. Access, correction and account deletion</h2>
-        <p>Under the Protection of Privacy Law, 5741-1981, you are entitled to access the information collected about you and to ask us to correct or delete it if it is inaccurate, incomplete, unclear or out of date. You can see and update most of it yourself in the profile screens of the App, and you can delete your account <strong>directly within the App</strong> (in Settings) or by email. A deletion request received by email will be handled within 3 business days, and an access or correction request within 30 days. Deleting information may impair some services. If you believe your request was not handled properly, you may contact the Privacy Protection Authority.</p>
+        <h2>9. Your rights</h2>
+        <p>Under Israel's Protection of Privacy Law, 5741-1981, you are entitled to access the information about you and to ask us to correct or delete information that is inaccurate, incomplete, unclear or out of date.</p>
+        <ul>
+        <li><strong>Access and correction:</strong> most of your information can be edited in the profile screen. For anything else write to us, yourself or through someone you authorised in writing. We will verify your identity and reply within 30 days.</li>
+        <li><strong>Account deletion:</strong> inside the App, in Settings, or by email. An email request is handled within 3 business days. <a href="delete-account.html?lang=en">Full instructions</a>.</li>
+        <li><strong>Withdrawing consent:</strong> you can turn off location and notification permissions in your device settings, remove optional details from your profile, or delete your account.</li>
+        <li><strong>Complaints:</strong> if your request was not handled properly, you can contact Israel's Privacy Protection Authority. If a request for access or correction is refused, you can also turn to the court.</li>
+        </ul>
 
-        <h2>8. Minors</h2>
-        <p>The App is intended for users aged 18 and over only. We do not knowingly collect information about minors. If we learn that information about a user under 18 has been collected, we will delete it and close the account. The date of birth you provide is used to verify that you meet the age requirement.</p>
+        <h2>10. Minors</h2>
+        <p>The App is for people aged 18 and over only. We do not knowingly collect information about minors. If we find an account of a person under 18, we will close it and delete the information. You can report such an account to us in the App or by email. See also <a href="child-safety.html?lang=en">Child safety</a>.</p>
 
-        <h2>9. Notifications and direct marketing</h2>
-        <p><strong>Service notifications</strong> — the App sends push notifications relating to your use of it, such as a new match, a new message or an update about your account. You can turn notifications off at any time in your device settings.</p>
-        <p><strong>Marketing communications</strong> — advertisements within the meaning of section 30A of the Communications Law (Telecommunications and Broadcasting), 5742-1982, will be sent to you only if you have given your explicit consent. You may withdraw your consent and unsubscribe at any time, by the means set out in the law and by contacting the email address below.</p>
+        <h2>11. Notifications and marketing</h2>
+        <p><strong>Service notifications</strong> are sent for a new message, a match, a walk invite or an important update about your account. You can turn them off in your device settings.</p>
+        <p><strong>Advertising messages</strong>, within the meaning of section 30A of the Communications Law (Telecommunications and Broadcasting), 5742-1982, will be sent only if you gave explicit consent, which you can withdraw at any time.</p>
 
-        <h2>10. Changes to this policy</h2>
-        <p>We may update this policy from time to time. We will update the "Last updated" date at the top, and continued use after the update constitutes acceptance.</p>
+        <h2>12. Changes to this policy</h2>
+        <p>When we update this policy we will change the date at the top of the page. We will give notice of a material change in the App or by email before it takes effect.</p>
 
-        <h2>11. Contact</h2>
-        <p>For any question, access/deletion request or unsubscribe — contact us at: <a href="mailto:tindog1111@gmail.com">tindog1111@gmail.com</a></p>
+        <h2>13. Contact</h2>
+        <p>For any question or request: <a href="mailto:tindog1111@gmail.com">tindog1111@gmail.com</a></p>
 
-        <div class="legal-footer">© 2026 TinDog · <a href="/">Back to site</a> · <a href="terms.html">Terms of Use</a></div>
+
+
+        <div class="legal-footer">© 2026 TinDog · <a href="/">Back to site</a> · <a href="/support?lang=en">Support</a> · <a href="/terms?lang=en">Terms of Use</a> · <a href="/child-safety?lang=en">Child safety</a></div>
       </article>
     </div>
   </div>

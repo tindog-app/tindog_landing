@@ -1,8 +1,9 @@
-# Netlify clean URLs for the legal/support pages (store metadata can use /privacy, /terms, /support and /delete-account)
+# Netlify clean URLs for the legal/support pages (store metadata can use /privacy, /terms, /support, /delete-account and /child-safety)
 /privacy   /privacy.html   200
 /terms     /terms.html     200
 /support          /support.html          200
 /delete-account   /delete-account.html   200
+/child-safety     /child-safety.html     200
 
 # Repo-only files must never be served. `!` forces the rule even though the
 # file exists in the publish directory; the 404 page is served with status 404.
