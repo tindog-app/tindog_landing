@@ -62,7 +62,7 @@ html.tdc,html.tdc *{cursor:none!important}
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top" aria-label="TinDog, לראש העמוד"><img src="assets/logo2-white.png" alt="TinDog" width="968" height="340"></a>
   <nav aria-label="ניווט ראשי"><a href="#how">איך זה עובד</a><a href="#build">פרופיל לכלב</a><a href="#walks">טיולים</a><a href="#johnny">ג׳וני</a><a href="#faq">שאלות</a></nav>
-  <a class="cta" href="#download">להורדה</a>
+  <a class="cta" data-download href="#download">להורדה</a>
 </div></header>
 
 <main id="top">
@@ -123,8 +123,8 @@ html.tdc,html.tdc *{cursor:none!important}
       <h1>הכלב שלכם כבר סידר לכם <span class="slot" id="slot">דייט</span></h1>
       <p class="lead">ב-TinDog לא מחליקים על פרופיל. <b>מחליקים על זוג: בן אדם והכלב שלו.</b> יש מאץ׳? קובעים טיול, והכלבים שוברים את הקרח במקומכם.</p>
       <div class="stores" id="heroStores">
-        <a class="store" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2Zm-5 20.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4ZM17 17H7V4h10v13Zm-5-2 3.5-3.5-1.4-1.4L13 11.2V6h-2v5.200L9.900 10.100 8.500 11.500 12 15Z"/></svg><span><small>להורדה מ-</small>App Store</span></a>
-        <a class="store" href="https://play.google.com/store/apps/details?id=com.tindog.tindog"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.500v17a1 1 0 0 0 1.500.870l14.500-8.500a1 1 0 0 0 0-1.740L6.500 2.630A1 1 0 0 0 5 3.500Z"/></svg><span><small>זמין ב-</small>Google Play</span></a>
+        <a class="store" data-store="ios" href="https://apps.apple.com/il/app/tindog/id1550504196"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2Zm-5 20.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4ZM17 17H7V4h10v13Zm-5-2 3.5-3.5-1.4-1.4L13 11.2V6h-2v5.200L9.900 10.100 8.500 11.500 12 15Z"/></svg><span><small>להורדה מ-</small>App Store</span></a>
+        <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.tindog.tindog"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.500v17a1 1 0 0 0 1.500.870l14.500-8.500a1 1 0 0 0 0-1.740L6.500 2.630A1 1 0 0 0 5 3.500Z"/></svg><span><small>זמין ב-</small>Google Play</span></a>
       </div>
       <p class="free">חינם להוריד. חינם להחליק. את החטיפים מביאים מהבית.</p>
     </div>
@@ -429,8 +429,8 @@ footer img{height:28px;width:auto}footer nav{display:flex;flex-wrap:wrap;gap:8px
     <h2>הטיול הבא שלכם <em>יכול לשנות הכול.</em></h2>
     <p class="lead">כל מה שצריך זה כלב, ורצון להכיר מישהו שיאהב אותו כמו שאתם אוהבים.</p>
     <div class="stores">
-      <a class="store" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2Zm-5 20.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4ZM17 17H7V4h10v13Zm-5-2 3.5-3.5-1.4-1.4L13 11.2V6h-2v5.200L9.900 10.100 8.500 11.500 12 15Z"/></svg><span><small>להורדה מ-</small>App Store</span></a>
-      <a class="store" href="https://play.google.com/store/apps/details?id=com.tindog.tindog"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.500v17a1 1 0 0 0 1.500.870l14.500-8.500a1 1 0 0 0 0-1.740L6.500 2.630A1 1 0 0 0 5 3.500Z"/></svg><span><small>זמין ב-</small>Google Play</span></a>
+      <a class="store" data-store="ios" href="https://apps.apple.com/il/app/tindog/id1550504196"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2Zm-5 20.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4ZM17 17H7V4h10v13Zm-5-2 3.5-3.5-1.4-1.4L13 11.2V6h-2v5.200L9.900 10.100 8.500 11.500 12 15Z"/></svg><span><small>להורדה מ-</small>App Store</span></a>
+      <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.tindog.tindog"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.500v17a1 1 0 0 0 1.500.870l14.500-8.500a1 1 0 0 0 0-1.740L6.500 2.630A1 1 0 0 0 5 3.500Z"/></svg><span><small>זמין ב-</small>Google Play</span></a>
     </div>
   </div>
   <div class="couple spot"><video class="loop" muted loop playsinline preload="metadata" poster="assets/j-couple2.jpg" src="assets/j-couple2.mp4" aria-label="ג׳וני ובלה, החברה שלו, מחובקים"></video></div>
@@ -442,10 +442,21 @@ footer img{height:28px;width:auto}footer nav{display:flex;flex-wrap:wrap;gap:8px
   <span>נעשה באהבה לכלבים ולבני האדם שלהם · © TinDog 2026</span>
   <nav aria-label="קישורי תמיכה"><a href="support.html">עזרה ויצירת קשר</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="delete-account.html">מחיקת חשבון</a></nav>
 </div></footer>
-<div class="bar" id="bar"><span>הכלב כבר מחכה ליד הדלת</span><a href="https://play.google.com/store/apps/details?id=com.tindog.tindog">להורדה</a></div>
+<div class="bar" id="bar"><span>הכלב כבר מחכה ליד הדלת</span><a data-download href="#download">להורדה</a></div>
 
 <script>
 const $=s=>document.querySelector(s), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* generic download links open the visitor's own store; other devices keep #download, where both stores are listed */
+(()=>{
+const ua=navigator.userAgent;
+/* iPadOS reports itself as a Mac, but no Mac has a touch screen */
+const isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const store=isIOS?'ios':/Android/.test(ua)?'android':null;
+if(!store)return;
+const url=$(`[data-store="${store}"]`).href;
+document.querySelectorAll('[data-download]').forEach(link=>{link.href=url});
+})();
 
 /* headline word */
 (()=>{const w=['דייט','טיול','מאץ׳'],el=$('#slot');let i=0;if(calm)return;
